@@ -1,9 +1,9 @@
 glob_matcher: doublestar # ** also matches root files
 
 pre-commit:
-  skip:
-    - merge # commits already checked
-    - rebase # commits already checked
+  skip: # commits already checked
+    - merge
+    - rebase
 
   jobs: # run in order, one at a time
     - name: markdown-lint # config: .markdownlint-cli2.yaml
@@ -13,9 +13,9 @@ pre-commit:
 
     - name: lint-and-format
       group:
-        piped: true # a lint error stops the group before Prettier moves lines
+        piped: true # stop at the first failure
         jobs:
-          - name: eslint # config: eslint.config.mjs; before Prettier
+          - name: eslint # config: eslint.config.mjs; Prettier then formats its fixes
             glob: "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}"
             run: npx eslint --fix --max-warnings 0 --no-warn-ignored {staged_files}
             stage_fixed: true
@@ -24,22 +24,22 @@ pre-commit:
             run: npx prettier --ignore-unknown --write {staged_files}
             stage_fixed: true
 
-          - name: prettier-all # checks the whole project, as CI does
+          - name: prettier-all # checks all files
             glob:
-              - "package-lock.json" # a dependency bump can change formatting
+              - "package-lock.json" # dependency bumps can change formatting
               - ".prettierrc"
               - ".prettierignore"
             run: npm run format:check
             fail_text: Run npm run format, stage, commit again
 
-          - name: eslint-all # checks the whole project, not just staged files
+          - name: eslint-all # checks all files
             glob:
               - "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}"
               - "tsconfig.json"
               - "package-lock.json"
             run: npm run lint
 
-    - name: typecheck # config: tsconfig.json; checks the whole project
+    - name: typecheck # config: tsconfig.json; checks all files
       glob:
         - "**/*.{ts,tsx,mts}"
         - "tsconfig.json"
