@@ -14,7 +14,3 @@ Search Vercel's docs with the CLI, then read the best match as Markdown. No logi
 vercel docs search "eve durable agents"
 vercel docs inspect https://vercel.com/docs/agent-harnesses/eve
 ```
-
-## E2E Tests
-
-`npm run test:e2e` runs on `git push` and against each Vercel deploy; "e2e on Vercel preview" must pass to merge.
