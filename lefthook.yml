@@ -29,9 +29,8 @@ pre-commit:
               - "package-lock.json" # a dependency bump can change formatting
               - ".prettierrc"
               - ".prettierignore"
-            run: >-
-              npm run format:check ||
-              { echo "Formatting changed. Run npm run format, stage, commit again."; exit 1; }
+            run: npm run format:check
+            fail_text: Run npm run format, stage, commit again
 
           - name: eslint-all # checks the whole project, not just staged files
             glob:
