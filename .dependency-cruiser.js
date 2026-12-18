@@ -12,26 +12,9 @@ module.exports = {
         circular: true,
       },
     },
-    {
-      name: "no-orphans",
-      comment:
-        "This is an orphan module - it's likely not used (anymore?). Either use it or " +
-        "remove it. If it's logical this module is an orphan (i.e. it's a config file), " +
-        "add an exception for it in your dependency-cruiser configuration. By default " +
-        "this rule does not scrutinize dot-files (e.g. .eslintrc.js), TypeScript declaration " +
-        "files (.d.ts), tsconfig.json and some of the babel and webpack configs.",
-      severity: "warn",
-      from: {
-        orphan: true,
-        pathNot: [
-          "(^|/)[.][^/]+[.](?:js|cjs|mjs|ts|cts|mts|json)$", // dot files
-          "[.]d[.]ts$", // TypeScript declaration files
-          "(^|/)tsconfig[.]json$", // TypeScript config
-          "(^|/)(?:babel|webpack)[.]config[.](?:js|cjs|mjs|ts|cts|mts|json)$", // other configs
-        ],
-      },
-      to: {},
-    },
+    // no-orphans, no-non-package-json and not-to-unresolvable are left out:
+    // Knip already fails on unused files, unlisted dependencies and
+    // unresolved imports
     {
       name: "no-deprecated-core",
       comment:
@@ -74,30 +57,6 @@ module.exports = {
       from: {},
       to: {
         dependencyTypes: ["deprecated"],
-      },
-    },
-    {
-      name: "no-non-package-json",
-      severity: "error",
-      comment:
-        "This module depends on an npm package that isn't in the 'dependencies' section of your package.json. " +
-        "That's problematic as the package either (1) won't be available on live (2 - worse) will be " +
-        "available on live with an non-guaranteed version. Fix it by adding the package to the dependencies " +
-        "in your package.json.",
-      from: {},
-      to: {
-        dependencyTypes: ["npm-no-pkg", "npm-unknown"],
-      },
-    },
-    {
-      name: "not-to-unresolvable",
-      comment:
-        "This module depends on a module that cannot be found ('resolved to disk'). If it's an npm " +
-        "module: add it to your package.json. In all other cases you likely already know what to do.",
-      severity: "error",
-      from: {},
-      to: {
-        couldNotResolve: true,
       },
     },
     {
