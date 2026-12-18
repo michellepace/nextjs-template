@@ -1,5 +1,6 @@
+import { fileURLToPath } from "node:url";
 import js from "@eslint/js";
-import { defineConfig } from "eslint/config";
+import { defineConfig, includeIgnoreFile } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
@@ -12,7 +13,11 @@ const jsxA11y = nextVitals.find((c) => c.plugins?.["jsx-a11y"]).plugins[
   "jsx-a11y"
 ];
 
+const gitignorePath = fileURLToPath(new URL(".gitignore", import.meta.url));
+
 const eslintConfig = defineConfig([
+  includeIgnoreFile(gitignorePath, { gitignoreResolution: true }),
+
   js.configs.recommended, // eslint-config-next leaves ESLint's own rules off
   ...nextVitals,
   ...nextTs,
