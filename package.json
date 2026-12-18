@@ -17,7 +17,9 @@
     "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit --pretty",
     "test:e2e": "playwright test",
-    "test:e2e:report": "playwright show-report"
+    "test:e2e:report": "playwright show-report",
+    "knip": "knip",
+    "depcruise": "depcruise ."
   },
   "dependencies": {
     "next": "^16.5.3",
@@ -31,9 +33,11 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "dependency-cruiser": "^18.9.1",
     "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.3",
     "eslint-config-prettier": "^10.2.0",
+    "knip": "^6.56.2",
     "lefthook": "^2.3.3",
     "markdownlint-cli2": "^0.25.0",
     "prettier": "^3.10.3",

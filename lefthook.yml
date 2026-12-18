@@ -48,6 +48,12 @@ pre-commit:
 
 pre-push:
   jobs:
+    - name: knip # config: knip.json if added
+      run: npm run knip
+
+    - name: depcruise # config: .dependency-cruiser.js
+      run: npm run depcruise
+
     - name: e2e # config: playwright.config.ts
       glob:
         - "**/*.{ts,tsx,mts,js,mjs,css}"
