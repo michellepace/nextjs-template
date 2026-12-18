@@ -80,6 +80,35 @@ module.exports = {
       },
     },
 
+    // Architecture: imports flow app/ -> components/ -> lib/, never back up.
+    // Folders that don't exist yet match nothing, so these rules wait for them.
+    {
+      name: "lib-not-to-ui",
+      severity: "error",
+      comment:
+        "lib/ holds plain logic shared by the whole app. It must not import from components/ or app/: " +
+        "move the shared piece down into lib/, or pass it in as an argument.",
+      from: {
+        path: "^lib/",
+      },
+      to: {
+        path: "^(app|components)/",
+      },
+    },
+    {
+      name: "components-not-to-app",
+      severity: "error",
+      comment:
+        "components/ is reusable UI. It must not import from app/ (routes, layouts, route-private files): " +
+        "move the shared piece into components/ or lib/.",
+      from: {
+        path: "^components/",
+      },
+      to: {
+        path: "^app/",
+      },
+    },
+
     // rules you might want to tweak for your specific situation:
     {
       name: "not-to-test",
@@ -117,7 +146,7 @@ module.exports = {
         "section of your package.json. If this module is development only - add it to the " +
         "from.pathNot re of the not-to-dev-dep rule in the dependency-cruiser configuration",
       from: {
-        path: "^(app)",
+        path: "^(app|components|lib)/",
         pathNot: "[.](?:spec|test)[.](?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$",
       },
       to: {
