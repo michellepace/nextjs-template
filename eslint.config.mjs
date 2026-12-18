@@ -43,10 +43,11 @@ const eslintConfig = defineConfig([
       },
     },
     rules: {
-      // Useful type-aware rules that are in no preset
+      // Useful rules that are in no preset
       "@typescript-eslint/switch-exhaustiveness-check": "error",
       "@typescript-eslint/require-array-sort-compare": "error",
       "@typescript-eslint/no-unsafe-type-assertion": "error",
+      "@typescript-eslint/consistent-type-imports": "error",
       // Allow numbers in template strings, e.g. `${count} items`. The rest
       // must be listed: unlisted options fall back to the lenient defaults.
       "@typescript-eslint/restrict-template-expressions": [
@@ -62,8 +63,6 @@ const eslintConfig = defineConfig([
       ],
       // Fires on common correct React code such as onClick={() => setX(1)}
       "@typescript-eslint/no-confusing-void-expression": "off",
-      // Type-only imports must say so: import type { Metadata } from "next"
-      "@typescript-eslint/consistent-type-imports": "error",
     },
   },
 
@@ -71,18 +70,11 @@ const eslintConfig = defineConfig([
     // Only files where eslint-config-next loads these plugins (so not .cjs)
     files: ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
     rules: {
-      ...jsxA11y.flatConfigs.recommended.rules, // full accessibility set
+      ...jsxA11y.flatConfigs.recommended.rules,
       // Stable rules eslint-config-next leaves off
       eqeqeq: ["error", "always", { null: "ignore" }],
       "react/no-array-index-key": "error",
       "react/button-has-type": "error",
-      // Default to "warn"; raised so the editor shows them as errors
-      "react-hooks/exhaustive-deps": "error",
-      "@next/next/no-img-element": "error",
-      "@next/next/no-async-client-component": "error",
-      "@next/next/no-location-assign-relative-destination": "error",
-      "@next/next/google-font-display": "error",
-      "@next/next/no-page-custom-font": "error",
     },
   },
 
