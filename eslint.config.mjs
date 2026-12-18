@@ -18,6 +18,13 @@ const gitignorePath = fileURLToPath(new URL(".gitignore", import.meta.url));
 const eslintConfig = defineConfig([
   includeIgnoreFile(gitignorePath, { gitignoreResolution: true }),
 
+  {
+    linterOptions: {
+      reportUnusedDisableDirectives: "error",
+      reportUnusedInlineConfigs: "error",
+    },
+  },
+
   js.configs.recommended, // eslint-config-next leaves ESLint's own rules off
   ...nextVitals,
   ...nextTs,
