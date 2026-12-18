@@ -18,7 +18,8 @@
     "typecheck": "next typegen && tsc --noEmit --pretty",
     "test:e2e": "playwright test",
     "test:e2e:report": "playwright show-report",
-    "knip": "knip"
+    "knip": "knip",
+    "depcruise": "depcruise ."
   },
   "dependencies": {
     "next": "^16.5.3",
