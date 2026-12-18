@@ -43,3 +43,6 @@ jobs:
       # next typegen creates the route types (LayoutProps etc.) tsc needs
       - name: Run TypeScript type check
         run: npm run typecheck
+
+      - name: Run Knip
+        run: npm run knip
