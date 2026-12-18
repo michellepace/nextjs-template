@@ -198,11 +198,18 @@ module.exports = {
       path: ["node_modules"],
     },
 
-    // Which modules to exclude
-    // exclude : {
-    //   // path: an array of regular expressions in strings to match against
-    //   path: '',
-    // },
+    // Which modules to exclude: generated and gitignored output, so
+    // `depcruise .` checks only source
+    exclude: {
+      path: [
+        "^[.]next/",
+        "^[.]vercel/",
+        "^[.]playwright-cli/",
+        "^(?:out|build|coverage)/",
+        "^(?:test-results|playwright-report)/",
+        "^next-env[.]d[.]ts$",
+      ],
+    },
 
     // Which modules to exclusively include (array of regular expressions in strings)
     // dependency-cruiser will skip everything that doesn't match this pattern
