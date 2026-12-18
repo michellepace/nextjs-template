@@ -43,12 +43,18 @@ const eslintConfig = defineConfig([
       },
     },
     rules: {
-      "@typescript-eslint/switch-exhaustiveness-check": "error",
+      "@typescript-eslint/switch-exhaustiveness-check": [
+        "error",
+        { requireDefaultForNonUnion: true },
+      ],
       "@typescript-eslint/require-array-sort-compare": "error",
       "@typescript-eslint/no-unsafe-type-assertion": "error",
       "@typescript-eslint/consistent-type-imports": "error",
-      // Fires on common correct React code such as onClick={() => setX(1)}
-      "@typescript-eslint/no-confusing-void-expression": "off",
+      // Allow common correct React code such as onClick={() => setX(1)}
+      "@typescript-eslint/no-confusing-void-expression": [
+        "error",
+        { ignoreArrowShorthand: true },
+      ],
     },
   },
 
