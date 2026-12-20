@@ -54,18 +54,12 @@ jobs:
         timeout-minutes: 5 # apt has hung here before
         run: npx playwright install --with-deps chromium
 
+      # No report upload: traces hold the bypass secret, artifacts are public
       - name: Run Playwright tests
         run: npm run test:e2e
         env:
           BASE_URL: ${{ github.event.client_payload.url }}
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
-
-      - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }} # save the report even if tests failed
-        with:
-          name: playwright-report
-          path: playwright-report/
-          retention-days: 14
 
       - name: Report result
         if: always()
