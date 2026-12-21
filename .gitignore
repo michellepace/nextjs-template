@@ -44,3 +44,6 @@ next-env.d.ts
 # Playwright test output
 /test-results/
 /playwright-report/
+
+# Vitest reports and artifacts
+.vitest/

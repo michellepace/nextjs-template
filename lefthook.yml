@@ -54,6 +54,13 @@ pre-push:
     - name: depcruise # config: .dependency-cruiser.js
       run: npm run depcruise
 
+    - name: unit # config: vitest.config.mts
+      glob:
+        - "**/*.{ts,tsx,mts}"
+        - "tsconfig.json"
+        - "package-lock.json"
+      run: npm test
+
     - name: e2e # config: playwright.config.ts
       glob:
         - "**/*.{ts,tsx,mts,js,mjs,css}"

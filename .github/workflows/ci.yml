@@ -8,15 +8,12 @@ concurrency:
   cancel-in-progress: true
 
 on:
-  # Triggers: PR opened, updated (new commits), or reopened
-  # 1. Runs on remote GitHub Actions server (fresh environment)
-  # 2. Catches what lefthook can't: a new file you forgot to git add
   pull_request:
     branches: [main]
 
 jobs:
-  lint-type:
-    name: lint & typecheck
+  checks:
+    name: checks
     timeout-minutes: 10
     runs-on: ubuntu-latest
 
@@ -40,9 +37,11 @@ jobs:
       - name: Run markdownlint
         run: npm run lint:md:check
 
-      # next typegen creates the route types (LayoutProps etc.) tsc needs
       - name: Run TypeScript type check
         run: npm run typecheck
+
+      - name: Run unit tests
+        run: npm test
 
       - name: Run Knip
         run: npm run knip
