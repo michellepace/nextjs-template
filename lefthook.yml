@@ -11,6 +11,14 @@ pre-commit:
       run: npx markdownlint-cli2 --fix {staged_files}
       stage_fixed: true
 
+    # Before ESLint: generates route types it needs
+    - name: typecheck # config: tsconfig.json
+      glob:
+        - "**/*.{ts,tsx,mts}"
+        - "tsconfig.json"
+        - "package-lock.json"
+      run: npm run typecheck
+
     - name: lint-and-format
       group:
         piped: true
@@ -38,13 +46,6 @@ pre-commit:
               - "tsconfig.json"
               - "package-lock.json"
             run: npm run lint
-
-    - name: typecheck # config: tsconfig.json
-      glob:
-        - "**/*.{ts,tsx,mts}"
-        - "tsconfig.json"
-        - "package-lock.json"
-      run: npm run typecheck
 
     - name: knip # config: knip.json if added
       run: npm run knip
