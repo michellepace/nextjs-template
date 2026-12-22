@@ -1,10 +1,16 @@
-# aiheurist.com — Portfolio Website
+# Next.js Template
 
-An elegantly simple portfolio site where people and AI agents can easily discover my AI work.
+A Next.js template built for coding agents. `app/` is deliberately still the stock `create-next-app` starter.
+
+The backend and UI components are chosen per project.
 
 ---
 
 @../AGENTS.md
+
+## React Compiler
+
+React Compiler is on: don't add `useMemo`, `useCallback` or `memo` unless there's a specific need, and comment why.
 
 ## Vercel Docs
 

@@ -1,8 +1,6 @@
+package-lock.json
+.claude/settings.local.json
+.claude/settings.json
+
 # Owned by .markdownlint-cli2.yaml
 *.md
-
-# Written by npm
-package-lock.json
-
-# Local Claude Code settings, ignored by git globally (not .gitignore)
-.claude/settings.local.json

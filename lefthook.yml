@@ -11,6 +11,14 @@ pre-commit:
       run: npx markdownlint-cli2 --fix {staged_files}
       stage_fixed: true
 
+    # Before ESLint: generates route types it needs
+    - name: typecheck # config: tsconfig.json
+      glob:
+        - "**/*.{ts,tsx,mts}"
+        - "tsconfig.json"
+        - "package-lock.json"
+      run: npm run typecheck
+
     - name: lint-and-format
       group:
         piped: true
@@ -39,21 +47,21 @@ pre-commit:
               - "package-lock.json"
             run: npm run lint
 
-    - name: typecheck # config: tsconfig.json
-      glob:
-        - "**/*.{ts,tsx,mts}"
-        - "tsconfig.json"
-        - "package-lock.json"
-      run: npm run typecheck
-
-pre-push:
-  jobs:
     - name: knip # config: knip.json if added
       run: npm run knip
 
     - name: depcruise # config: .dependency-cruiser.js
       run: npm run depcruise
 
+    - name: unit # config: vitest.config.mts
+      glob:
+        - "**/*.{ts,tsx,mts}"
+        - "tsconfig.json"
+        - "package-lock.json"
+      run: npm test
+
+pre-push:
+  jobs:
     - name: e2e # config: playwright.config.ts
       glob:
         - "**/*.{ts,tsx,mts,js,mjs,css}"

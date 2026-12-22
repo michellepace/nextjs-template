@@ -1,4 +1,4 @@
-# dependencies
+# Dependencies
 /node_modules
 /.pnp
 .pnp.*
@@ -8,39 +8,31 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
+# Build output and generated types
 /.next/
 /out/
-
-# production
 /build
+next-env.d.ts
+*.tsbuildinfo
 
-# misc
-.DS_Store
+# Test output
+/coverage
+/test-results/
+/playwright-report/
+.vitest/
+
+# Local tool state
+.vercel
+.playwright-cli/
+/.claude/worktrees/
+
+# Secrets (can opt-in .env files for committing if needed)
+.env*
 *.pem
 
-# debug
+# Logs and OS files
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-# Playwright CLI output
-.playwright-cli/
-
-# Playwright test output
-/test-results/
-/playwright-report/
+.DS_Store
