@@ -5,5 +5,6 @@ export default defineConfig({
   test: {
     // Playwright owns tests-e2e/*.spec.ts
     include: ["**/*.test.{ts,tsx}"],
+    setupFiles: ["./vitest.setup.ts"],
   },
 });

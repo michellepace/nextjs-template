@@ -1,6 +1,6 @@
 # Next.js Template
 
-A Next.js template tooled for formatting, linting, typechecking, tests (unit, e2e), and CI/CD.
+A Next.js template built for coding agents. It comes with formatting, linting, typechecking, tests (unit, property, e2e) and CI/CD.
 
 ## Set up a project from this template
 
@@ -26,4 +26,4 @@ Vercel's login only hides deployments. It doesn't protect data.
 2. WhatsApp agent — Reads and sends you messages. MCP app, Convex, Baileys
 3. Workout tracker — Schedules YouTube workouts. MCP (or CLI), Convex, YouTube API
 
-Vitest tests logic and Playwright tests the UI. Add `jsdom` only if a component has too many states for Playwright. Add `zod` only to check outside data, such as YouTube API replies. For Convex function arguments, use Convex's own validators (`v`).
+Vitest tests logic and Playwright tests the UI. For logic with a rule that must hold for any input, add a property test (`test.prop`) next to the normal examples. Add `jsdom` only if a component has too many states for Playwright. Add `zod` only to check outside data, such as YouTube API replies. For Convex function arguments, use Convex's own validators (`v`).
