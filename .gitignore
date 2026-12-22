@@ -24,6 +24,7 @@ next-env.d.ts
 # Local tool state
 .vercel
 .playwright-cli/
+/.claude/worktrees/
 
 # Secrets (can opt-in .env files for committing if needed)
 .env*
