@@ -46,8 +46,6 @@ pre-commit:
         - "package-lock.json"
       run: npm run typecheck
 
-pre-push:
-  jobs:
     - name: knip # config: knip.json if added
       run: npm run knip
 
@@ -61,6 +59,8 @@ pre-push:
         - "package-lock.json"
       run: npm test
 
+pre-push:
+  jobs:
     - name: e2e # config: playwright.config.ts
       glob:
         - "**/*.{ts,tsx,mts,js,mjs,css}"
