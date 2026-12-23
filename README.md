@@ -1,6 +1,6 @@
 # Next.js Template
 
-A Next.js template built for coding agents. It comes with formatting, linting, typechecking, tests (unit, property, e2e) and CI/CD.
+A Next.js template built for Claude Code. It comes with formatting, linting, typechecking, tests (unit, property, e2e) and CI/CD. And a [`session-start.sh`](.claude/hooks/session-start.sh) hook for cloud sessions.
 
 ## Set up a project from this template
 
