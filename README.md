@@ -27,3 +27,13 @@ Vercel's login only hides deployments. It doesn't protect data.
 3. Workout tracker — Schedules YouTube workouts. MCP (or CLI), Convex, YouTube API
 
 Vitest tests logic and Playwright tests the UI. For logic with a rule that must hold for any input, add a property test (`test.prop`) next to the normal examples. Add `jsdom` only if a component has too many states for Playwright. Add `zod` only to check outside data, such as YouTube API replies. For Convex function arguments, use Convex's own validators (`v`).
+
+## CI/CD
+
+<div align="left">
+  <a href="ci-cd.svg">
+    <img src="ci-cd.svg" alt="CI/CD diagram: checks on commit, push, pull request and merge" width="850">
+  </a>
+  <br>
+  <em>What checks run, when and where (click to enlarge)</em>
+</div>
