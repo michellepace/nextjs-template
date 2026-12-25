@@ -1,26 +1,58 @@
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark {
+  &:where([data-color-scheme="dark"], [data-color-scheme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where([data-color-scheme="system"], [data-color-scheme="system"] *) {
+      @slot;
+    }
+  }
+}
+
+/* The only colours and radii: Tailwind's own palettes are switched off */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+
+  --color-background: light-dark(oklch(0.975 0.006 165), oklch(0.17 0.014 170));
+  --color-surface: light-dark(oklch(1 0 0), oklch(0.215 0.017 170));
+  --color-muted: light-dark(oklch(0.94 0.012 165), oklch(0.275 0.02 170));
+  --color-foreground: light-dark(oklch(0.23 0.025 170), oklch(0.96 0.008 165));
+  --color-muted-foreground: light-dark(
+    oklch(0.46 0.025 170),
+    oklch(0.76 0.02 165)
+  );
+  --color-border: light-dark(oklch(0.89 0.014 165), oklch(0.33 0.02 170));
+  --color-input: light-dark(oklch(0.6 0.025 168), oklch(0.58 0.025 168));
+  --color-primary: light-dark(oklch(0.44 0.095 165), oklch(0.83 0.14 160));
+  --color-primary-foreground: light-dark(
+    oklch(0.99 0.005 165),
+    oklch(0.2 0.04 165)
+  );
+  --color-destructive: light-dark(oklch(0.5 0.19 27), oklch(0.76 0.14 24));
+  --color-overlay: light-dark(oklch(0.2 0.02 170 / 0.45), oklch(0 0 0 / 0.65));
+
+  --radius-control: 0.5rem;
+  --radius-panel: 0.875rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root,
+[data-color-scheme="system"] {
+  color-scheme: light dark;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+[data-color-scheme="light"] {
+  color-scheme: light;
+}
+
+[data-color-scheme="dark"] {
+  color-scheme: dark;
 }

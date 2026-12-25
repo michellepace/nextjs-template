@@ -3,6 +3,7 @@ gitignore: true
 ignores:
   - AGENTS.md # vendored: `next dev`
   - .claude/skills/playwright-cli/** # vendored: `playwright-cli install --skills`
+  - .claude/skills/ui-sdk/** # vendored: `skills add vercel-labs/ui`
 
 config:
   default: true # Enable all rules by default
