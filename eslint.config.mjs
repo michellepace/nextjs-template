@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import js from "@eslint/js";
-import { defineConfig, includeIgnoreFile } from "eslint/config";
+import { defineConfig, globalIgnores, includeIgnoreFile } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
@@ -17,6 +17,7 @@ const gitignorePath = fileURLToPath(new URL(".gitignore", import.meta.url));
 
 const eslintConfig = defineConfig([
   includeIgnoreFile(gitignorePath, { gitignoreResolution: true }),
+  globalIgnores([".claude/skills/**"]), // vendored agent skills
 
   {
     linterOptions: {
@@ -66,6 +67,25 @@ const eslintConfig = defineConfig([
       eqeqeq: ["error", "always", { null: "ignore" }],
       "react/no-array-index-key": "error",
       "react/button-has-type": "error",
+    },
+  },
+
+  {
+    files: ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "ImportDeclaration[source.value='react'] ImportSpecifier[imported.name=/^(useMemo|useCallback|memo)$/]",
+          message: "React Compiler is on: no manual memoisation.",
+        },
+        {
+          selector:
+            "MemberExpression[object.name='React'][property.name=/^(useMemo|useCallback|memo)$/]",
+          message: "React Compiler is on: no manual memoisation.",
+        },
+      ],
     },
   },
 

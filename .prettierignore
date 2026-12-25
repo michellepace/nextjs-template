@@ -4,3 +4,6 @@ package-lock.json
 
 # Owned by .markdownlint-cli2.yaml
 *.md
+
+# Vendored agent skills
+.claude/skills/

@@ -3,6 +3,7 @@ gitignore: true
 ignores:
   - AGENTS.md # vendored: `next dev`
   - .claude/skills/playwright-cli/** # vendored: `playwright-cli install --skills`
+  - .claude/skills/shadcn/** # vendored: `skills add shadcn/ui`
 
 config:
   default: true # Enable all rules by default
