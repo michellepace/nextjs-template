@@ -12,11 +12,8 @@ The backend and UI components are chosen per project.
 
 React Compiler is on: don't add `useMemo`, `useCallback` or `memo` unless there's a specific need, and comment why.
 
-## Vercel Docs
+## Vercel
 
-Search Vercel's docs with the CLI, then read the best match as Markdown. No login needed:
+CLI: `vercel` is logged in.
 
-```bash
-vercel docs search "eve durable agents"
-vercel docs inspect https://vercel.com/docs/agent-harnesses/eve
-```
+Docs: Search with `vercel docs search "<query>"`.
