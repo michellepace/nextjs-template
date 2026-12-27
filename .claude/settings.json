@@ -21,7 +21,7 @@
   },
   "enabledPlugins": {
     "git-utils@my-claude-marketplace": true,
-    "vercel@claude-plugins-official": false
+    "vercel-plugin@vercel": false
   },
   "extraKnownMarketplaces": {
     "my-claude-marketplace": {
@@ -30,10 +30,10 @@
         "repo": "michellepace/my-claude-marketplace"
       }
     },
-    "claude-plugins-official": {
+    "vercel": {
       "source": {
         "source": "github",
-        "repo": "anthropics/claude-plugins-official"
+        "repo": "vercel/vercel-plugin"
       }
     }
   }
