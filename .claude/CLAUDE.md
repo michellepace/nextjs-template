@@ -10,6 +10,6 @@ The backend and UI components are chosen per project.
 
 ## Vercel
 
-CLI: `vercel` is logged in.
+CLI: `vercel` is logged in locally, but not in cloud sessions.
 
-Docs: Search with `vercel docs search "<query>"`.
+Docs: Search with `vercel docs search "<query>"` (no login needed).

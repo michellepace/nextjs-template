@@ -41,3 +41,5 @@ jq -r '.enabledPlugins // {} | to_entries[] | select(.value == true) | .key' "$s
 # Not in the cloud image
 command -v playwright-cli >/dev/null \
   || npm install -g @playwright/cli@latest || warn "playwright-cli not installed"
+command -v vercel >/dev/null \
+  || npm install -g vercel@latest || warn "vercel not installed"
