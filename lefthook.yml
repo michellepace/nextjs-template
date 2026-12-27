@@ -6,11 +6,6 @@ pre-commit:
     - rebase
 
   jobs:
-    - name: markdown-lint # config: .markdownlint-cli2.yaml
-      glob: "**/*.md"
-      run: npx markdownlint-cli2 --fix {staged_files}
-      stage_fixed: true
-
     # Before ESLint: generates route types it needs
     - name: typecheck # config: tsconfig.json
       glob:
@@ -59,6 +54,11 @@ pre-commit:
         - "tsconfig.json"
         - "package-lock.json"
       run: npm test
+
+    - name: markdown-lint # config: .markdownlint-cli2.yaml
+      glob: "**/*.md"
+      run: npx markdownlint-cli2 --fix {staged_files}
+      stage_fixed: true
 
 pre-push:
   jobs:

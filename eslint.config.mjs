@@ -66,6 +66,14 @@ const eslintConfig = defineConfig([
       eqeqeq: ["error", "always", { null: "ignore" }],
       "react/no-array-index-key": "error",
       "react/button-has-type": "error",
+      "no-restricted-imports": [
+        "error",
+        {
+          name: "react",
+          importNames: ["default", "useMemo", "useCallback", "memo"],
+          message: "Use named imports. React Compiler handles memoization.",
+        },
+      ],
     },
   },
 

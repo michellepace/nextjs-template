@@ -6,10 +6,22 @@
       "Read(*.pem)"
     ]
   },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session-start.sh"
+          }
+        ]
+      }
+    ]
+  },
   "enabledPlugins": {
     "git-utils@my-claude-marketplace": true,
-    "typescript-lsp@claude-plugins-official": true,
-    "vercel@claude-plugins-official": false
+    "vercel-plugin@vercel": false
   },
   "extraKnownMarketplaces": {
     "my-claude-marketplace": {
@@ -18,10 +30,10 @@
         "repo": "michellepace/my-claude-marketplace"
       }
     },
-    "claude-plugins-official": {
+    "vercel": {
       "source": {
         "source": "github",
-        "repo": "anthropics/claude-plugins-official"
+        "repo": "vercel/vercel-plugin"
       }
     }
   }

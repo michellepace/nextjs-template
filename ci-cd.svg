@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1172" width="1200" height="1172" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" role="img" aria-labelledby="title">
+<title id="title">What checks run, when and where: commit, push, pull request, merge</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
+<rect width="1200" height="1172" fill="#ffffff"/>
+<text x="28" y="46" font-size="27" fill="#0f172a" font-weight="700" text-anchor="start">What checks run, when and where</text>
+<rect x="28" y="66" width="18" height="18" rx="4" fill="#e2e8f0"/>
+<text x="54" y="80" font-size="14" fill="#334155" font-weight="400" text-anchor="start">Your computer</text>
+<rect x="178" y="66" width="18" height="18" rx="4" fill="#d8ccfd"/>
+<text x="204" y="80" font-size="14" fill="#334155" font-weight="400" text-anchor="start">GitHub</text>
+<rect x="278" y="66" width="18" height="18" rx="4" fill="#fed7aa"/>
+<text x="304" y="80" font-size="14" fill="#334155" font-weight="400" text-anchor="start">Vercel</text>
+<text x="1170" y="80" font-size="14" fill="#334155" font-weight="400" text-anchor="end">Note: next build always includes a type check.</text>
+<circle cx="46" cy="134" r="18" fill="#0f172a"/>
+<text x="46" y="140" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<text x="76" y="140" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start">git commit</text>
+<text x="28" y="178" font-size="14" fill="#334155" font-weight="400" text-anchor="start">A failure stops</text>
+<text x="28" y="198" font-size="14" fill="#334155" font-weight="400" text-anchor="start">the commit.</text>
+<rect x="250" y="110" width="920" height="196" rx="12" fill="#e2e8f0"/>
+<text x="270" y="140" font-size="18" fill="#1e293b" font-weight="700" text-anchor="start">Lefthook pre-commit <tspan font-size="14" font-weight="400">(≈7 secs)</tspan></text>
+<text x="270" y="162" font-size="14" fill="#334155" font-weight="400" text-anchor="start">Checks run in order. Prettier, Knip and dependency-cruiser always run; the others only if a relevant file is staged.</text>
+<rect x="270" y="178" width="212" height="50" rx="8" fill="#ffffff"/>
+<text x="282" y="199" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">Typecheck</text>
+<text x="282" y="218" font-size="13" fill="#334155" font-weight="400" text-anchor="start">next typegen + tsc</text>
+<rect x="714" y="178" width="212" height="50" rx="8" fill="#ffffff"/>
+<text x="726" y="199" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">Prettier</text>
+<text x="726" y="218" font-size="13" fill="#334155" font-weight="400" text-anchor="start">formats staged code files</text>
+<rect x="936" y="178" width="212" height="50" rx="8" fill="#ffffff"/>
+<text x="948" y="199" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">Knip</text>
+<text x="948" y="218" font-size="13" fill="#334155" font-weight="400" text-anchor="start">finds unused code</text>
+<rect x="492" y="178" width="212" height="50" rx="8" fill="#ffffff"/>
+<text x="504" y="199" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">ESLint</text>
+<text x="504" y="218" font-size="13" fill="#334155" font-weight="400" text-anchor="start">fixes staged, then lints all</text>
+<rect x="270" y="238" width="212" height="50" rx="8" fill="#ffffff"/>
+<text x="282" y="259" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">dependency-cruiser</text>
+<text x="282" y="278" font-size="13" fill="#334155" font-weight="400" text-anchor="start">checks import rules</text>
+<rect x="492" y="238" width="212" height="50" rx="8" fill="#ffffff"/>
+<text x="504" y="259" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">Unit tests</text>
+<text x="504" y="278" font-size="13" fill="#334155" font-weight="400" text-anchor="start">Vitest + fast-check</text>
+<rect x="714" y="238" width="212" height="50" rx="8" fill="#ffffff"/>
+<text x="726" y="259" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">markdownlint</text>
+<text x="726" y="278" font-size="13" fill="#334155" font-weight="400" text-anchor="start">fixes staged markdown files</text>
+<path d="M710 306 V340" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<circle cx="46" cy="368" r="18" fill="#0f172a"/>
+<text x="46" y="374" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+<text x="76" y="374" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start">git push</text>
+<text x="28" y="412" font-size="14" fill="#334155" font-weight="400" text-anchor="start">A failure stops</text>
+<text x="28" y="432" font-size="14" fill="#334155" font-weight="400" text-anchor="start">the push to GitHub.</text>
+<rect x="250" y="344" width="920" height="130" rx="12" fill="#e2e8f0"/>
+<text x="270" y="374" font-size="18" fill="#1e293b" font-weight="700" text-anchor="start">Lefthook pre-push <tspan font-size="14" font-weight="400">(≈4 secs)</tspan></text>
+<text x="270" y="396" font-size="14" fill="#334155" font-weight="400" text-anchor="start">Skipped if you only commit docs. Run again on GitHub, against the preview and live app.</text>
+<rect x="270" y="412" width="878" height="50" rx="8" fill="#ffffff"/>
+<text x="282" y="433" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">E2E tests on a local build</text>
+<text x="282" y="452" font-size="13" fill="#334155" font-weight="400" text-anchor="start">Playwright runs next build, starts the app on your computer, then tests on mobile + desktop screen sizes</text>
+<path d="M475 474 V516" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M945 474 V516" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="485" y="500" font-size="13" fill="#334155" font-weight="400" text-anchor="start">once you open a pull request</text>
+<text x="955" y="500" font-size="13" fill="#334155" font-weight="400" text-anchor="start">on every push</text>
+<circle cx="46" cy="544" r="18" fill="#0f172a"/>
+<text x="46" y="550" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+<text x="76" y="550" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start">Pull request</text>
+<text x="28" y="588" font-size="14" fill="#334155" font-weight="400" text-anchor="start">All checks must pass</text>
+<text x="28" y="608" font-size="14" fill="#334155" font-weight="400" text-anchor="start">before you can merge</text>
+<text x="28" y="628" font-size="14" fill="#334155" font-weight="400" text-anchor="start">to the main branch</text>
+<text x="28" y="648" font-size="14" fill="#334155" font-weight="400" text-anchor="start">(production).</text>
+<rect x="250" y="520" width="450" height="316" rx="12" fill="#d8ccfd"/>
+<text x="270" y="550" font-size="18" fill="#4c1d95" font-weight="700" text-anchor="start">GitHub Actions <tspan font-size="14" font-weight="400">(≈30 secs)</tspan></text>
+<text x="270" y="572" font-size="14" fill="#334155" font-weight="400" text-anchor="start">ci.yml repeats the commit checks, on a clean machine</text>
+<rect x="270" y="588" width="200" height="50" rx="8" fill="#ffffff"/>
+<text x="282" y="609" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">Typecheck</text>
+<text x="282" y="628" font-size="13" fill="#334155" font-weight="400" text-anchor="start">next typegen + tsc</text>
+<rect x="480" y="588" width="200" height="50" rx="8" fill="#ffffff"/>
+<text x="492" y="609" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">ESLint</text>
+<text x="492" y="628" font-size="13" fill="#334155" font-weight="400" text-anchor="start">checks, no fixing</text>
+<rect x="270" y="648" width="200" height="50" rx="8" fill="#ffffff"/>
+<text x="282" y="669" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">Prettier</text>
+<text x="282" y="688" font-size="13" fill="#334155" font-weight="400" text-anchor="start">checks, no fixing</text>
+<rect x="480" y="648" width="200" height="50" rx="8" fill="#ffffff"/>
+<text x="492" y="669" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">Knip</text>
+<text x="492" y="688" font-size="13" fill="#334155" font-weight="400" text-anchor="start">finds unused code</text>
+<rect x="270" y="708" width="200" height="50" rx="8" fill="#ffffff"/>
+<text x="282" y="729" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">dependency-cruiser</text>
+<text x="282" y="748" font-size="13" fill="#334155" font-weight="400" text-anchor="start">checks import rules</text>
+<rect x="480" y="708" width="200" height="50" rx="8" fill="#ffffff"/>
+<text x="492" y="729" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">Unit tests</text>
+<text x="492" y="748" font-size="13" fill="#334155" font-weight="400" text-anchor="start">Vitest + fast-check</text>
+<rect x="270" y="768" width="200" height="50" rx="8" fill="#ffffff"/>
+<text x="282" y="789" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">markdownlint</text>
+<text x="282" y="808" font-size="13" fill="#334155" font-weight="400" text-anchor="start">checks, no fixing</text>
+<rect x="720" y="520" width="450" height="134" rx="12" fill="#fed7aa"/>
+<text x="740" y="550" font-size="18" fill="#7c2d12" font-weight="700" text-anchor="start">Vercel <tspan font-size="14" font-weight="400">(≈15 secs)</tspan></text>
+<text x="740" y="572" font-size="14" fill="#334155" font-weight="400" text-anchor="start">Preview the app on Vercel (pre-production)</text>
+<rect x="740" y="588" width="410" height="50" rx="8" fill="#ffffff"/>
+<text x="752" y="609" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">Preview deployment</text>
+<text x="752" y="628" font-size="13" fill="#334155" font-weight="400" text-anchor="start">next build</text>
+<path d="M945 654 V698" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="955" y="680" font-size="13" fill="#334155" font-weight="400" text-anchor="start">once the preview is ready</text>
+<rect x="720" y="702" width="450" height="134" rx="12" fill="#d8ccfd"/>
+<text x="740" y="732" font-size="18" fill="#4c1d95" font-weight="700" text-anchor="start">GitHub Actions <tspan font-size="14" font-weight="400">(≈50 secs)</tspan></text>
+<text x="740" y="754" font-size="14" fill="#334155" font-weight="400" text-anchor="start">e2e.yml, started by Vercel</text>
+<rect x="740" y="770" width="410" height="50" rx="8" fill="#ffffff"/>
+<text x="752" y="791" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">E2E tests</text>
+<text x="752" y="810" font-size="13" fill="#334155" font-weight="400" text-anchor="start">Playwright against the preview app</text>
+<path d="M475 836 V876" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M945 836 V876" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="250" y="880" width="920" height="92" rx="12" fill="#d8ccfd"/>
+<text x="270" y="910" font-size="18" fill="#4c1d95" font-weight="700" text-anchor="start">Merge gate: GitHub ruleset on main</text>
+<text x="270" y="932" font-size="14" fill="#334155" font-weight="400" text-anchor="start"></text>
+<text x="270" y="932" font-size="15" fill="#334155" font-weight="400" text-anchor="start">All three must pass: &quot;checks&quot;, &quot;Vercel&quot; and &quot;e2e on Vercel preview&quot;.</text>
+<text x="270" y="955" font-size="15" fill="#334155" font-weight="400" text-anchor="start">Your branch must also be up to date with main. Direct pushes to main are blocked.</text>
+<path d="M465 972 V1006" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<circle cx="46" cy="1034" r="18" fill="#0f172a"/>
+<text x="46" y="1040" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">4</text>
+<text x="76" y="1040" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start">Merge to main</text>
+<text x="28" y="1078" font-size="14" fill="#334155" font-weight="400" text-anchor="start">E2E runs after the</text>
+<text x="28" y="1098" font-size="14" fill="#334155" font-weight="400" text-anchor="start">app is live. It warns</text>
+<text x="28" y="1118" font-size="14" fill="#334155" font-weight="400" text-anchor="start">you; it cannot block.</text>
+<rect x="250" y="1010" width="430" height="134" rx="12" fill="#fed7aa"/>
+<text x="270" y="1040" font-size="18" fill="#7c2d12" font-weight="700" text-anchor="start">Vercel <tspan font-size="14" font-weight="400">(≈15 secs)</tspan></text>
+<text x="270" y="1062" font-size="14" fill="#334155" font-weight="400" text-anchor="start">Put the app live on Vercel (production)</text>
+<rect x="270" y="1078" width="390" height="50" rx="8" fill="#ffffff"/>
+<text x="282" y="1099" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">Production deployment</text>
+<text x="282" y="1118" font-size="13" fill="#334155" font-weight="400" text-anchor="start">next build</text>
+<path d="M680 1077 H736" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="740" y="1010" width="430" height="134" rx="12" fill="#d8ccfd"/>
+<text x="760" y="1040" font-size="18" fill="#4c1d95" font-weight="700" text-anchor="start">GitHub Actions <tspan font-size="14" font-weight="400">(≈50 secs)</tspan></text>
+<text x="760" y="1062" font-size="14" fill="#334155" font-weight="400" text-anchor="start">e2e.yml, started by Vercel</text>
+<rect x="760" y="1078" width="390" height="50" rx="8" fill="#ffffff"/>
+<text x="772" y="1099" font-size="15" fill="#0f172a" font-weight="700" text-anchor="start">E2E tests</text>
+<text x="772" y="1118" font-size="13" fill="#334155" font-weight="400" text-anchor="start">Playwright against the live app</text>
+</svg>

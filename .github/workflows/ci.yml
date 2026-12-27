@@ -38,14 +38,14 @@ jobs:
       - name: Run Prettier format check
         run: npm run format:check
 
-      - name: Run markdownlint
-        run: npm run lint:md:check
-
-      - name: Run unit tests
-        run: npm test
-
       - name: Run Knip
         run: npm run knip
 
       - name: Run dependency-cruiser
         run: npm run depcruise
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Run markdownlint
+        run: npm run lint:md:check
