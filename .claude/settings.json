@@ -21,7 +21,6 @@
   },
   "enabledPlugins": {
     "git-utils@my-claude-marketplace": true,
-    "typescript-lsp@claude-plugins-official": true,
     "vercel@claude-plugins-official": false
   },
   "extraKnownMarketplaces": {
