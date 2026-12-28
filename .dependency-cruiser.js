@@ -10,16 +10,14 @@ module.exports = {
       from: {},
       to: {
         circular: true,
-        // Type-only imports vanish at compile time, so they can't form a
-        // runtime cycle
+        // Type-only imports are erased, so they can't form a runtime cycle
         viaOnly: {
           dependencyTypesNot: ["type-only"],
         },
       },
     },
-    // no-orphans, no-non-package-json and not-to-unresolvable are left out:
-    // Knip already fails on unused files, unlisted dependencies and
-    // unresolved imports
+    // Left out because Knip covers them: no-orphans, no-non-package-json,
+    // not-to-unresolvable
     {
       name: "no-deprecated-core",
       comment:
@@ -80,8 +78,8 @@ module.exports = {
       },
     },
 
-    // Architecture: imports flow app/ -> components/ -> lib/, never back up.
-    // Folders that don't exist yet match nothing, so these rules wait for them.
+    // Imports flow app/ -> components/ -> lib/. Keep both rules even if a folder
+    // doesn't exist yet.
     {
       name: "lib-not-to-ui",
       severity: "error",
@@ -191,8 +189,7 @@ module.exports = {
       path: ["node_modules"],
     },
 
-    // Which modules to exclude: generated and gitignored output, so
-    // `depcruise .` checks only source
+    // Generated output: dependency-cruiser doesn't read .gitignore
     exclude: {
       path: [
         "^[.]next/",

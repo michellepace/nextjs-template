@@ -12,7 +12,7 @@
 
   // ESLINT (config: eslint.config.mjs)
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit" // apply ESLint auto-fixes on save
+    "source.fixAll.eslint": "explicit"
   },
 
   // Markdownlint (markdown is in .prettierignore)
@@ -24,7 +24,6 @@
   },
 
   // TYPESCRIPT
-  // Use the project's TypeScript
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
 
@@ -33,9 +32,9 @@
   "editor.quickSuggestions": { "strings": "on" }, // tailwind recommends
 
   "files.exclude": {
-    "**/.next": true, // Hide Next.js build output
-    "**/node_modules": true, // Hide npm installed dependencies
-    "next-env.d.ts": true, // Hide Next.js file (uneditable)
-    "tsconfig.tsbuildinfo": true // Hide TypeScript build info file
+    "**/.next": true,
+    "**/node_modules": true,
+    "next-env.d.ts": true,
+    "tsconfig.tsbuildinfo": true
   }
 }
