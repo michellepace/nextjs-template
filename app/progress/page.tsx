@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
+import { ProgressScreen } from "@/components/progress/progress-screen";
+
+export const metadata: Metadata = { title: "Progress" };
+
 export default function ProgressPage() {
-  return (
-    <h1 className="text-2xl font-extrabold font-stretch-125%">Progress</h1>
-  );
+  return <ProgressScreen />;
 }

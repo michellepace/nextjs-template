@@ -2,7 +2,7 @@ import { toMinutes } from "@/lib/duration";
 import { workoutTypes, type WorkoutType } from "@/lib/workout-types";
 import type { PlannedWorkout } from "@/lib/workouts";
 
-interface TypeTotal {
+export interface TypeTotal {
   type: WorkoutType;
   doneMinutes: number;
   plannedMinutes: number;
@@ -37,7 +37,7 @@ export function summarise(planned: PlannedWorkout[]): Summary {
   };
 }
 
-function totalsByType(planned: PlannedWorkout[]): TypeTotal[] {
+export function totalsByType(planned: PlannedWorkout[]): TypeTotal[] {
   return workoutTypes.flatMap(({ id }) => {
     const ofType = planned.filter(({ workout }) => workout.type === id);
     if (ofType.length === 0) return [];
