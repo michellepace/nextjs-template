@@ -28,7 +28,7 @@ export function SessionCard({
   return (
     <WeekBoardItem
       value={session.id}
-      className="group/card relative flex items-center gap-2 rounded-xl border border-border bg-card p-2 data-drag-preview:rotate-1 data-drag-preview:shadow-xl data-dragging:border-2 data-dragging:border-ring data-dragging:not-data-drag-preview:border-dashed data-dragging:not-data-drag-preview:*:invisible data-moving:border-ring data-moving:not-data-dragging:ring-2 data-moving:not-data-dragging:ring-ring lg:flex-col lg:items-stretch"
+      className="group/card relative flex items-center gap-2 rounded-xl border border-border bg-card p-2 data-drag-preview:rotate-1 data-drag-preview:border-solid! data-drag-preview:shadow-xl data-dragging:border-2 data-dragging:border-dashed data-dragging:border-ring data-dragging:*:invisible data-moving:border-ring data-moving:not-data-dragging:ring-2 data-moving:not-data-dragging:ring-ring lg:flex-col lg:items-stretch"
     >
       <WeekBoardHandle
         aria-label={`Move ${workout.title}, ${dayName}`}
@@ -46,7 +46,7 @@ export function SessionCard({
           video={workout}
           type={workout.type}
           isFaded={session.done}
-          className="w-20 shrink-0 lg:w-full"
+          className="w-20 shrink-0 max-[22rem]:hidden lg:w-full"
         />
         <span className="min-w-0">
           <span className="line-clamp-3 text-sm leading-snug font-semibold wrap-anywhere hover:underline lg:line-clamp-2">

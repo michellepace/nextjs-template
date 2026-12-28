@@ -18,6 +18,7 @@
 - Matched toast text in tests without `exact`. The screen reader announcement holds the same words.
 - Expected a radio item in a menu to close it. It stays open by default, as documented; `closeOnSelect` closes it.
 - Toasts sit above open sheets and menus, so on a phone they cover choices. I dismiss them when a sheet or menu opens.
+- Styled the lifted card while dragging and nothing changed. The copy carries its styles inline, so it needs `!important`. The docs only say your selectors still match.
 - `checkDirection` can't test arrows that only work after a pick-up, so I wrote that test by hand.
 
 ## Testing the custom board
