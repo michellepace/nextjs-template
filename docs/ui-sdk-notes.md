@@ -12,7 +12,15 @@
 - Typed the drag handle's `value` as required, though it inherits it from its item. TypeScript caught it.
 - A trigger connected by a controller has no `data-slot`, so no default style, until its Drawer mounts. No warning. I thought my styles had broken.
 - Put text inside a Radio. The default stylesheet assumes an empty circle and paints the text white.
+- Put `aria-label` on buttons with visible text, which the skill warns against. The default stylesheet squashed them into icon buttons.
+- Missed one jsdom stub the skill lists. Popups were then "not found", which pointed nowhere near the cause.
+- Matched toast text in tests without `exact`. The screen reader announcement holds the same words.
 - `checkDirection` can't test arrows that only work after a pick-up, so I wrote that test by hand.
+
+## Faults in the library
+
+- An empty `<CalendarPrevious />`, as its docs show it, draws two arrows with the default stylesheet: a "‹" character and a chevron. I passed my own icon.
+- Playwright's `page.clock` stops bottom sheets sliding in on a phone screen (4 of 4 failed, 0 of 4 with a real clock). Nothing in the docs says so. The end-to-end tests use the real date.
 
 ## Looked up
 
