@@ -55,7 +55,7 @@ function Library({ today, data }: WorkoutStore) {
   );
 
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
       <div className="flex items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl leading-tight font-extrabold tracking-tight font-stretch-125% md:text-3xl">
@@ -127,7 +127,7 @@ function Library({ today, data }: WorkoutStore) {
           )}
         </div>
       ) : (
-        <ul className="grid gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
+        <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
           {shown.map((workout) => {
             const history = histories.get(workout.id);
             return (

@@ -153,7 +153,7 @@ test("a library workout added from another week lands in that week", async ({
   await openWeek(page, "Next week");
   await page.getByRole("button", { name: "Add workout" }).click();
   const sheet = page.getByRole("dialog", { name: "Add a workout" });
-  await sheet.getByRole("option", { name: /^One Kettlebell/ }).click();
+  await sheet.getByRole("option", { name: /One Kettlebell/ }).click();
   await sheet.getByRole("button", { name: "Add 1 workout" }).click();
   await expect(dayList(page, 0)).toContainText("One Kettlebell");
 });
