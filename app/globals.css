@@ -3,25 +3,33 @@
 @import "@ui-sdk/core/web.css" layer(components);
 
 @theme {
-  --color-background: oklch(1 0 0);
-  --color-foreground: oklch(0.145 0 0);
-  --color-muted: oklch(0.967 0 0);
-  --color-muted-foreground: oklch(0.528 0 0);
-  --color-primary: oklch(0.145 0 0);
+  --color-background: oklch(0.962 0.006 230);
+  --color-card: oklch(1 0 0);
+  --color-foreground: oklch(0.24 0.035 255);
+  --color-muted: oklch(0.945 0.009 230);
+  --color-muted-foreground: oklch(0.49 0.025 250);
+  --color-primary: oklch(0.24 0.035 255);
   --color-primary-foreground: oklch(1 0 0);
-  --color-destructive: oklch(0.552 0.224 25.5);
-  --color-border: oklch(0.919 0 0);
-  --color-input: oklch(0.64 0 0);
-  --color-ring: oklch(0.55 0 0);
+  --color-destructive: oklch(0.54 0.21 25);
+  --color-border: oklch(0.9 0.012 235);
+  --color-input: oklch(0.63 0.025 245);
+  --color-ring: oklch(0.55 0.19 258);
+  --color-overlay: oklch(0.24 0.035 255 / 0.55);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-lower: oklch(0.61 0.2 32);
+  --color-upper: oklch(0.5 0.2 262);
+  --color-full: oklch(0.42 0.15 325);
+  --color-hiit: oklch(0.67 0.15 62);
+  --color-pilates: oklch(0.62 0.11 205);
+  --color-stretch: oklch(0.6 0.14 145);
+
+  --font-sans: var(--font-archivo);
 }
 
 :root {
   color-scheme: light;
 
-  --ui-background: var(--color-background);
+  --ui-background: var(--color-card);
   --ui-foreground: var(--color-foreground);
   --ui-muted: var(--color-muted);
   --ui-muted-foreground: var(--color-muted-foreground);
@@ -32,10 +40,19 @@
   --ui-input: var(--color-input);
   --ui-ring: var(--color-ring);
   --ui-ring-border: var(--color-ring);
-  --ui-radius: var(--radius-md);
-  --ui-spacing: var(--spacing);
+  --ui-overlay: var(--color-overlay);
+  --ui-radius: var(--radius-lg);
+  --ui-spacing: calc(var(--spacing) * 1.375);
+  --ui-font-size: var(--text-base);
   --ui-font-sans: var(--font-sans);
   --ui-font-mono: var(--font-mono);
+}
+
+@media (pointer: fine) {
+  :root {
+    --ui-spacing: calc(var(--spacing) * 1.125);
+    --ui-font-size: var(--text-sm);
+  }
 }
 
 body {
