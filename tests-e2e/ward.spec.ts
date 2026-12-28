@@ -105,3 +105,60 @@ test("finds a patient from the command palette", async ({ page }) => {
     page.getByRole("heading", { name: "Neferu the Lesser" }),
   ).toBeVisible();
 });
+
+test("closes the drawer when leaving the ward", async ({ page }) => {
+  await bed(page, /^Crypt 1: Count Aurelio/).click();
+  await page.getByRole("link", { name: "Open chart" }).click();
+  await expect(page).toHaveURL("/patients/count-aurelio");
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "Ward" })
+    .click();
+  await expect(bed(page, /^Crypt 1: Count Aurelio/)).toBeVisible();
+  await expect(page.getByRole("dialog")).toBeHidden();
+});
+
+test("gives up a move when leaving the ward", async ({ page }) => {
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await bed(page, /^Crypt 1: Count Aurelio/).click();
+  await page.getByRole("button", { name: "Move bed" }).click();
+  await expect(page.getByText("Moving Count Aurelio.")).toBeVisible();
+  await nav.getByRole("link", { name: "Patients" }).click();
+  await page.getByRole("link", { name: /Count Aurelio/ }).click();
+  await page.getByRole("button", { name: "Discharge" }).click();
+  await page
+    .getByRole("alertdialog")
+    .getByRole("button", { name: "Discharge" })
+    .click();
+  await expect(page).toHaveURL("/patients");
+
+  await nav.getByRole("link", { name: "Ward" }).click();
+  await bed(page, /^Belfry 2: Maud/).click();
+  await expect(page.getByRole("dialog", { name: "Maud Harrow" })).toBeVisible();
+});
+
+test("a drop on the bottom bar puts the patient back", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "only phones have the bottom bar");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  const hidden = bed(page, /^Lagoon 1: empty/);
+  const bar = await centre(nav);
+  const target = await centre(hidden);
+  await page.evaluate((distance) => {
+    window.scrollBy(0, distance);
+  }, target.y - bar.y);
+  await expect
+    .poll(async () => Math.abs((await centre(hidden)).y - bar.y))
+    .toBeLessThan(5);
+
+  const from = await centre(bed(page, /^Crypt 1: Count Aurelio/));
+  const to = { x: target.x, y: bar.y };
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  await page.mouse.move(to.x, to.y, { steps: 8 });
+  await page.mouse.up();
+  await expect(page.getByText("Count Aurelio stays put.")).toBeAttached();
+  await expect(bed(page, /^Crypt 1: Count Aurelio/)).toBeVisible();
+});

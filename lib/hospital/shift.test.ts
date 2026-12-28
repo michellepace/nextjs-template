@@ -40,6 +40,15 @@ test("admitting a dangerous patient makes them critical and restrained", () => {
   });
 });
 
+test("a bed that is taken or harmful refuses an admission", () => {
+  for (const bedId of ["crypt-1", "sunroom-1"]) {
+    const admission = { ...gerald, bedId };
+    expect(run(openingShift, { type: "patientAdmitted", admission })).toBe(
+      openingShift,
+    );
+  }
+});
+
 test("two patients with the same name get their own charts", () => {
   const admitted = { type: "patientAdmitted", admission: gerald } as const;
   const twin = {

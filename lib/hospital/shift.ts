@@ -212,6 +212,8 @@ function uniquePatientId(shift: Shift, name: string): string {
 }
 
 function admit(shift: Shift, admission: Admission): Shift {
+  const taken = shift.patients.some(({ bedId }) => bedId === admission.bedId);
+  if (taken || bedRefusal(admission.species, admission.bedId)) return shift;
   const { menace, ...details } = admission;
   const condition = conditionForMenace(menace);
   const id = uniquePatientId(shift, admission.name);

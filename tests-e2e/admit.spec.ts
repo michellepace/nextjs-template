@@ -1,4 +1,20 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+const nav = (page: Page) => page.getByRole("navigation", { name: "Main" });
+
+async function fillUpToSigning(page: Page) {
+  await page.getByRole("textbox", { name: "Name" }).fill("Gerald");
+  await page.getByRole("combobox", { name: "Species" }).click();
+  await page.getByRole("option", { name: "Vampire" }).click();
+  await page.getByRole("spinbutton", { name: "day" }).click();
+  await page.keyboard.type("01021702");
+  await page.getByRole("button", { name: "On to symptoms" }).click();
+  await page.getByRole("textbox", { name: /matter/ }).fill("Leaking");
+  await page.getByRole("button", { name: "Find a bed" }).click();
+  await page.getByRole("option", { name: "Crypt 2" }).click();
+  await page.getByRole("button", { name: "Check and sign" }).click();
+  await page.getByRole("checkbox").click();
+}
 
 test("admits a patient with only the keyboard", async ({ page }) => {
   const { keyboard } = page;
@@ -68,4 +84,39 @@ test("keeps the answers when going back a step", async ({ page }) => {
   await expect(page.getByRole("combobox", { name: "Species" })).toHaveText(
     "Slime",
   );
+});
+
+test("a double press admits one patient, and the form starts afresh", async ({
+  page,
+}) => {
+  await page.goto("/admit");
+  await fillUpToSigning(page);
+  await page.getByRole("button", { name: "Admit patient" }).dblclick();
+  await expect(page).toHaveURL("/patients/gerald");
+
+  await nav(page).getByRole("link", { name: "Patients" }).click();
+  await expect(page.getByRole("link", { name: /Gerald/ })).toHaveCount(1);
+  await nav(page).getByRole("link", { name: "Admit" }).click();
+  await expect(page.getByRole("textbox", { name: "Name" })).toHaveValue("");
+  await expect(page.getByText(/something to shout/)).toBeHidden();
+});
+
+test("asks for another bed when the chosen one has been taken", async ({
+  page,
+}) => {
+  await page.goto("/admit");
+  await fillUpToSigning(page);
+  await nav(page).getByRole("link", { name: "Ward" }).click();
+  await page.getByRole("gridcell", { name: /^Crypt 3: Tib/ }).press("Space");
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("Space");
+  await expect(
+    page.getByRole("gridcell", { name: /^Crypt 2: Tib/ }),
+  ).toBeVisible();
+
+  await nav(page).getByRole("link", { name: "Admit" }).click();
+  await page.getByRole("button", { name: "Admit patient" }).click();
+  await expect(page.getByRole("form", { name: "Bed" })).toBeVisible();
+  await expect(page.getByText("That bed has just been taken")).toBeVisible();
+  await expect(page.getByRole("option", { name: "Crypt 2" })).toBeHidden();
 });

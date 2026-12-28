@@ -2,7 +2,7 @@
 
 import { matchesSheet } from "@ui-sdk/core";
 import { Button } from "@ui-sdk/react/button";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { PageHeading } from "@/components/page-heading";
 import { useShift } from "@/components/shift-provider";
 import { PatientDrawer } from "@/components/ward/patient-drawer";
@@ -20,6 +20,15 @@ export function WardScreen() {
   const critical = shift.patients.filter(
     ({ condition }) => condition === "critical",
   ).length;
+
+  useLayoutEffect(
+    () => () => {
+      setDrawer(null);
+      setLifted(null);
+      setRefused("");
+    },
+    [],
+  );
 
   function changeLifted(patientId: string | null) {
     setLifted(patientId);

@@ -190,13 +190,12 @@ export const wardMap = definePrimitive({
     let stopDrag: (() => void) | undefined;
     context.onDestroy(() => stopDrag?.());
 
-    const bedUnder = (x: number, y: number) =>
-      elements<BedProps>(context, "bed").find(({ el }) => {
-        const box = el.getBoundingClientRect();
-        return (
-          x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
-        );
-      })?.props;
+    const bedUnder = (x: number, y: number) => {
+      const top = document.elementFromPoint(x, y);
+      return elements<BedProps>(context, "bed").find(({ el }) =>
+        el.contains(top),
+      )?.props;
+    };
 
     return {
       grid,

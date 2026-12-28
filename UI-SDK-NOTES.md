@@ -25,6 +25,8 @@ Kept while building the Monster Hospital with `@ui-sdk/react` 0.1.0-beta.26.
 - The ward map's arrow keys started from the wrong bed after a click. The docs show the line I left out. An end-to-end test caught it.
 - Refused moves were announced to screen readers but not shown on screen.
 - Unlocking the relic safe dropped keyboard focus.
+- Dropping a patient on the phone's bottom bar moved them to the bed hidden behind it. The library handles the dragging, but finding the bed under the finger is up to you.
+- Next.js keeps a page's state when you leave it, so the ward's drawer and the admission form came back as they were. The types, docs and test helpers don't catch app mistakes like this.
 
 ## Library problems
 

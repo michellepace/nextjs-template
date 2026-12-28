@@ -15,7 +15,7 @@ import {
 import { toast } from "@ui-sdk/react/toast";
 import { Check } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { BedStep } from "@/components/admit/bed-step";
 import { emptyDraft, toAdmission, type Draft } from "@/components/admit/draft";
 import { SignStep } from "@/components/admit/sign-step";
@@ -44,10 +44,11 @@ function stepIndex(value: string | null): number {
 }
 
 export function AdmitScreen() {
-  const { dispatch } = useShift();
+  const { shift, dispatch } = useShift();
   const router = useRouter();
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [current, setCurrent] = useState("who");
+  const [leaving, startLeaving] = useTransition();
   const form = useRef<HTMLFormElement>(null);
   const shownStep = useRef(current);
 
@@ -59,13 +60,20 @@ export function AdmitScreen() {
 
   function admit() {
     const admission = toAdmission(draft);
-    if (!admission) return;
-    const admitted = dispatch({
-      type: "patientAdmitted",
-      admission,
-    }).patients.at(-1);
+    if (!admission || leaving) return;
+    const next = dispatch({ type: "patientAdmitted", admission });
+    if (next === shift) {
+      setDraft({ ...draft, bedId: null });
+      setCurrent("bed");
+      toast.error("That bed has just been taken");
+      return;
+    }
     toast.success(`${admission.name} is tucked in`);
-    router.push(`/patients/${admitted?.id ?? ""}`);
+    startLeaving(() => {
+      setDraft(emptyDraft);
+      setCurrent("who");
+      router.push(`/patients/${next.patients.at(-1)?.id ?? ""}`);
+    });
   }
 
   function advance() {
