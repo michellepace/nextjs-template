@@ -5,6 +5,7 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
 import tseslint from "typescript-eslint";
+import noComments from "./eslint-rules/no-comments.mjs";
 
 // Use eslint-config-next's copy until eslint-plugin-jsx-a11y supports ESLint 10
 const jsxA11y = nextVitals.find((c) => c.plugins?.["jsx-a11y"]).plugins[
@@ -72,6 +73,16 @@ const eslintConfig = defineConfig([
         },
       ],
     },
+  },
+
+  {
+    files: ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
+    ignores: ["*.config.*", ".dependency-cruiser.js", "vitest.setup.ts"],
+    linterOptions: {
+      noInlineConfig: true, // otherwise eslint-disable can silence this rule
+    },
+    plugins: { local: { rules: { "no-comments": noComments } } },
+    rules: { "local/no-comments": "error" },
   },
 
   prettier, // must be last

@@ -1,4 +1,3 @@
-/** "Héllo, World!" -> "hello-world" */
 export function slugify(text: string): string {
   return text
     .normalize("NFKD")
