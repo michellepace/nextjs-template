@@ -1,7 +1,7 @@
 import { toast } from "@/components/shell/toaster";
 import { formatDate } from "@/lib/dates";
 import { readWorkoutData, updateWorkoutData } from "@/lib/workout-store";
-import type { WorkoutType } from "@/lib/workout-types";
+import { workoutTypeLabel, type WorkoutType } from "@/lib/workout-types";
 import {
   addSessions,
   addToLibrary,
@@ -62,7 +62,16 @@ export function saveWorkout(workout: Workout, date: string | null) {
 }
 
 export function setWorkoutType(workout: Workout, type: WorkoutType) {
+  if (type === workout.type) return;
   updateWorkoutData((data) => changeType(data, workout.id, type));
+  toast(`Changed to ${workoutTypeLabel(type)}`, {
+    description: workout.title,
+    action: {
+      label: "Undo",
+      onAction: () =>
+        updateWorkoutData((data) => changeType(data, workout.id, workout.type)),
+    },
+  });
 }
 
 export function removeWorkout(workout: Workout) {

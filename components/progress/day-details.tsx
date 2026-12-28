@@ -13,17 +13,21 @@ export function DayDetails({
   day,
   today,
   planned,
+  isFiltered,
 }: {
   day: string;
   today: string;
   planned: PlannedWorkout[];
+  isFiltered: boolean;
 }) {
   return (
     <section aria-label="Chosen day" aria-live="polite">
       <h2 className="text-base font-bold">{formatDate(day, "long")}</h2>
       {planned.length === 0 ? (
         <p className="py-3 text-sm text-muted-foreground">
-          Nothing planned. A rest day.
+          {isFiltered
+            ? "Nothing of the chosen types."
+            : "Nothing planned. A rest day."}
         </p>
       ) : (
         <ul className="divide-y divide-border">

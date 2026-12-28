@@ -51,7 +51,7 @@ export function WorkoutCard({
             <span className="sr-only"> on YouTube</span>
           </a>
         </h2>
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="mt-1 text-xs wrap-anywhere text-muted-foreground">
           <TypeLabel type={workout.type} /> · {workout.channel}
         </p>
         <p className="mt-1 text-xs text-muted-foreground">
@@ -67,7 +67,7 @@ export function WorkoutCard({
             controller={scheduleDrawer}
             payload={{ kind: "schedule", workoutId: workout.id }}
           >
-            <CalendarPlus aria-hidden="true" />
+            <CalendarPlus aria-hidden="true" className="max-[22rem]:hidden" />
             Schedule<span className="sr-only"> {workout.title}</span>
           </DrawerTrigger>
           <WorkoutMenu workout={workout} />

@@ -5,7 +5,8 @@ import { addWorkoutDrawer } from "@/components/add-workout/add-workout-controlle
 import { AddWorkoutSheet } from "@/components/add-workout/add-workout-sheet";
 import { Toasts } from "@/components/shell/toasts";
 import { unavailableVideoId } from "@/lib/mock-data";
-import { readWorkoutData } from "@/lib/workout-store";
+import { readWorkoutData, updateWorkoutData } from "@/lib/workout-store";
+import { removeFromLibrary } from "@/lib/workouts";
 
 const today = "2026-12-30";
 const user = userEvent.setup();
@@ -82,6 +83,25 @@ test("a new link is looked up, categorised and saved", async () => {
   expect(readWorkoutData().workouts[0]).toMatchObject({
     id: "dQw4w9WgXcQ",
     type: "hiit",
+    inLibrary: true,
+  });
+});
+
+test("adding a removed workout back keeps its title and history", async () => {
+  const [workout] = readWorkoutData().workouts;
+  if (!workout) throw new Error("The mock library is empty");
+  updateWorkoutData((data) => removeFromLibrary(data, workout.id));
+  const sheet = within(await openSheet(null));
+  await user.type(
+    sheet.getByRole("textbox", { name: "YouTube link" }),
+    `https://youtu.be/${workout.id}`,
+  );
+  await user.click(sheet.getByRole("button", { name: "Save to library" }));
+  expect(
+    readWorkoutData().workouts.find(({ id }) => id === workout.id),
+  ).toMatchObject({
+    title: workout.title,
+    type: workout.type,
     inLibrary: true,
   });
 });

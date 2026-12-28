@@ -9,13 +9,19 @@ import { workoutTypeLabel } from "@/lib/workout-types";
 
 const gridLines = [1, 2 / 3, 1 / 3, 0];
 
-function describeDay({ date, types }: DayTotal): string {
+function describeDay({ date, types }: DayTotal, showsNotDone: boolean): string {
   const done = types.filter(({ doneMinutes }) => doneMinutes > 0);
   const amounts = done.map(
     ({ type, doneMinutes }) =>
       `${workoutTypeLabel(type)} ${formatMinutes(doneMinutes)}`,
   );
-  return `${formatDate(date, "long")}: ${amounts.join(", ") || "nothing done"}`;
+  const notDone = types
+    .filter((each) => showsNotDone && each.plannedMinutes > each.doneMinutes)
+    .map(
+      ({ type, plannedMinutes, doneMinutes }) =>
+        `${workoutTypeLabel(type)} ${formatMinutes(plannedMinutes - doneMinutes)} not done`,
+    );
+  return `${formatDate(date, "long")}: ${[...amounts, ...notDone].join(", ") || "nothing done"}`;
 }
 
 export function DayChart({
@@ -83,7 +89,7 @@ export function DayChart({
             <ListboxItem
               key={total.date}
               value={total.date}
-              aria-label={describeDay(total)}
+              aria-label={describeDay(total, showsNotDone)}
               className="group/bar flex h-full min-w-0 flex-1 cursor-pointer flex-col items-stretch gap-0 rounded-md p-0 hover:bg-foreground/5 data-highlighted:bg-transparent data-selected:bg-foreground/8"
             >
               <span
@@ -133,7 +139,7 @@ function DayTick({
     <span className="flex h-11 shrink-0 flex-col items-center justify-center text-xs leading-tight text-muted-foreground">
       <span>{weekday.slice(0, 1)}</span>
       <span
-        className={`font-semibold whitespace-nowrap tabular-nums ${date === today ? "rounded-full bg-primary px-1 text-primary-foreground" : "text-foreground"} ${isLabelled || date === today ? "" : "invisible"}`}
+        className={`font-semibold whitespace-nowrap tabular-nums max-[22rem]:text-[0.625rem] ${date === today ? "rounded-full bg-primary px-1 text-primary-foreground" : "text-foreground"} ${isLabelled || date === today ? "" : "invisible"}`}
       >
         {formatDate(date, "dayOfMonth")}
       </span>

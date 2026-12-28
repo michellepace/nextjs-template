@@ -15,7 +15,12 @@ export function TypeBreakdown({ totals }: { totals: TypeTotal[] }) {
       <h2 id="by-type-heading" className="text-base font-bold">
         Done against planned
       </h2>
-      <div className="mt-3 grid gap-4">
+      {totals.length === 0 && (
+        <p className="mt-2 text-sm text-muted-foreground">
+          Nothing planned in this period.
+        </p>
+      )}
+      <div className="mt-3 grid gap-4 empty:hidden">
         {totals.map(({ type, doneMinutes, plannedMinutes }) => {
           const amount = `${formatMinutes(doneMinutes)} of ${formatMinutes(plannedMinutes)}`;
           return (

@@ -46,6 +46,7 @@ test("filtering by type changes the total and the chart", async () => {
     }),
   ).toBeTruthy();
   expect(screen.getAllByRole("meter")).toHaveLength(1);
+  expect(screen.getByText("Nothing of the chosen types.")).toBeTruthy();
 });
 
 test("the period changes, and there is nothing later than now", async () => {
@@ -62,4 +63,15 @@ test("the weekly goal moves in quarter hours from the keyboard", async () => {
   screen.getByRole("slider", { name: "Weekly goal" }).focus();
   await user.keyboard("{ArrowRight}");
   expect(readWorkoutData().weeklyGoalMinutes).toBe(195);
+});
+
+test("bars name what was not done once it is shown", async () => {
+  await user.click(
+    screen.getByRole("switch", { name: "Show workouts I haven’t done" }),
+  );
+  expect(
+    chart().getByRole("option", {
+      name: "Thursday 31 December: Stretching 18 min not done",
+    }),
+  ).toBeTruthy();
 });

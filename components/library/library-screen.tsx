@@ -7,11 +7,12 @@ import {
   Select,
   SelectContent,
   SelectItem,
+  SelectItemIndicator,
   SelectTrigger,
   SelectValue,
 } from "@ui-sdk/react/select";
 import { Plus } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { addWorkoutDrawer } from "@/components/add-workout/add-workout-controller";
 import { WorkoutCard } from "@/components/library/workout-card";
 import { RemovalDialog } from "@/components/library/workout-menu";
@@ -38,6 +39,7 @@ export function LibraryScreen() {
 }
 
 function Library({ today, data }: WorkoutStore) {
+  const searchField = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [types, setTypes] = useState<WorkoutType[]>([]);
   const [sort, setSort] = useState<LibrarySort>("recent");
@@ -79,6 +81,7 @@ function Library({ today, data }: WorkoutStore) {
       <div className="grid gap-3">
         <div className="flex flex-col gap-3 sm:flex-row">
           <Input
+            ref={searchField}
             type="search"
             aria-label="Search library"
             placeholder="Search title, channel or type"
@@ -101,6 +104,7 @@ function Library({ today, data }: WorkoutStore) {
               {librarySorts.map(({ value, label }) => (
                 <SelectItem key={value} value={value}>
                   {label}
+                  <SelectItemIndicator />
                 </SelectItem>
               ))}
             </SelectContent>
@@ -120,6 +124,7 @@ function Library({ today, data }: WorkoutStore) {
               onClick={() => {
                 setQuery("");
                 setTypes([]);
+                searchField.current?.focus();
               }}
             >
               Clear search and filters

@@ -33,13 +33,13 @@ const clipboardBlocked =
   "Your browser blocked the clipboard. Press and hold the field to paste.";
 
 export function LinkTab({
-  library,
+  workouts,
   date,
   onDateChange,
   today,
   onAdded,
 }: {
-  library: Workout[];
+  workouts: Workout[];
   date: string | null;
   onDateChange: (date: string | null) => void;
   today: string;
@@ -59,9 +59,13 @@ export function LinkTab({
       setLookup({ status: "idle" });
       return;
     }
-    const saved = library.find((workout) => workout.id === id);
+    const saved = workouts.find((workout) => workout.id === id);
     if (saved) {
-      setLookup({ status: "found", workout: saved, wasSaved: true });
+      setLookup({
+        status: "found",
+        workout: saved.inLibrary ? saved : { ...saved, addedOn: today },
+        wasSaved: saved.inLibrary,
+      });
       return;
     }
     setLookup({ status: "loading" });
@@ -100,13 +104,17 @@ export function LinkTab({
   function submit(event: SyntheticEvent) {
     event.preventDefault();
     if (lookup.status === "found") {
-      saveWorkout(lookup.workout, date);
+      if (date || !lookup.wasSaved) saveWorkout(lookup.workout, date);
       onAdded();
     } else {
       if (lookup.status === "idle") rejectLink();
       linkField.current?.focus();
     }
   }
+
+  const isSaved = lookup.status === "found" && lookup.wasSaved;
+  const saveLabel = isSaved ? "Done" : "Save to library";
+  const submitLabel = date ? "Add workout" : saveLabel;
 
   return (
     <form noValidate onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
@@ -163,7 +171,7 @@ export function LinkTab({
       </div>
       <div className="border-t border-border p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <Button type="submit" data-variant="solid" className="w-full">
-          {date ? "Add workout" : "Save to library"}
+          {submitLabel}
         </Button>
       </div>
     </form>

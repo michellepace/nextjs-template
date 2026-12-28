@@ -66,11 +66,11 @@ function SchedulePanel({ request }: { request: ScheduleRequest }) {
 
   return (
     <>
-      <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-6">
-        <DrawerTitle className="pr-12 text-xl font-extrabold font-stretch-125%">
-          {moving ? "Move workout" : "Schedule workout"}
-        </DrawerTitle>
-        <div className="mt-4 flex gap-3">
+      <DrawerTitle className="px-5 pt-6 pr-16 text-xl font-extrabold font-stretch-125%">
+        {moving ? "Move workout" : "Schedule workout"}
+      </DrawerTitle>
+      <div className="min-h-0 flex-1 overflow-y-auto px-5">
+        <div className="flex gap-3">
           <Thumbnail
             video={workout}
             type={workout.type}
@@ -104,13 +104,15 @@ function SchedulePanel({ request }: { request: ScheduleRequest }) {
           </CalendarNext>
           <CalendarGrid className="w-full table-fixed">
             <CalendarWeekdays>
-              {(index) => <CalendarWeekday index={index} />}
+              {(index) => (
+                <CalendarWeekday index={index} className="w-auto min-w-0" />
+              )}
             </CalendarWeekdays>
             <CalendarWeeks>
               {(cell) => (
                 <CalendarDay
                   value={cell.date}
-                  className="group/day relative data-today:font-extrabold"
+                  className="group/day relative w-auto min-w-0 data-today:font-extrabold"
                 >
                   {({ label }) => (
                     <>

@@ -75,6 +75,7 @@ function Progress({ today, data }: WorkoutStore) {
     ),
   );
   const summary = summarise(soFar);
+  const hasEarlier = data.sessions.some(({ date }) => date < firstDay);
   const selectedDay = days.includes(chosenDay) ? chosenDay : lastDay;
 
   return (
@@ -102,7 +103,7 @@ function Progress({ today, data }: WorkoutStore) {
               <SegmentedControlItem
                 key={period.weeks}
                 value={String(period.weeks)}
-                className="max-md:px-2.5"
+                className="max-md:px-2.5 max-[22rem]:px-1.5 max-[22rem]:text-sm"
               >
                 {period.label}
               </SegmentedControlItem>
@@ -111,6 +112,8 @@ function Progress({ today, data }: WorkoutStore) {
           <div className="flex gap-1.5">
             <Button
               aria-label="Earlier"
+              disabled={!hasEarlier}
+              focusableWhenDisabled
               onClick={() => setPeriodsBack(periodsBack + 1)}
             >
               <ChevronLeft aria-hidden="true" />
@@ -133,13 +136,9 @@ function Progress({ today, data }: WorkoutStore) {
               {formatMinutes(summary.doneMinutes)}
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
-              {summary.doneCount} of {summary.plannedCount} workouts done,{" "}
-              {compare(
-                summary.doneMinutes,
-                before.doneMinutes,
-                periodsBack === 0,
-              )}
-              .
+              {summary.plannedCount === 0
+                ? "No workouts planned."
+                : `${String(summary.doneCount)} of ${String(summary.plannedCount)} workouts done, ${compare(summary.doneMinutes, before.doneMinutes, periodsBack === 0)}.`}
             </p>
           </div>
           <TypeFilter types={types} onTypesChange={setTypes} />
@@ -160,6 +159,7 @@ function Progress({ today, data }: WorkoutStore) {
           <DayDetails
             day={selectedDay}
             today={today}
+            isFiltered={types.length > 0}
             planned={inPeriod.filter(
               ({ session }) => session.date === selectedDay,
             )}

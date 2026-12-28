@@ -44,14 +44,24 @@ function refreshToday() {
     publish({ ...currentStore(), today });
 }
 
+function followOtherTabs({ key }: StorageEvent) {
+  if (key !== storageKey && key !== null) return;
+  const { today } = currentStore();
+  publish({ today, data: savedData() ?? mockWorkoutData(today) });
+}
+
 function subscribe(listener: () => void) {
-  if (listeners.size === 0)
+  if (listeners.size === 0) {
     document.addEventListener("visibilitychange", refreshToday);
+    addEventListener("storage", followOtherTabs);
+  }
   listeners.add(listener);
   return () => {
     listeners.delete(listener);
-    if (listeners.size === 0)
+    if (listeners.size === 0) {
       document.removeEventListener("visibilitychange", refreshToday);
+      removeEventListener("storage", followOtherTabs);
+    }
   };
 }
 
@@ -66,7 +76,7 @@ export function readWorkoutData(): WorkoutData {
 export function updateWorkoutData(
   change: (data: WorkoutData) => WorkoutData,
 ): void {
-  const data = change(currentStore().data);
+  const data = change(savedData() ?? currentStore().data);
   localStorage.setItem(storageKey, JSON.stringify(data));
   publish({ ...currentStore(), data });
 }

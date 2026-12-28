@@ -40,6 +40,7 @@ test("type filters add up, and combine with search", async () => {
     screen.getByRole("button", { name: "Clear search and filters" }),
   );
   expect(titles()).toHaveLength(libraryWorkouts(readWorkoutData()).length);
+  expect(document.activeElement).toBe(screen.getByLabelText("Search library"));
 });
 
 test("the shortest workouts can come first", async () => {
@@ -83,4 +84,5 @@ test("the menu changes a workout's type", async () => {
     (workout) => workout.title === title,
   );
   expect(changed?.type).toBe("hiit");
+  expect(await screen.findByText("Changed to HIIT")).toBeTruthy();
 });

@@ -9,6 +9,7 @@ import {
 } from "@ui-sdk/react/drawer";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
+import { clearToastsOnPhone } from "@/components/shell/toaster";
 import { useMediaQuery } from "@/components/shell/use-media-query";
 
 export function Sheet<Request>({
@@ -20,7 +21,11 @@ export function Sheet<Request>({
 }) {
   const isWide = useMediaQuery("(min-width: 48rem)");
   return (
-    <Drawer controller={controller} side={isWide ? "right" : "bottom"}>
+    <Drawer
+      controller={controller}
+      onOpenChange={clearToastsOnPhone}
+      side={isWide ? "right" : "bottom"}
+    >
       <DrawerBackdrop />
       <DrawerContent<Request> className="gap-4 border-0 p-0 data-[side=bottom]:h-[calc(100dvh-3rem)] data-[side=bottom]:max-h-none data-[side=bottom]:rounded-t-3xl data-[side=right]:w-md">
         {({ payload }) => (

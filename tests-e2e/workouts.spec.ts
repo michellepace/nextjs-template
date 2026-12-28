@@ -181,4 +181,24 @@ test("a long title never makes the page scroll sideways", async ({ page }) => {
     );
     expect(sideways, path).toBeLessThanOrEqual(0);
   }
+  await page.goto("/library");
+  await page
+    .getByRole("button", { name: /^Schedule / })
+    .first()
+    .click();
+  await expect(
+    page.getByRole("gridcell", { name: /^Sunday/ }).first(),
+  ).toBeInViewport({ ratio: 1 });
+});
+
+test("two open tabs keep each other's changes", async ({ page, context }) => {
+  await openWeek(page, "Next week");
+  const other = await context.newPage();
+  await openWeek(other, "Next week");
+
+  await page.getByRole("checkbox").first().click();
+  await expect(other.getByRole("checkbox").first()).toBeChecked();
+  await other.getByRole("checkbox").last().click();
+  await expect(page.getByRole("checkbox").last()).toBeChecked();
+  await expect(page.getByRole("checkbox").first()).toBeChecked();
 });

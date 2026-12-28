@@ -53,7 +53,7 @@ function AddWorkoutPanel({ initialDate }: { initialDate: string | null }) {
         </TabsPanel>
         <TabsPanel value="link" className={panelClass}>
           <LinkTab
-            library={library}
+            workouts={store.data.workouts}
             date={date}
             onDateChange={setDate}
             today={store.today}

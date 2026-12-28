@@ -16,6 +16,8 @@
 - Put `aria-label` on buttons with visible text, which the skill warns against. The default stylesheet squashed them into icon buttons.
 - Missed one jsdom stub the skill lists. Popups were then "not found", which pointed nowhere near the cause.
 - Matched toast text in tests without `exact`. The screen reader announcement holds the same words.
+- Expected a radio item in a menu to close it. It stays open by default, as documented; `closeOnSelect` closes it.
+- Toasts sit above open sheets and menus, so on a phone they cover choices. I dismiss them when a sheet or menu opens.
 - `checkDirection` can't test arrows that only work after a pick-up, so I wrote that test by hand.
 
 ## Testing the custom board

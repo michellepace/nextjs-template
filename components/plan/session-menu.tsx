@@ -19,6 +19,7 @@ import {
   Sun,
   Trash2,
 } from "lucide-react";
+import { clearToastsOnPhone } from "@/components/shell/toaster";
 import { scheduleDrawer } from "@/components/schedule/schedule-controller";
 import { moveToDay, removeFromDay } from "@/components/workout/session-actions";
 import { formatDate } from "@/lib/dates";
@@ -54,7 +55,7 @@ export function SessionMenu({
   }
 
   return (
-    <Menu presentation="auto" onAction={run}>
+    <Menu presentation="auto" onOpenChange={clearToastsOnPhone} onAction={run}>
       <MenuTrigger
         aria-label={`Options for ${workout.title}, ${formatDate(session.date, "weekdayLong")}`}
         className={`border-0 text-muted-foreground hover:text-foreground ${className}`}

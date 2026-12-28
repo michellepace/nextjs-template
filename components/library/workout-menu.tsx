@@ -26,6 +26,7 @@ import {
   removeWorkout,
   setWorkoutType,
 } from "@/components/workout/library-actions";
+import { clearToastsOnPhone } from "@/components/shell/toaster";
 import { TypeLabel } from "@/components/workout/type-label";
 import { isWorkoutType, workoutTypes } from "@/lib/workout-types";
 import type { Workout } from "@/lib/workouts";
@@ -73,6 +74,7 @@ export function WorkoutMenu({
   return (
     <Menu
       presentation="auto"
+      onOpenChange={clearToastsOnPhone}
       onAction={(action) => {
         if (action === "remove") void askToRemove();
       }}
@@ -92,7 +94,7 @@ export function WorkoutMenu({
         >
           <MenuGroupLabel>Workout type</MenuGroupLabel>
           {workoutTypes.map(({ id }) => (
-            <MenuRadioItem key={id} value={id}>
+            <MenuRadioItem key={id} value={id} closeOnSelect>
               <span className="flex-1">
                 <TypeLabel type={id} />
               </span>
