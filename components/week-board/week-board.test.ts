@@ -22,8 +22,11 @@ const markup = `<root>
   </day>
 </root>`;
 
-function mountBoard(options: Partial<WeekBoardOptions> = {}) {
-  return mount(weekBoard, { days, ...names, ...options }, markup);
+function mountBoard(
+  options: Partial<WeekBoardOptions> = {},
+  boardMarkup = markup,
+) {
+  return mount(weekBoard, { days, ...names, ...options }, boardMarkup);
 }
 
 test.for([
@@ -41,6 +44,7 @@ test.for([
         source: "keyboard",
       });
       expect(board.announced.join(" ")).toContain("Tuesday");
+      expect(board.announced.join(" ")).toContain("Leg day");
     } finally {
       board.unmount();
     }
@@ -68,6 +72,29 @@ test("Up carries a workout past the start of a day to the end of the one before"
     await board.keys("ArrowUp", "ArrowUp", "Space");
     expect(board.changes.at(-1)).toMatchObject({
       value: { mon: ["legs", "core", "stretch"], tue: [], wed: [] },
+    });
+  } finally {
+    board.unmount();
+  }
+});
+
+test("Up moves the last workout of a day up within that day", async () => {
+  const board = mountBoard(
+    { days: { mon: ["stretch"], tue: ["legs", "core"] } },
+    `<root>
+      <day value="mon">
+        <item value="stretch"><handle aria-label="Move Stretch">≡</handle></item>
+      </day>
+      <day value="tue">
+        <item value="legs"><handle aria-label="Move Leg day">≡</handle></item>
+        <item value="core"><handle aria-label="Move Core">≡</handle></item>
+      </day>
+    </root>`,
+  );
+  try {
+    await board.keys("Tab", "Tab", "Tab", "Space", "ArrowUp", "Space");
+    expect(board.changes.at(-1)).toMatchObject({
+      value: { mon: ["stretch"], tue: ["core", "legs"] },
     });
   } finally {
     board.unmount();

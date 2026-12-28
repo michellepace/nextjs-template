@@ -60,9 +60,9 @@ export const weekBoard = definePrimitive({
       const items = draft.lists[days[dayIndex] ?? ""] ?? [];
       const goesUp = event.key === "ArrowUp";
       if (items.at(goesUp ? 0 : -1) !== item) return false;
-      event.preventDefault();
       const nextDay = days[dayIndex + (goesUp ? -1 : 1)];
-      if (nextDay === undefined) return true;
+      if (nextDay === undefined) return false;
+      event.preventDefault();
       transfer.moveTo(
         nextDay,
         goesUp ? (draft.lists[nextDay]?.length ?? 0) : 0,

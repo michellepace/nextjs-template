@@ -5,6 +5,7 @@
 - The custom week board (`createTransfer` in a `definePrimitive`) typechecked on the first try, and 8 of its 9 first tests passed.
 - Drawer, Tabs, Select, Listbox, Calendar, Radio, Field and Toast: about 900 lines written from the docs with no type errors.
 - Keyboard drag, focus after a move, Escape and screen reader messages all worked with no code from me.
+- Playwright found everything by role and name, with no test ids.
 
 ## Guessed wrong
 
@@ -17,6 +18,10 @@
 - Matched toast text in tests without `exact`. The screen reader announcement holds the same words.
 - `checkDirection` can't test arrows that only work after a pick-up, so I wrote that test by hand.
 
+## Testing the custom board
+
+Broke the board 11 ways on purpose. The first tests caught 7. Two gaps got new assertions, pointer dragging is covered end to end, and one showed a line of mine was redundant because the library already handled it.
+
 ## Faults in the library
 
 - An empty `<CalendarPrevious />`, as its docs show it, draws two arrows with the default stylesheet: a "‹" character and a chevron. I passed my own icon.
@@ -25,3 +30,7 @@
 ## Looked up
 
 - `createTransfer`, dragging by a handle, Drawer controllers, Listbox `activation="manual"` and the default stylesheet.
+
+## Size
+
+Production bundle of the parts this app uses, compressed, without React: 165 KB, against 116 KB for the shadcn/ui equivalents (Radix, Sonner, Vaul, React DayPicker, dnd-kit), or 246 KB with Recharts. The default stylesheet adds 14 KB.
