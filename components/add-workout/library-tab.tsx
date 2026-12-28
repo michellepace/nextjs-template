@@ -13,7 +13,7 @@ import { DaySelect } from "@/components/add-workout/day-select";
 import { scheduleWorkouts } from "@/components/workout/library-actions";
 import { Thumbnail } from "@/components/workout/thumbnail";
 import { TypeLabel } from "@/components/workout/type-label";
-import { workoutsMatching } from "@/lib/library-search";
+import { workoutsMatching } from "@/lib/library";
 import type { Workout } from "@/lib/workouts";
 
 export function LibraryTab({

@@ -13,6 +13,7 @@ import {
   CalendarWeeks,
 } from "@ui-sdk/react/calendar";
 import { DrawerDescription, DrawerTitle } from "@ui-sdk/react/drawer";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import {
   scheduleDrawer,
@@ -94,18 +95,22 @@ function SchedulePanel({ request }: { request: ScheduleRequest }) {
           fixedWeeks
           className="mt-4 grid w-full rounded-none border-0 p-0"
         >
-          <CalendarPrevious />
+          <CalendarPrevious>
+            <ChevronLeft aria-hidden="true" />
+          </CalendarPrevious>
           <CalendarHeading className="text-center text-base font-bold" />
-          <CalendarNext />
-          <CalendarGrid className="w-full">
+          <CalendarNext>
+            <ChevronRight aria-hidden="true" />
+          </CalendarNext>
+          <CalendarGrid className="w-full table-fixed">
             <CalendarWeekdays>
-              {(index) => <CalendarWeekday index={index} className="w-full" />}
+              {(index) => <CalendarWeekday index={index} />}
             </CalendarWeekdays>
             <CalendarWeeks>
               {(cell) => (
                 <CalendarDay
                   value={cell.date}
-                  className="group/day relative w-full data-today:font-extrabold"
+                  className="group/day relative data-today:font-extrabold"
                 >
                   {({ label }) => (
                     <>
@@ -113,7 +118,7 @@ function SchedulePanel({ request }: { request: ScheduleRequest }) {
                       {busyDays.has(cell.date) && (
                         <span
                           aria-hidden="true"
-                          className="absolute bottom-1 size-1 rounded-full bg-current"
+                          className="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-current"
                         />
                       )}
                     </>

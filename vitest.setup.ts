@@ -27,6 +27,11 @@ Object.assign(document, {
   elementFromPoint: () => null,
   elementsFromPoint: () => [],
 });
+document.head.append(
+  Object.assign(document.createElement("style"), {
+    textContent: "[popover] { display: block !important }",
+  }),
+);
 vi.stubGlobal(
   "ResizeObserver",
   class {

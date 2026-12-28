@@ -1,9 +1,12 @@
 import { toast } from "@ui-sdk/react/toast";
 import { formatDate } from "@/lib/dates";
-import { updateWorkoutData } from "@/lib/workout-store";
+import { readWorkoutData, updateWorkoutData } from "@/lib/workout-store";
+import type { WorkoutType } from "@/lib/workout-types";
 import {
   addSessions,
   addToLibrary,
+  changeType,
+  removeFromLibrary,
   removeSession,
   type Session,
   type Workout,
@@ -56,4 +59,25 @@ export function saveWorkout(workout: Workout, date: string | null) {
   updateWorkoutData((data) => addToLibrary(data, workout));
   if (date) scheduleWorkouts([workout], [date]);
   else toast("Saved to your library", { description: workout.title });
+}
+
+export function setWorkoutType(workout: Workout, type: WorkoutType) {
+  updateWorkoutData((data) => changeType(data, workout.id, type));
+}
+
+export function removeWorkout(workout: Workout) {
+  const dropped = readWorkoutData().sessions.filter(
+    (session) => session.workoutId === workout.id && !session.done,
+  );
+  updateWorkoutData((data) => removeFromLibrary(data, workout.id));
+  toast("Removed from your library", {
+    description: workout.title,
+    action: {
+      label: "Undo",
+      onAction: () =>
+        updateWorkoutData((data) =>
+          addSessions(addToLibrary(data, workout), dropped),
+        ),
+    },
+  });
 }
