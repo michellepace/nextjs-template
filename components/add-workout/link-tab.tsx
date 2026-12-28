@@ -47,6 +47,7 @@ export function LinkTab({
 }) {
   const [link, setLink] = useState("");
   const [lookup, setLookup] = useState<Lookup>({ status: "idle" });
+  const linkField = useRef<HTMLInputElement>(null);
   const latestId = useRef<string | null>(null);
 
   async function changeLink(text: string) {
@@ -82,12 +83,15 @@ export function LinkTab({
     );
   }
 
+  function rejectLink() {
+    setLookup({ status: "failed", message: notALink });
+  }
+
   async function pasteLink() {
     try {
       const text = await navigator.clipboard.readText();
       await changeLink(text);
-      if (videoIdFromUrl(text) === null)
-        setLookup({ status: "failed", message: notALink });
+      if (videoIdFromUrl(text) === null) rejectLink();
     } catch {
       setLookup({ status: "failed", message: clipboardBlocked });
     }
@@ -98,8 +102,9 @@ export function LinkTab({
     if (lookup.status === "found") {
       saveWorkout(lookup.workout, date);
       onAdded();
-    } else if (lookup.status === "idle") {
-      setLookup({ status: "failed", message: notALink });
+    } else {
+      if (lookup.status === "idle") rejectLink();
+      linkField.current?.focus();
     }
   }
 
@@ -110,7 +115,12 @@ export function LinkTab({
           <FieldLabel>YouTube link</FieldLabel>
           <div className="flex w-full gap-2">
             <Input
+              ref={linkField}
               value={link}
+              onBlur={() => {
+                if (link.trim() !== "" && lookup.status === "idle")
+                  rejectLink();
+              }}
               onValueChange={(text) => void changeLink(text)}
               inputMode="url"
               autoComplete="off"

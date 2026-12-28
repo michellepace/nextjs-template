@@ -28,6 +28,10 @@ export function WeekStrip({
             <li key={day}>
               <a
                 href={`#${dayAnchor(day)}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  document.getElementById(dayAnchor(day))?.scrollIntoView();
+                }}
                 aria-label={`${formatDate(day, "long")}, ${String(doneCount)} of ${String(ofDay.length)} done`}
                 aria-current={day === today ? "date" : undefined}
                 className="group flex h-full flex-col items-center gap-1 rounded-lg py-1 no-underline"

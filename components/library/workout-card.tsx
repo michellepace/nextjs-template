@@ -40,7 +40,7 @@ export function WorkoutCard({
         <Thumbnail video={workout} type={workout.type} />
       </a>
       <div className="flex min-w-0 flex-1 flex-col">
-        <h2 className="text-sm leading-snug font-semibold md:text-base md:leading-snug">
+        <h2 className="text-sm leading-snug font-semibold wrap-anywhere md:text-base md:leading-snug">
           <a
             href={watchUrl(workout.id)}
             target="_blank"

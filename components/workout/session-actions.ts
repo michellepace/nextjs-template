@@ -1,4 +1,4 @@
-import { toast } from "@ui-sdk/react/toast";
+import { toast } from "@/components/shell/toaster";
 import { formatDate } from "@/lib/dates";
 import { readWorkoutData, updateWorkoutData } from "@/lib/workout-store";
 import {

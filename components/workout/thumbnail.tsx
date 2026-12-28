@@ -64,21 +64,23 @@ function isMirrored(id: string): boolean {
 export function Thumbnail({
   video,
   type,
+  isFaded = false,
   className = "",
 }: {
   video: Pick<VideoDetails, "id" | "durationSeconds">;
   type: WorkoutType;
+  isFaded?: boolean;
   className?: string;
 }) {
   return (
     <span
-      className={`relative block aspect-video overflow-hidden rounded-lg ${typeFill[type]} ${className}`}
+      className={`relative block aspect-video overflow-hidden rounded-lg ${className}`}
     >
       <svg
         aria-hidden="true"
         viewBox="0 0 160 90"
         preserveAspectRatio="xMidYMid slice"
-        className={`size-full fill-white ${isMirrored(video.id) ? "-scale-x-100" : ""}`}
+        className={`size-full fill-white ${typeFill[type]} ${isFaded ? "opacity-45" : ""} ${isMirrored(video.id) ? "-scale-x-100" : ""}`}
       >
         {motifs[type]}
       </svg>

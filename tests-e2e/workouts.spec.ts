@@ -146,3 +146,39 @@ test("progress follows what is ticked on the plan", async ({ page }) => {
       .first(),
   ).toContainText(wasDone ? "Not done" : /· Done/);
 });
+
+test("a library workout added from another week lands in that week", async ({
+  page,
+}) => {
+  await openWeek(page, "Next week");
+  await page.getByRole("button", { name: "Add workout" }).click();
+  const sheet = page.getByRole("dialog", { name: "Add a workout" });
+  await sheet.getByRole("option", { name: /^One Kettlebell/ }).click();
+  await sheet.getByRole("button", { name: "Add 1 workout" }).click();
+  await expect(dayList(page, 0)).toContainText("One Kettlebell");
+});
+
+test("a long title never makes the page scroll sideways", async ({ page }) => {
+  await page.addInitScript(() => {
+    const saved = localStorage.getItem("pressplay");
+    if (saved)
+      localStorage.setItem(
+        "pressplay",
+        saved.replaceAll(
+          "Pilates Core: The Slow Hundred",
+          "Ganzkörperkrafttraining".repeat(4),
+        ),
+      );
+  });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await openWeek(page, "Next week");
+  await page.getByRole("checkbox").first().click();
+  for (const path of ["/", "/library", "/progress"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    const sideways = await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    );
+    expect(sideways, path).toBeLessThanOrEqual(0);
+  }
+});

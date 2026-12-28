@@ -7,10 +7,15 @@ import {
   ToastRegion,
   ToastTitle,
 } from "@ui-sdk/react/toast";
+import { toast } from "@/components/shell/toaster";
 
 export function Toasts() {
   return (
-    <ToastRegion className="max-md:mb-[calc(5rem+env(safe-area-inset-bottom))]">
+    <ToastRegion
+      toaster={toast}
+      align="center"
+      className="max-md:mb-[calc(5rem+env(safe-area-inset-bottom))]"
+    >
       {() => (
         <Toast className="flex flex-nowrap items-center justify-between gap-4 rounded-xl border-0 bg-primary p-4 text-primary-foreground">
           <div className="min-w-0">

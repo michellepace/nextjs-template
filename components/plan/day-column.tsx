@@ -28,7 +28,7 @@ export function DayColumn({
     <section
       id={dayAnchor(day)}
       aria-labelledby={`${dayAnchor(day)}-heading`}
-      className="flex scroll-mt-28 flex-col gap-2 lg:min-w-0"
+      className="flex min-w-0 scroll-mt-28 flex-col gap-2"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-baseline gap-2 lg:flex-col lg:gap-0">
@@ -61,7 +61,7 @@ export function DayColumn({
       <WeekBoardDay
         value={day}
         aria-label={formatDate(day, "long")}
-        className={`flex min-h-14 flex-1 flex-col gap-2 rounded-2xl p-1.5 data-target:outline-2 data-target:outline-ring data-target:outline-dashed lg:min-h-96 ${isToday ? "bg-primary/12" : "bg-border/50"}`}
+        className={`flex min-h-14 flex-1 flex-col gap-2 rounded-2xl p-1.5 data-target:outline-2 data-target:outline-ring data-target:outline-dashed lg:min-h-96 ${isToday ? "bg-ring/18" : "bg-border/50"}`}
       >
         {planned.map((entry) => (
           <SessionCard
