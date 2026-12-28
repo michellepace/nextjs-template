@@ -7,5 +7,19 @@ export default defineConfig({
     include: ["**/*.test.{ts,tsx}"],
     exclude: [...configDefaults.exclude, "**/.claude/**"],
     setupFiles: ["./vitest.setup.ts"],
+    projects: [
+      {
+        extends: true,
+        test: { name: "logic", exclude: ["components/**"] },
+      },
+      {
+        extends: true,
+        test: {
+          name: "dom",
+          include: ["components/**/*.test.ts"],
+          environment: "jsdom",
+        },
+      },
+    ],
   },
 });

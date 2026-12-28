@@ -1,6 +1,5 @@
 {
   "$schema": "./node_modules/knip/schema.json",
-  "ignoreDependencies": ["@ui-sdk/react"],
   "ignoreIssues": {
     "components/ui/**": ["exports", "types"]
   }
