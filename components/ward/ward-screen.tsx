@@ -16,7 +16,7 @@ export function WardScreen() {
   const [refused, setRefused] = useState("");
   const [selected, setSelected] = useState("");
   const [drawer, setDrawer] = useState<"bottom" | "right" | null>(null);
-  const liftedPatient = findPatient(shift, lifted ?? "");
+  const liftedPatient = findPatient(shift, lifted);
   const critical = shift.patients.filter(
     ({ condition }) => condition === "critical",
   ).length;

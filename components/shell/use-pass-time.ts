@@ -3,17 +3,12 @@
 import { toast } from "@ui-sdk/react/toast";
 import { useShift } from "@/components/shift-provider";
 import { clockTime } from "@/lib/hospital/clock";
-import { shiftReducer } from "@/lib/hospital/shift";
 
 export function usePassTime() {
   const { shift, dispatch } = useShift();
   return (minutes: number) => {
-    const action = { type: "timePassed", minutes } as const;
-    const next = shiftReducer(shift, action);
-    dispatch(action);
-    const raised = next.alarms.filter(
-      ({ id }) => !shift.alarms.some((alarm) => alarm.id === id),
-    );
+    const next = dispatch({ type: "timePassed", minutes });
+    const raised = next.alarms.filter(({ at }) => at > shift.now);
     const [latest, ...others] = raised;
     if (!latest) {
       toast.info(`${clockTime(next.now)} and all is well`);

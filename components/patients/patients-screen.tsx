@@ -31,18 +31,28 @@ const conditionFilters = [
 
 const severity = { critical: 0, watch: 1, stable: 2 };
 
-const sortOrders: Record<string, (a: Patient, b: Patient) => number> = {
-  severity: (a, b) => severity[a.condition] - severity[b.condition],
-  name: (a, b) => a.name.localeCompare(b.name),
-  menace: (a, b) => b.vitals.menace - a.vitals.menace,
-  age: (a, b) => b.age - a.age,
-};
-
 const sortOptions = [
-  { value: "severity", label: "Most urgent" },
-  { value: "name", label: "Name" },
-  { value: "menace", label: "Most menacing" },
-  { value: "age", label: "Oldest" },
+  {
+    value: "severity",
+    label: "Most urgent",
+    compare: (a: Patient, b: Patient) =>
+      severity[a.condition] - severity[b.condition],
+  },
+  {
+    value: "name",
+    label: "Name",
+    compare: (a: Patient, b: Patient) => a.name.localeCompare(b.name),
+  },
+  {
+    value: "menace",
+    label: "Most menacing",
+    compare: (a: Patient, b: Patient) => b.vitals.menace - a.vitals.menace,
+  },
+  {
+    value: "age",
+    label: "Oldest",
+    compare: (a: Patient, b: Patient) => b.age - a.age,
+  },
 ];
 
 function matches(patient: Patient, query: string): boolean {
@@ -64,7 +74,7 @@ export function PatientsScreen() {
         (condition === "all" || patient.condition === condition) &&
         matches(patient, query),
     )
-    .sort(sortOrders[sort ?? "severity"] ?? (() => 0));
+    .sort(sortOptions.find(({ value }) => value === sort)?.compare);
 
   return (
     <>
@@ -131,7 +141,7 @@ export function PatientsScreen() {
                 </span>
                 <span className="block text-sm text-muted-foreground">
                   {speciesNames[patient.species]},{" "}
-                  {findBed(patient.bedId)?.name ?? "no bed"}
+                  {findBed(patient.bedId)?.name}
                 </span>
                 <span className="mt-1 block">{patient.complaint}</span>
               </span>

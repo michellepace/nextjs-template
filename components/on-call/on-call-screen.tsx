@@ -34,7 +34,7 @@ const ringTime = 1500;
 export function OnCallScreen() {
   const { shift, dispatch } = useShift();
   const [date, setDate] = useState<string>(tonight);
-  const onDuty = findStaff(shift.onCall[tonight] ?? "");
+  const onDuty = findStaff(shift.onCall[tonight]);
 
   async function page() {
     if (!onDuty) return;
@@ -88,7 +88,7 @@ export function OnCallScreen() {
               </CalendarWeekdays>
               <CalendarWeeks>
                 {(cell) => {
-                  const member = findStaff(shift.onCall[cell.date] ?? "");
+                  const member = findStaff(shift.onCall[cell.date]);
                   const day = formatLongDay(cell.date);
                   return (
                     <CalendarDay

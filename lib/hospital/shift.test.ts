@@ -111,10 +111,9 @@ test.prop([fc.array(fc.tuple(anyPatient, anyBed), { maxLength: 30 })])(
     }, openingShift);
 
     const occupied = end.patients.map(({ bedId }) => bedId);
-    expect(occupied).not.toContain(null);
     expect(new Set(occupied).size).toBe(openingShift.patients.length);
     for (const { species, bedId } of end.patients) {
-      expect(bedRefusal(species, bedId ?? "")).toBeUndefined();
+      expect(bedRefusal(species, bedId)).toBeUndefined();
     }
   },
 );

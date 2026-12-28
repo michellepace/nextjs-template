@@ -38,7 +38,7 @@ export const staff: readonly StaffMember[] = [
   },
 ];
 
-export function findStaff(id: string): StaffMember | undefined {
+export function findStaff(id: string | undefined): StaffMember | undefined {
   return staff.find((member) => member.id === id);
 }
 

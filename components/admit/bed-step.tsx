@@ -11,7 +11,7 @@ import {
 import type { StepProps } from "@/components/admit/step-props";
 import { useShift } from "@/components/shift-provider";
 import { placementOf } from "@/lib/hospital/shift";
-import { bedRefusal, beds, wings } from "@/lib/hospital/ward";
+import { bedsIn, wings } from "@/lib/hospital/ward";
 
 export function BedStep({ draft, onChange }: StepProps) {
   const { shift } = useShift();
@@ -36,16 +36,13 @@ export function BedStep({ draft, onChange }: StepProps) {
                 {wing.name}
                 {refusal && `: ${refusal}`}
               </ListboxGroupLabel>
-              {beds
-                .filter((bed) => bed.wing.id === wing.id && !placement[bed.id])
+              {bedsIn(wing)
+                .filter((bed) => !placement[bed.id])
                 .map((bed) => (
                   <ListboxItem
                     key={bed.id}
                     value={bed.id}
-                    disabled={
-                      species !== null &&
-                      bedRefusal(species, bed.id) !== undefined
-                    }
+                    disabled={refusal !== undefined}
                   >
                     {bed.name}
                     <ListboxItemIndicator />

@@ -14,8 +14,7 @@ import Link from "next/link";
 import { ConditionBadge } from "@/components/condition-badge";
 import { MonsterFace } from "@/components/monster-face";
 import { VitalMeters } from "@/components/vital-meters";
-import type { Patient } from "@/lib/hospital/patients";
-import { findBed, speciesNames } from "@/lib/hospital/ward";
+import { patientSummary, type Patient } from "@/lib/hospital/patients";
 
 export function PatientDrawer({
   patient,
@@ -48,12 +47,9 @@ export function PatientDrawer({
                 className="size-20 shrink-0"
               />
               <div>
-                <DrawerTitle className="font-display text-3xl leading-tight">
-                  {patient.name}
-                </DrawerTitle>
+                <DrawerTitle>{patient.name}</DrawerTitle>
                 <p className="mb-2 text-muted-foreground">
-                  {speciesNames[patient.species]}, {patient.age} years,{" "}
-                  {findBed(patient.bedId)?.name ?? "no bed"}
+                  {patientSummary(patient)}
                 </p>
                 <ConditionBadge condition={patient.condition} />
               </div>
@@ -65,7 +61,6 @@ export function PatientDrawer({
             <div className="grid grid-cols-2 gap-2">
               <Button
                 data-variant="solid"
-                className="no-underline"
                 render={<Link href={`/patients/${patient.id}`} />}
               >
                 Open chart

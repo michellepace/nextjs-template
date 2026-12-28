@@ -60,7 +60,7 @@ export function CommandPalette() {
         <TooltipTrigger
           render={<DialogTrigger shortcut="mod+k" />}
           aria-label="Search patients and actions"
-          className={`size-11 p-0 ${headerButtonClass}`}
+          className={headerButtonClass}
         >
           <Search aria-hidden="true" className="size-5" />
         </TooltipTrigger>
@@ -70,9 +70,7 @@ export function CommandPalette() {
       </Tooltip>
       <DialogBackdrop />
       <DialogContent className="mt-[12dvh] mb-auto gap-3 p-4">
-        <DialogTitle className="font-display text-2xl">
-          What do you need?
-        </DialogTitle>
+        <DialogTitle className="text-2xl">What do you need?</DialogTitle>
         <Command onAction={run} className="w-full max-w-none">
           <CommandInput
             aria-label="Search patients and actions"

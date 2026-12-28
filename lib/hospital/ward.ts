@@ -85,6 +85,10 @@ export const beds: readonly Bed[] = wings.flatMap((wing, row) =>
   })),
 );
 
+export function bedsIn(wing: Wing): Bed[] {
+  return beds.filter((bed) => bed.wing.id === wing.id);
+}
+
 const bedsById = new Map(beds.map((bed) => [bed.id, bed]));
 
 export function findBed(bedId: string | null): Bed | undefined {

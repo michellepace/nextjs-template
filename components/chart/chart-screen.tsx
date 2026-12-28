@@ -15,8 +15,8 @@ import { ConditionBadge } from "@/components/condition-badge";
 import { MonsterFace } from "@/components/monster-face";
 import { PageHeading } from "@/components/page-heading";
 import { useShift } from "@/components/shift-provider";
+import { patientSummary } from "@/lib/hospital/patients";
 import { findPatient } from "@/lib/hospital/shift";
-import { findBed, speciesNames } from "@/lib/hospital/ward";
 
 export function ChartScreen({ patientId }: { patientId: string }) {
   const { shift, dispatch } = useShift();
@@ -65,8 +65,7 @@ export function ChartScreen({ patientId }: { patientId: string }) {
             {name}
           </h1>
           <p className="mt-1 mb-2 text-muted-foreground">
-            {speciesNames[patient.species]}, {patient.age} years,{" "}
-            {findBed(patient.bedId)?.name ?? "no bed"}
+            {patientSummary(patient)}
           </p>
           <ConditionBadge condition={patient.condition} />
         </div>

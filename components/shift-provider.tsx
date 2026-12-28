@@ -1,13 +1,7 @@
 "use client";
 
 import { OverlayHost } from "@ui-sdk/react/overlays";
-import {
-  createContext,
-  use,
-  useReducer,
-  type Dispatch,
-  type ReactNode,
-} from "react";
+import { createContext, use, useReducer, type ReactNode } from "react";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import {
   openingShift,
@@ -17,11 +11,17 @@ import {
 } from "@/lib/hospital/shift";
 
 const ShiftContext = createContext<
-  { shift: Shift; dispatch: Dispatch<ShiftAction> } | undefined
+  { shift: Shift; dispatch: (action: ShiftAction) => Shift } | undefined
 >(undefined);
 
 export function ShiftProvider({ children }: { children: ReactNode }) {
-  const [shift, dispatch] = useReducer(shiftReducer, openingShift);
+  const [shift, send] = useReducer(shiftReducer, openingShift);
+
+  function dispatch(action: ShiftAction): Shift {
+    send(action);
+    return shiftReducer(shift, action);
+  }
+
   return (
     <ShiftContext value={{ shift, dispatch }}>
       {children}

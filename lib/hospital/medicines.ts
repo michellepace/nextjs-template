@@ -7,7 +7,6 @@ export interface Medicine {
   unit: string;
   maxDose: number;
   par: number;
-  controlled: boolean;
   treats: string;
   contains?: Allergen;
 }
@@ -33,7 +32,6 @@ export const medicines: readonly Medicine[] = [
     unit: "drops",
     maxDose: 12,
     par: 40,
-    controlled: false,
     treats: "Howling, sudden fur",
   },
   {
@@ -43,7 +41,6 @@ export const medicines: readonly Medicine[] = [
     unit: "ml",
     maxDose: 50,
     par: 30,
-    controlled: false,
     treats: "Fading, dullness of glow",
   },
   {
@@ -53,7 +50,6 @@ export const medicines: readonly Medicine[] = [
     unit: "ml",
     maxDose: 20,
     par: 24,
-    controlled: false,
     treats: "Sore throat after wailing",
   },
   {
@@ -63,7 +59,6 @@ export const medicines: readonly Medicine[] = [
     unit: "g",
     maxDose: 100,
     par: 20,
-    controlled: false,
     treats: "Dry rot, loose wrappings",
     contains: "Salt",
   },
@@ -74,7 +69,6 @@ export const medicines: readonly Medicine[] = [
     unit: "m",
     maxDose: 90,
     par: 60,
-    controlled: false,
     treats: "Unravelling",
     contains: "Holy water",
   },
@@ -85,7 +79,6 @@ export const medicines: readonly Medicine[] = [
     unit: "g",
     maxDose: 40,
     par: 18,
-    controlled: false,
     treats: "Rattling joints",
   },
   {
@@ -95,7 +88,6 @@ export const medicines: readonly Medicine[] = [
     unit: "pints",
     maxDose: 4,
     par: 32,
-    controlled: false,
     treats: "Anaemia, sulking",
   },
   {
@@ -105,7 +97,6 @@ export const medicines: readonly Medicine[] = [
     unit: "ml",
     maxDose: 200,
     par: 16,
-    controlled: false,
     treats: "Drying out",
   },
   {
@@ -115,7 +106,6 @@ export const medicines: readonly Medicine[] = [
     unit: "grains",
     maxDose: 3,
     par: 6,
-    controlled: true,
     treats: "Being entirely dead",
   },
   {
@@ -125,7 +115,6 @@ export const medicines: readonly Medicine[] = [
     unit: "drops",
     maxDose: 1,
     par: 8,
-    controlled: true,
     treats: "Curses, with supervision",
     contains: "Silver",
   },
@@ -133,6 +122,8 @@ export const medicines: readonly Medicine[] = [
 
 export const relicSafeCode = "1313";
 
-export function findMedicine(id: string): Medicine | undefined {
+export function findMedicine(
+  id: string | null | undefined,
+): Medicine | undefined {
   return medicines.find((medicine) => medicine.id === id);
 }

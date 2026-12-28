@@ -1,6 +1,12 @@
-import { clockTime, shiftLength, tonight } from "@/lib/hospital/clock";
-import { findMedicine, medicines } from "@/lib/hospital/medicines";
+import { shiftLength, tonight } from "@/lib/hospital/clock";
 import {
+  findMedicine,
+  medicines,
+  shelves,
+  type ShelfId,
+} from "@/lib/hospital/medicines";
+import {
+  conditionForMenace,
   openingPatients,
   type Allergen,
   type ChartEvent,
@@ -11,12 +17,7 @@ import {
 import { bedRefusal, findBed, type Species } from "@/lib/hospital/ward";
 import { slugify } from "@/lib/slugify";
 
-export interface Alarm {
-  id: string;
-  at: number;
-  patientId: string;
-  title: string;
-  detail: string;
+interface Alarm extends Omit<Incident, "condition"> {
   seen: boolean;
 }
 
@@ -131,16 +132,19 @@ export const openingShift: Shift = {
 };
 
 export function placementOf(patients: readonly Patient[]): Placement {
-  return Object.fromEntries(
-    patients.flatMap((patient) =>
-      patient.bedId === null ? [] : [[patient.bedId, patient.id]],
-    ),
+  return Object.fromEntries(patients.map(({ bedId, id }) => [bedId, id]));
+}
+
+export function isLocked(shift: Shift, shelfId: ShelfId): boolean {
+  return (
+    !shift.safeOpen &&
+    shelves.some(({ id, locked }) => locked && id === shelfId)
   );
 }
 
 export function findPatient(
   shift: Shift,
-  patientId: string,
+  patientId: string | null | undefined,
 ): Patient | undefined {
   return shift.patients.find((patient) => patient.id === patientId);
 }
@@ -182,22 +186,22 @@ function movePatients(shift: Shift, placement: Placement): Shift {
     Object.entries(placement).map(([bedId, patientId]) => [patientId, bedId]),
   );
   const moved = shift.patients.filter(
-    (patient) => (bedOf.get(patient.id) ?? null) !== patient.bedId,
+    (patient) => bedOf.get(patient.id) !== patient.bedId,
   );
   const allowed = moved.every((patient) => {
     const bedId = bedOf.get(patient.id);
     return bedId !== undefined && !bedRefusal(patient.species, bedId);
   });
   if (!allowed) return shift;
-  return moved.reduce((current, { id }) => {
-    const bedId = bedOf.get(id) ?? null;
+  return moved.reduce((current, { id, bedId: from }) => {
+    const bedId = bedOf.get(id) ?? from;
     const relocated = updatePatient(current, id, (patient) => ({
       ...patient,
       bedId,
     }));
     return logged(relocated, id, {
       title: "Moved bed",
-      detail: `Now in ${findBed(bedId)?.name ?? "the corridor"}.`,
+      detail: `Now in ${findBed(bedId)?.name ?? bedId}.`,
     });
   }, shift);
 }
@@ -209,15 +213,16 @@ function uniquePatientId(shift: Shift, name: string): string {
 
 function admit(shift: Shift, admission: Admission): Shift {
   const { menace, ...details } = admission;
+  const condition = conditionForMenace(menace);
   const id = uniquePatientId(shift, admission.name);
   const patient: Patient = {
     ...details,
     id,
-    condition: menace >= 80 ? "critical" : menace >= 50 ? "watch" : "stable",
+    condition,
     vitals: { pulse: 60, glow: 50, menace },
     moonlight: 40,
     scream: 1,
-    restraints: menace >= 80,
+    restraints: condition === "critical",
     curtains: true,
     tasks: [
       { id: "obs", label: "Take observations", done: false },
@@ -250,7 +255,6 @@ function passTime(shift: Shift, minutes: number): Shift {
         ...logged(worsened, patientId, { title, detail }),
         alarms: [
           {
-            id: `alarm-${String(at)}`,
             at,
             patientId,
             title,
@@ -347,8 +351,4 @@ export function shiftReducer(shift: Shift, action: ShiftAction): Shift {
         onCall: { ...shift.onCall, [action.date]: action.staffId },
       };
   }
-}
-
-export function alarmTime(alarm: Alarm): string {
-  return clockTime(alarm.at);
 }

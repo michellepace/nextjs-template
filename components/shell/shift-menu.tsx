@@ -23,10 +23,7 @@ export function ShiftMenu() {
         else passTime(Number(value));
       }}
     >
-      <MenuTrigger
-        aria-label="Shift actions"
-        className={`size-11 p-0 ${headerButtonClass}`}
-      >
+      <MenuTrigger aria-label="Shift actions" className={headerButtonClass}>
         <EllipsisVertical aria-hidden="true" className="size-5" />
       </MenuTrigger>
       <MenuContent align="end" sideOffset={8}>

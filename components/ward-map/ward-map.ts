@@ -16,7 +16,7 @@ import {
 
 type WardMapValue = Readonly<Record<string, string>>;
 
-export type WardMapReason = "drag" | "move-key" | "item-press" | "imperative";
+type WardMapReason = "drag" | "move-key" | "item-press" | "imperative";
 
 export interface WardMapOptions {
   rows: number;
@@ -28,7 +28,6 @@ export interface WardMapOptions {
     details: ChangeDetails<WardMapReason>,
   ) => void;
   lifted?: string | null;
-  defaultLifted?: string | null;
   onLiftedChange?: (
     lifted: string | null,
     details: ChangeDetails<WardMapReason>,
@@ -50,6 +49,10 @@ export interface WardMapState {
   over: string | null;
 }
 
+type MoveDetails = Pick<ChangeDetails<WardMapReason>, "reason"> & {
+  event?: Event;
+};
+
 interface BedProps {
   id: string;
   row: number;
@@ -65,7 +68,6 @@ export const wardMap = definePrimitive({
     defaultValue: "value",
     onValueChange: "callback",
     lifted: "string",
-    defaultLifted: "string",
     onLiftedChange: "callback",
     onOpenPatient: "callback",
     onRefused: "callback",
@@ -79,7 +81,7 @@ export const wardMap = definePrimitive({
     cols: options.cols,
     refusal: options.refusal,
     value: options.value ?? options.defaultValue ?? {},
-    lifted: options.lifted ?? options.defaultLifted ?? null,
+    lifted: options.lifted ?? null,
     active: null,
     over: null,
   }),
@@ -117,10 +119,7 @@ export const wardMap = definePrimitive({
       return swapReason && `${patientName(occupant)} can't swap: ${swapReason}`;
     };
 
-    const lift = (
-      patientId: string,
-      details: { reason: WardMapReason; event?: Event },
-    ) => {
+    const lift = (patientId: string, details: MoveDetails) => {
       if (!change("lifted", patientId, details)) return false;
       announce(
         `Picked up ${patientName(patientId)}. Use the arrow keys to choose a bed, Space to drop, Escape to cancel.`,
@@ -129,7 +128,7 @@ export const wardMap = definePrimitive({
       return true;
     };
 
-    const putBack = (details: { reason: WardMapReason; event?: Event }) => {
+    const putBack = (details: MoveDetails) => {
       const { lifted } = store.get();
       if (lifted === null) return;
       store.set({ over: null });
@@ -137,11 +136,7 @@ export const wardMap = definePrimitive({
       announce(`${patientName(lifted)} stays put.`, { priority: "assertive" });
     };
 
-    const place = (
-      patientId: string,
-      bedId: string,
-      details: { reason: WardMapReason; event?: Event },
-    ) => {
+    const place = (patientId: string, bedId: string, details: MoveDetails) => {
       const { value } = store.get();
       const from = bedOf(patientId);
       if (from === bedId) {
@@ -259,8 +254,9 @@ export const wardMap = definePrimitive({
             return change("lifted", patientId, { reason: "drag", event });
           },
           onMove: ({ x, y }) => {
+            const over = bedUnder(x, y)?.id ?? null;
             preview?.move(x, y);
-            store.set({ over: bedUnder(x, y)?.id ?? null });
+            store.set({ over });
           },
           onEnd: (end, canceled) => {
             const { over } = store.get();
@@ -284,9 +280,6 @@ export const wardMap = definePrimitive({
     root: slot({
       role: "grid",
       keys: { none: "Focus stays on a bed, whose keydown handles them." },
-      attrs: (state) => ({
-        "data-lifting": state.lifted === null ? undefined : "",
-      }),
     }),
     row: slot<{ id: string }>({ role: "row", props: { id: "string" } }),
     rowheader: slot<{ id: string }>({
@@ -308,7 +301,7 @@ export const wardMap = definePrimitive({
         "Enter",
         "Escape",
       ],
-      selects: selects({ active: byCell }),
+      selects: selects({ active: byCell, over: ({ key }) => [key] }),
       attrs: (state, { props, api }) => {
         const occupant = state.value[props.id];
         const refused =

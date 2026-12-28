@@ -48,6 +48,7 @@ import { formText } from "@/lib/form-text";
 import { clockTime, tonight } from "@/lib/hospital/clock";
 import { findMedicine, medicines } from "@/lib/hospital/medicines";
 import type { Patient } from "@/lib/hospital/patients";
+import { isLocked } from "@/lib/hospital/shift";
 
 const routes = ["By goblet", "Rubbed in", "Read aloud"];
 
@@ -56,7 +57,7 @@ export function PrescribeDialog({ patient }: { patient: Patient }) {
   const [open, setOpen] = useState(false);
   const [medicineId, setMedicineId] = useState<string | null>(null);
 
-  const medicine = findMedicine(medicineId ?? "");
+  const medicine = findMedicine(medicineId);
   const allergy = patient.allergies.find(
     (allergen) => allergen === medicine?.contains,
   );
@@ -73,9 +74,7 @@ export function PrescribeDialog({ patient }: { patient: Patient }) {
       </DialogTrigger>
       <DialogBackdrop />
       <DialogContent>
-        <DialogTitle className="font-display text-3xl leading-none">
-          Prescribe for {patient.name}
-        </DialogTitle>
+        <DialogTitle>Prescribe for {patient.name}</DialogTitle>
         <form
           className="grid gap-5"
           onSubmit={(event) => {
@@ -118,13 +117,13 @@ export function PrescribeDialog({ patient }: { patient: Patient }) {
                       value={option.id}
                       label={option.name}
                       keywords={[option.treats]}
-                      disabled={option.controlled && !shift.safeOpen}
+                      disabled={isLocked(shift, option.shelf)}
                       className="h-auto py-1.5 leading-snug"
                     >
                       <span>
                         {option.name}
                         <span className="block text-sm text-muted-foreground">
-                          {option.controlled && !shift.safeOpen
+                          {isLocked(shift, option.shelf)
                             ? "Locked in the relic safe"
                             : option.treats}
                         </span>

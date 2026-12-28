@@ -19,24 +19,21 @@ import {
   FieldError,
   FieldLabel,
 } from "@ui-sdk/react/field";
-import {
-  Slider,
-  SliderControl,
-  SliderIndicator,
-  SliderThumb,
-  SliderTrack,
-  SliderValue,
-} from "@ui-sdk/react/slider";
 import { Textarea } from "@ui-sdk/react/textarea";
 import { X } from "lucide-react";
 import type { StepProps } from "@/components/admit/step-props";
-import { allergens } from "@/lib/hospital/patients";
+import { LabelledSlider } from "@/components/labelled-slider";
+import {
+  allergens,
+  conditionForMenace,
+  type Condition,
+} from "@/lib/hospital/patients";
 
-function menaceAdvice(menace: number): string {
-  if (menace >= 80) return "Critical. Restraints go on at the door.";
-  if (menace >= 50) return "Keep watch. Hide the good crockery.";
-  return "Stable. May be offered a biscuit.";
-}
+const menaceAdvice: Record<Condition, string> = {
+  critical: "Critical. Restraints go on at the door.",
+  watch: "Keep watch. Hide the good crockery.",
+  stable: "Stable. May be offered a biscuit.",
+};
 
 export function SymptomsStep({ draft, onChange }: StepProps) {
   return (
@@ -100,23 +97,14 @@ export function SymptomsStep({ draft, onChange }: StepProps) {
         </Combobox>
       </Field>
       <Field>
-        <Slider
+        <LabelledSlider
+          label="Menace"
           value={draft.menace}
           onValueChange={(menace) => onChange({ menace })}
-          max={100}
-          step={5}
-          className="grid w-full grid-cols-[1fr_auto] gap-2"
-        >
-          <FieldLabel>Menace</FieldLabel>
-          <SliderValue className="font-mono" />
-          <SliderControl className="col-span-2">
-            <SliderTrack>
-              <SliderIndicator />
-              <SliderThumb />
-            </SliderTrack>
-          </SliderControl>
-        </Slider>
-        <FieldDescription>{menaceAdvice(draft.menace)}</FieldDescription>
+        />
+        <FieldDescription>
+          {menaceAdvice[conditionForMenace(draft.menace)]}
+        </FieldDescription>
       </Field>
     </>
   );

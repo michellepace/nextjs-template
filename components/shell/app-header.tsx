@@ -42,7 +42,9 @@ export function AppHeader() {
               className="absolute start-(--progress-value) top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 fill-moon stroke-night"
             />
           </ProgressTrack>
-          <span className="text-sm text-night-muted">Dawn 06:00</span>
+          <span className="text-sm text-night-muted">
+            Dawn {clockTime(shiftLength)}
+          </span>
         </Progress>
       </div>
     </header>

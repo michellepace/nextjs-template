@@ -16,12 +16,14 @@ import { SafeCard } from "@/components/dispensary/safe-card";
 import { PageHeading } from "@/components/page-heading";
 import { useShift } from "@/components/shift-provider";
 import { findMedicine, medicines, shelves } from "@/lib/hospital/medicines";
+import { isLocked } from "@/lib/hospital/shift";
 
 const shelfTree = createTreeController();
 
 const treeItems = shelves.map((shelf) => ({
   value: shelf.id,
   label: shelf.name,
+  locked: shelf.locked,
   children: medicines
     .filter((medicine) => medicine.shelf === shelf.id)
     .map((medicine) => ({ value: medicine.id, label: medicine.name })),
@@ -30,9 +32,9 @@ const treeItems = shelves.map((shelf) => ({
 export function DispensaryScreen() {
   const { shift } = useShift();
   const [selected, setSelected] = useState<string | null>("wolfsbane");
-  const medicine = findMedicine(selected ?? "");
-  const locked =
-    !shift.safeOpen && (selected === "relics" || medicine?.controlled);
+  const medicine = findMedicine(selected);
+  const shelf = shelves.find(({ id }) => id === (medicine?.shelf ?? selected));
+  const locked = shelf && isLocked(shift, shelf.id);
 
   return (
     <>
@@ -55,7 +57,7 @@ export function DispensaryScreen() {
                 <TreeItemLabel className="font-semibold">
                   <TreeItemIndicator />
                   {shelf.label}
-                  {shelf.value === "relics" &&
+                  {shelf.locked &&
                     (shift.safeOpen ? (
                       <LockOpen
                         aria-label="Unlocked"
@@ -82,7 +84,7 @@ export function DispensaryScreen() {
           </Tree>
         </Card>
         {locked ? (
-          <SafeCard onUnlock={() => shelfTree.focus("relics")} />
+          <SafeCard onUnlock={() => shelfTree.focus(shelf.id)} />
         ) : medicine ? (
           <MedicineCard key={medicine.id} medicine={medicine} />
         ) : (

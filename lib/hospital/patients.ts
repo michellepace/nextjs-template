@@ -1,4 +1,4 @@
-import type { Species } from "@/lib/hospital/ward";
+import { findBed, speciesNames, type Species } from "@/lib/hospital/ward";
 
 export type Condition = "stable" | "watch" | "critical";
 
@@ -7,6 +7,11 @@ export const conditionNames: Record<Condition, string> = {
   watch: "Keep watch",
   critical: "Critical",
 };
+
+export function conditionForMenace(menace: number): Condition {
+  if (menace >= 80) return "critical";
+  return menace >= 50 ? "watch" : "stable";
+}
 
 export interface ChartEvent {
   id: string;
@@ -43,7 +48,7 @@ export interface Patient {
   age: number;
   complaint: string;
   condition: Condition;
-  bedId: string | null;
+  bedId: string;
   aura: string;
   allergies: readonly Allergen[];
   vitals: Vitals;
@@ -54,6 +59,10 @@ export interface Patient {
   tasks: readonly Task[];
   prescriptions: readonly Prescription[];
   events: readonly ChartEvent[];
+}
+
+export function patientSummary(patient: Patient): string {
+  return `${speciesNames[patient.species]}, ${String(patient.age)} years, ${findBed(patient.bedId)?.name ?? ""}`;
 }
 
 export const allergens = [

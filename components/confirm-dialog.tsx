@@ -18,9 +18,7 @@ export function ConfirmDialog() {
       <AlertDialogContent<ConfirmOptions>>
         {({ payload }) => (
           <>
-            <AlertDialogTitle className="font-display text-3xl leading-none">
-              {payload?.title}
-            </AlertDialogTitle>
+            <AlertDialogTitle>{payload?.title}</AlertDialogTitle>
             <AlertDialogDescription>
               {payload?.description}
             </AlertDialogDescription>

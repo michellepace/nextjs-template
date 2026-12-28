@@ -11,7 +11,7 @@ import {
 import Link from "next/link";
 import { headerButtonClass } from "@/components/shell/header-button";
 import { useShift } from "@/components/shift-provider";
-import { alarmTime } from "@/lib/hospital/shift";
+import { clockTime } from "@/lib/hospital/clock";
 
 export function AlarmsPopover() {
   const { shift, dispatch } = useShift();
@@ -24,7 +24,7 @@ export function AlarmsPopover() {
     >
       <PopoverTrigger
         aria-label={unseen ? `Alarms, ${String(unseen)} new` : "Alarms"}
-        className={`relative size-11 p-0 ${headerButtonClass}`}
+        className={`relative ${headerButtonClass}`}
       >
         <Bell aria-hidden="true" className="size-5" />
         {unseen > 0 && (
@@ -38,7 +38,7 @@ export function AlarmsPopover() {
         sideOffset={8}
         className="w-80 max-w-[calc(100vw-2rem)]"
       >
-        <PopoverTitle className="font-display text-2xl">Alarms</PopoverTitle>
+        <PopoverTitle className="text-2xl">Alarms</PopoverTitle>
         {shift.alarms.length === 0 ? (
           <p className="text-muted-foreground">
             All quiet. That never lasts past midnight.
@@ -46,15 +46,15 @@ export function AlarmsPopover() {
         ) : (
           <ul className="grid gap-1">
             {shift.alarms.map((alarm) => (
-              <li key={alarm.id}>
+              <li key={alarm.at}>
                 <PopoverClose
                   render={<Link href={`/patients/${alarm.patientId}`} />}
-                  className="block h-auto w-full rounded-lg border-0 px-3 py-2 text-start whitespace-normal no-underline"
+                  className="block h-auto w-full rounded-lg border-0 px-3 py-2 text-start whitespace-normal"
                 >
                   <span className="flex justify-between gap-3 font-semibold">
                     {alarm.title}
                     <time className="font-mono text-sm font-normal text-muted-foreground">
-                      {alarmTime(alarm)}
+                      {clockTime(alarm.at)}
                     </time>
                   </span>
                   <span className="text-sm font-normal text-muted-foreground">

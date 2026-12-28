@@ -23,7 +23,6 @@ import { SymptomsStep } from "@/components/admit/symptoms-step";
 import { WhoStep } from "@/components/admit/who-step";
 import { PageHeading } from "@/components/page-heading";
 import { useShift } from "@/components/shift-provider";
-import { shiftReducer } from "@/lib/hospital/shift";
 
 const steps = [
   { value: "who", title: "Who", Panel: WhoStep, next: "On to symptoms" },
@@ -45,7 +44,7 @@ function stepIndex(value: string | null): number {
 }
 
 export function AdmitScreen() {
-  const { shift, dispatch } = useShift();
+  const { dispatch } = useShift();
   const router = useRouter();
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [current, setCurrent] = useState("who");
@@ -61,9 +60,10 @@ export function AdmitScreen() {
   function admit() {
     const admission = toAdmission(draft);
     if (!admission) return;
-    const action = { type: "patientAdmitted", admission } as const;
-    const admitted = shiftReducer(shift, action).patients.at(-1);
-    dispatch(action);
+    const admitted = dispatch({
+      type: "patientAdmitted",
+      admission,
+    }).patients.at(-1);
     toast.success(`${admission.name} is tucked in`);
     router.push(`/patients/${admitted?.id ?? ""}`);
   }

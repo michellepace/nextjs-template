@@ -1,7 +1,6 @@
 "use client";
 
 import { X } from "lucide-react";
-import type { CSSProperties } from "react";
 import { MonsterFace } from "@/components/monster-face";
 import { useShift } from "@/components/shift-provider";
 import {
@@ -19,7 +18,7 @@ import {
 import { findPatient, placementOf } from "@/lib/hospital/shift";
 import {
   bedRefusal,
-  beds,
+  bedsIn,
   bedsPerWing,
   findBed,
   speciesNames,
@@ -49,10 +48,6 @@ function bedLabel(bedName: string, patient: Patient | undefined): string {
 
 function shortName(name: string): string {
   return name.replace(/^(Count|Old) /, "").split(" ")[0] ?? name;
-}
-
-function auraStyle(patient: Patient): CSSProperties {
-  return { backgroundColor: patient.aura };
 }
 
 export function WardBeds({
@@ -91,7 +86,7 @@ export function WardBeds({
         findPatient(shift, patientId)?.name ?? patientId
       }
       bedLabel={(bedId) => findBed(bedId)?.name ?? bedId}
-      className="group/map grid gap-2"
+      className="grid gap-2"
     >
       {wings.map((wing) => (
         <WardMapRow
@@ -108,54 +103,52 @@ export function WardBeds({
             </span>
             <span className="text-sm">{wing.climate}</span>
           </WardMapWing>
-          {beds
-            .filter((bed) => bed.wing.id === wing.id)
-            .map((bed) => {
-              const patient = findPatient(shift, placement[bed.id] ?? "");
-              return (
-                <WardMapBed
-                  key={bed.id}
-                  id={bed.id}
-                  row={bed.row}
-                  col={bed.col}
-                  aria-label={bedLabel(bed.name, patient)}
-                  className="group/bed relative flex h-26 cursor-pointer flex-col overflow-hidden rounded-t-2xl rounded-b-md border-2 border-foreground/25 bg-surface/60 shadow-bed outline-offset-2 transition-[background-color,opacity] focus-visible:outline-4 focus-visible:outline-ring data-lifted:opacity-50 data-occupied:border-foreground/60 data-occupied:bg-surface data-over:border-foreground data-over:bg-moon data-refused:cursor-not-allowed data-refused:border-critical/60 data-refused:bg-critical-soft md:h-25"
-                >
-                  {patient && (
-                    <>
-                      <WardMapPatient
-                        id={patient.id}
-                        className="mx-auto mt-1 grid cursor-grab place-items-center data-drag-preview:scale-125"
-                      >
-                        <MonsterFace
-                          species={patient.species}
-                          className="size-13"
-                        />
-                      </WardMapPatient>
-                      <span
-                        aria-hidden="true"
-                        className={`absolute end-1.5 top-1.5 size-3 rounded-full border border-foreground ${conditionDots[patient.condition]}`}
+          {bedsIn(wing).map((bed) => {
+            const patient = findPatient(shift, placement[bed.id]);
+            return (
+              <WardMapBed
+                key={bed.id}
+                id={bed.id}
+                row={bed.row}
+                col={bed.col}
+                aria-label={bedLabel(bed.name, patient)}
+                className="group/bed relative flex h-26 cursor-pointer flex-col overflow-hidden rounded-t-2xl rounded-b-md border-2 border-foreground/25 bg-surface/60 shadow-bed outline-offset-2 transition-[background-color,opacity] focus-visible:outline-4 focus-visible:outline-ring data-lifted:opacity-50 data-occupied:border-foreground/60 data-occupied:bg-surface data-over:border-foreground data-over:bg-moon data-refused:cursor-not-allowed data-refused:border-critical/60 data-refused:bg-critical-soft md:h-25"
+              >
+                {patient && (
+                  <>
+                    <WardMapPatient
+                      id={patient.id}
+                      className="mx-auto mt-1 grid cursor-grab place-items-center data-drag-preview:scale-125"
+                    >
+                      <MonsterFace
+                        species={patient.species}
+                        className="size-13"
                       />
-                      <span
-                        aria-hidden="true"
-                        style={auraStyle(patient)}
-                        className="mt-auto h-3 border-y border-foreground/40"
-                      />
-                      <span className="truncate bg-surface px-1 py-1 text-center text-sm leading-tight font-semibold">
-                        <span className="md:hidden">
-                          {shortName(patient.name)}
-                        </span>
-                        <span className="max-md:hidden">{patient.name}</span>
+                    </WardMapPatient>
+                    <span
+                      aria-hidden="true"
+                      className={`absolute end-1.5 top-1.5 size-3 rounded-full border border-foreground ${conditionDots[patient.condition]}`}
+                    />
+                    <span
+                      aria-hidden="true"
+                      style={{ backgroundColor: patient.aura }}
+                      className="mt-auto h-3 border-y border-foreground/40"
+                    />
+                    <span className="truncate bg-surface px-1 py-1 text-center text-sm leading-tight font-semibold">
+                      <span className="md:hidden">
+                        {shortName(patient.name)}
                       </span>
-                    </>
-                  )}
-                  <X
-                    aria-hidden="true"
-                    className="absolute start-1 top-1 hidden size-4 stroke-critical stroke-3 group-data-refused/bed:block"
-                  />
-                </WardMapBed>
-              );
-            })}
+                      <span className="max-md:hidden">{patient.name}</span>
+                    </span>
+                  </>
+                )}
+                <X
+                  aria-hidden="true"
+                  className="absolute start-1 top-1 hidden size-4 stroke-critical stroke-3 group-data-refused/bed:block"
+                />
+              </WardMapBed>
+            );
+          })}
         </WardMapRow>
       ))}
     </WardMapRoot>

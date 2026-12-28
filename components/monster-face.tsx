@@ -153,7 +153,7 @@ export function MonsterFace({
   className,
 }: {
   species: Species;
-  className?: string;
+  className: string;
 }) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" className={className}>
