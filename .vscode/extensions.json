@@ -1,9 +1,9 @@
 {
   "recommendations": [
-    "anthropic.claude-code", // Anthropic Claude Code
-    "davidanson.vscode-markdownlint", // Markdown linter
-    "bradlc.vscode-tailwindcss", // Tailwind CSS IntelliSense
-    "esbenp.prettier-vscode", // Prettier code formatter
-    "dbaeumer.vscode-eslint" // ESLint
+    "anthropic.claude-code",
+    "davidanson.vscode-markdownlint",
+    "bradlc.vscode-tailwindcss",
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint"
   ]
 }
