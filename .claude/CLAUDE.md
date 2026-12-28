@@ -1,8 +1,8 @@
-# Next.js Template
+# Next.js Template for Coding Agents
 
-A Next.js template built for coding agents. `app/` is deliberately still the stock `create-next-app` starter.
+**Goal:** make good code the easy path, and bad code fail a check.
 
-The backend and UI components are chosen per project.
+`app/` is deliberately still the stock `create-next-app` starter. The backend and UI components are chosen per project.
 
 ---
 

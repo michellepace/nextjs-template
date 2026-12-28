@@ -42,7 +42,7 @@ pre-commit:
               - "package-lock.json"
             run: npm run lint
 
-    - name: knip # config: knip.json if added
+    - name: knip # config: knip.json
       run: npm run knip
 
     - name: depcruise # config: .dependency-cruiser.js
