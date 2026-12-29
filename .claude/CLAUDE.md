@@ -1,12 +1,16 @@
-# Next.js Template for Coding Agents
+# ui-sdk Test Drive
 
 **Goal:** make good code the easy path, and bad code fail a check.
 
-`app/` is a ui-sdk prototype of a workout tracker for scheduling YouTube workouts. It stores video metadata, and clicking a workout opens it on YouTube.
+We're taking ui-sdk for a test drive by building a workout tracker in `app/`, for scheduling YouTube workouts. It uses mock data (video metadata and schedules), and clicking a workout opens it on YouTube.
 
 ---
 
 @../AGENTS.md
+
+## ui-sdk
+
+Before building any UI, follow the `ui-sdk` skill. Don't write its components from memory.
 
 ## Code comments
 

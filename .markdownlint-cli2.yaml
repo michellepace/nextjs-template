@@ -3,6 +3,7 @@ gitignore: true
 ignores:
   - AGENTS.md # vendored: `next dev`
   - .claude/skills/playwright-cli/** # vendored: `playwright-cli install --skills`
+  - .claude/skills/ui-sdk/** # vendored: `npx skills add`
 
 config:
   default: true # Enable all rules by default
