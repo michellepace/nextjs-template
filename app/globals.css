@@ -1,15 +1,38 @@
 @import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 
-@theme {
+@theme static {
+  /* Never use Tailwind's colours */
   --color-*: initial;
-  --color-background: oklch(0.15 0 0);
-  --color-foreground: oklch(0.97 0 0);
-  --color-muted: oklch(0.27 0 0);
-  --color-border: oklch(0.55 0 0);
-  --color-primary: oklch(0.97 0 0);
-  --color-primary-foreground: oklch(0.15 0 0);
-  --color-ring: oklch(0.65 0 0);
+
+  /* Surfaces */
+  --color-background: oklch(19.73% 0.0087 240.37);
+  --color-card: oklch(24% 0.011 242);
+  --color-popover: oklch(28.5% 0.013 243);
+  --color-muted: oklch(91.19% 0.0102 238.52 / 0.08);
+  --color-scrim: oklch(0% 0 0 / 0.5);
+
+  /* Lines */
+  --color-divider: oklch(91.19% 0.0102 238.52 / 0.08);
+  --color-border: oklch(38.08% 0.019 242.25);
+  --color-ring: var(--color-muted-foreground);
+
+  /* Text */
+  --color-foreground: oklch(91.19% 0.0102 238.52);
+  --color-muted-foreground: oklch(70.91% 0.02 243.08);
+
+  /* Actions */
+  --color-primary: oklch(91.19% 0.0102 238.52);
+  --color-primary-foreground: oklch(19.73% 0.0087 240.37);
+  --color-danger: oklch(68.67% 0.1424 23.56);
+
+  /* Workout types */
+  --color-workout-lower-body: oklch(66.98% 0.0655 15.21);
+  --color-workout-upper-body: oklch(66% 0.07 248);
+  --color-workout-full-body: oklch(72% 0.06 308);
+  --color-workout-hiit: oklch(79% 0.06 90);
+  --color-workout-pilates: oklch(76.02% 0.0605 189.21);
+  --color-workout-stretching: oklch(56% 0.055 150);
 
   --text-*: initial;
   --text-title: 1.875rem;
@@ -30,6 +53,7 @@
 
 :root {
   color-scheme: dark;
+  --sheet-backdrop: var(--color-scrim); /* read by ui-sdk */
 }
 
 @media (pointer: fine) {
