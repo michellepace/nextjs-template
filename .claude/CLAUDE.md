@@ -2,7 +2,7 @@
 
 **Goal:** make good code the easy path, and bad code fail a check.
 
-`app/` is deliberately still the stock `create-next-app` starter. The backend and UI components are chosen per project.
+`app/` is a ui-sdk prototype of a workout tracker for scheduling YouTube workouts. It stores video metadata, and clicking a workout opens it on YouTube.
 
 ---
 
