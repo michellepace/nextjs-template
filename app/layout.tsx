@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { TikTok_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const tiktokSans = TikTok_Sans({
+  variable: "--font-tiktok-sans",
   subsets: ["latin"],
+  axes: ["opsz"],
+  fallback: ["sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
+    <html lang="en" className={`${tiktokSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background font-sans text-body text-foreground">
         {children}
       </body>

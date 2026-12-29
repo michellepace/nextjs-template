@@ -24,7 +24,8 @@
 
   --spacing-control: 2.75rem;
 
-  --font-sans: var(--font-geist-sans);
+  --font-*: initial;
+  --font-sans: var(--font-tiktok-sans);
 }
 
 :root {
