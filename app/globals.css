@@ -34,14 +34,6 @@
   --color-workout-pilates: oklch(76.02% 0.0605 189.21);
   --color-workout-stretching: oklch(56% 0.055 150);
 
-  --text-*: initial;
-  --text-title: 1.875rem;
-  --text-title--line-height: 1.25;
-  --text-body: 1rem;
-  --text-body--line-height: 1.5;
-  --text-label: 0.875rem;
-  --text-label--line-height: 1.25;
-
   --radius-*: initial;
   --radius-control: 0.5rem;
 

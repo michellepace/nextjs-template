@@ -15,7 +15,7 @@ export function Toggle(props: ToggleProps) {
   return (
     <UnstyledToggle
       {...props}
-      className="inline-flex h-control items-center gap-2 rounded-control px-3 text-label text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-ring data-disabled:opacity-50 data-pressed:text-foreground"
+      className="inline-flex h-control items-center gap-2 rounded-control px-3 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-ring data-disabled:opacity-50 data-pressed:text-foreground"
     />
   );
 }

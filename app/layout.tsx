@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${tiktokSans.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-background font-sans text-body text-foreground">
+      <body className="flex min-h-full flex-col bg-background font-sans text-base text-foreground">
         {children}
       </body>
     </html>

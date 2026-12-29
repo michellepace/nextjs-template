@@ -3,8 +3,8 @@ import { Toggle, ToggleIcon } from "@/components/ui/toggle";
 export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 py-16">
-      <h1 className="text-title font-medium tracking-tight">Workout Tracker</h1>
-      <p className="mt-2 text-body text-muted-foreground">
+      <h1 className="text-3xl font-medium tracking-tight">Workout Tracker</h1>
+      <p className="mt-2 text-base text-muted-foreground">
         Placeholder page, to be replaced by the real design.
       </p>
       <div className="mt-6 -ml-3">
