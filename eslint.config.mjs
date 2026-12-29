@@ -4,6 +4,7 @@ import { defineConfig, includeIgnoreFile } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
+import betterTailwindcss from "eslint-plugin-better-tailwindcss";
 import tseslint from "typescript-eslint";
 import noComments from "./eslint-rules/no-comments.mjs";
 
@@ -13,6 +14,8 @@ const jsxA11y = nextVitals.find((c) => c.plugins?.["jsx-a11y"]).plugins[
 ];
 
 const gitignorePath = fileURLToPath(new URL(".gitignore", import.meta.url));
+
+const HARD_CODED_COLOUR = String.raw`\[[^\]]*(#[\da-fA-F]{3,8}(?![\da-zA-Z-])|(rgba?|hsla?|hwb|lab|lch|color)\()`;
 
 const eslintConfig = defineConfig([
   includeIgnoreFile(gitignorePath, { gitignoreResolution: true }),
@@ -83,6 +86,26 @@ const eslintConfig = defineConfig([
     },
     plugins: { local: { rules: { "no-comments": noComments } } },
     rules: { "local/no-comments": "error" },
+  },
+
+  {
+    files: ["**/*.{ts,tsx}"],
+    plugins: { "better-tailwindcss": betterTailwindcss },
+    settings: { "better-tailwindcss": { entryPoint: "app/globals.css" } },
+    rules: {
+      "better-tailwindcss/no-unknown-classes": "error",
+      "better-tailwindcss/no-restricted-classes": [
+        "error",
+        {
+          restrict: [
+            {
+              pattern: HARD_CODED_COLOUR,
+              message: "Use a colour token from app/globals.css.",
+            },
+          ],
+        },
+      ],
+    },
   },
 
   prettier, // must be last

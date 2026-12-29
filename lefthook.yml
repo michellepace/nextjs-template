@@ -38,6 +38,7 @@ pre-commit:
           - name: eslint-all
             glob:
               - "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}"
+              - "app/globals.css"
               - "tsconfig.json"
               - "package-lock.json"
             run: npm run lint
