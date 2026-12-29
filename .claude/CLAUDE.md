@@ -1,6 +1,6 @@
 # ui-sdk Test Drive
 
-**Goal:** make good code the easy path, and bad code fail a check.
+**Goal:** make good code the easy path, and bad code fail a check. If you can't fix something cleanly, tell me instead of working around it.
 
 We're taking ui-sdk for a test drive by building a workout tracker in `app/`, for scheduling YouTube workouts. It uses mock data (video metadata and schedules), and clicking a workout opens it on YouTube.
 
@@ -20,9 +20,7 @@ Before building any UI, follow the `ui-sdk` skill. Don't write its components fr
 
 ## Code comments
 
-Don't write comments in JS or TS: they go stale and excuse workarounds. Use clear names and self-documenting code instead. In CSS, keep comments short: label groups of theme tokens, or say what the code can't show. In root config files, comment only a constraint the code can't show and a future Claude must know.
-
-If you can't fix something cleanly, tell me instead of working around it.
+Don't write comments in JS or TS: they go stale and excuse workarounds. Use clear names and self-documenting code instead.
 
 ## Vercel
 
