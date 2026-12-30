@@ -6,7 +6,7 @@ export function useToday(): Day | null {
   return useSyncExternalStore(subscribeToPageReturn, todayDate, () => null);
 }
 
-function subscribeToPageReturn(onReturn: () => void): () => void {
+export function subscribeToPageReturn(onReturn: () => void): () => void {
   document.addEventListener("visibilitychange", onReturn);
   return () => {
     document.removeEventListener("visibilitychange", onReturn);
