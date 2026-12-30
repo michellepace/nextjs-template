@@ -77,9 +77,6 @@ export const planBoard = definePrimitive({
   live: ["swipe"],
   api: (context) => {
     const change = createChange(context);
-    const startsOnHandle = ({ target }: Event) =>
-      target instanceof Node &&
-      elements(context, "handle").some(({ el }) => el.contains(target));
     const transfer = createTransfer<PlanBoardState>(context, {
       key: "idsByDay",
       draft: "moving",
@@ -105,7 +102,10 @@ export const planBoard = definePrimitive({
     return {
       transfer,
       press: (event: PointerEvent, id: string, el: HTMLElement) => {
-        if (event.pointerType === "mouse" || startsOnHandle(event)) {
+        const startsOnHandle =
+          event.target instanceof Node &&
+          context.element("handle", id)?.contains(event.target);
+        if (event.pointerType === "mouse" || startsOnHandle) {
           transfer.pointerdown(event, id);
         } else {
           swipe.pointerdown(event, id, el);

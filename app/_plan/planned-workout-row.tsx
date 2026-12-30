@@ -20,7 +20,7 @@ export function PlannedWorkoutRow({ scheduled, day }: PlannedWorkoutRowProps) {
   return (
     <PlanBoardWorkout
       value={id}
-      className="group/workout @container relative overflow-clip bg-inherit transition-[scale,opacity,background-color] duration-200 select-none data-drag-preview:scale-102 data-drag-preview:rounded-control data-drag-preview:bg-popover! data-drag-preview:shadow-lg data-drag-preview:in-has-data-receiving:opacity-0 data-dragging:scale-100 data-dragging:opacity-30 data-moving:bg-muted sm:rounded-control"
+      className="group/workout @container relative overflow-clip bg-inherit transition-[scale,opacity,background-color] duration-200 select-none data-drag-preview:scale-102 data-drag-preview:rounded-control data-drag-preview:bg-popover! data-drag-preview:shadow-lg data-drag-preview:in-has-data-receiving:opacity-0 data-dragging:opacity-30 data-moving:bg-muted sm:rounded-control"
     >
       <SwipePanel
         side="left"

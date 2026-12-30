@@ -25,7 +25,10 @@ export function glide(
   const settledItems = currentItems().filter(
     ({ el }) => !el.hasAttribute("data-dragging"),
   );
-  for (const { el } of settledItems) stopGliding(el);
+  settledItems
+    .flatMap(({ el }) => el.getAnimations())
+    .filter(({ id }) => id === GLIDE.id)
+    .forEach((animation) => animation.cancel());
   const moves = settledItems.map(({ key, el }) => ({
     el,
     before: boxesBefore.get(key),
@@ -34,12 +37,6 @@ export function glide(
   for (const { el, before, after } of moves) {
     if (before) glideFrom(el, before.x - after.x, before.y - after.y);
   }
-}
-
-function stopGliding(el: HTMLElement): void {
-  el.getAnimations()
-    .find(({ id }) => id === GLIDE.id)
-    ?.cancel();
 }
 
 function glideFrom(el: HTMLElement, x: number, y: number): void {
