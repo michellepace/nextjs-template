@@ -1,29 +1,24 @@
-# ui-sdk Test Drive
+# Workout Tracker Prototype
+
+A high-fidelity prototype for scheduling YouTube workouts, built to take ui-sdk for a test drive. I'll judge it by using it, then copy from it when I build the real app.
 
 **Goal:** make good code the easy path, and bad code fail a check. If you can't fix something cleanly, tell me instead of working around it.
 
-We're taking ui-sdk for a test drive by building a workout tracker in `app/`, for scheduling YouTube workouts. It uses mock data (video metadata and schedules), and clicking a workout opens it on YouTube.
-
----
-
 @../AGENTS.md
 
-## Design direction
+## Data
 
-This app takes its design direction from here, not from ui-sdk's `web.css` or docs examples.
+There's no database, on purpose. The sample workouts in `lib/sample-data/` are real YouTube videos, and changes reset on reload. Don't add saving.
+
+Screens reach the plan and library only through `lib/plan-store.ts` and `lib/library-store.ts`, so a database can replace what's behind them later.
+
+## Design
 
 Calm, elegant and minimal, like Linear's dark mode, and in the spirit of Edward Tufte's principles (not the look of his books): every element earns its place by helping me read my workouts. Whitespace and typography define the hierarchy, with subtle, borderless surfaces only where grouping helps. Within that, be creative.
 
-## ui-sdk
+Take the look from here, not from ui-sdk's `web.css` or docs examples.
 
-Before building or reviewing any UI, follow the `ui-sdk` skill. Don't write its components from memory.
+## Code
 
-## Code comments
-
-Don't write comments in JS or TS: they go stale and excuse workarounds. Use clear names and self-documenting code instead.
-
-## Vercel
-
-CLI: `vercel` is logged in locally, but not in cloud sessions.
-
-Docs: Search with `vercel docs search "<query>"` (no login needed).
+- Before building or reviewing any UI, follow the `ui-sdk` skill. For each component you use or review, read its page in `node_modules/@ui-sdk/react/docs/components/`. Don't write components from memory.
+- Don't write comments in JS or TS. Use clear names and self-documenting code instead.
