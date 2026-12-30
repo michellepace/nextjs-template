@@ -95,7 +95,7 @@ function LoadedPlanScreen({ plan, library, today }: LoadedPlanScreenProps) {
       </PlanBoard>
       <WorkoutOptions
         plan={plan}
-        weekOf={week[0]}
+        week={week}
         today={today}
         scheduledOn={savedOn}
       />

@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/popover";
 import { type Plan, positionOf } from "@/lib/plan";
 import type { ScheduledWorkout } from "@/lib/scheduled-workout";
-import { type Day, shiftWeeks, weekContaining } from "@/lib/week";
+import { type Day, shiftWeeks, type Week, weekContaining } from "@/lib/week";
 import { addTriggerId } from "./day-in-view";
 import { markDone, moveWithUndo, removeWithUndo } from "./workout-actions";
 
@@ -26,14 +26,14 @@ export function workoutOptionsTriggerId(id: string): string {
 
 interface WorkoutOptionsProps {
   plan: Plan;
-  weekOf: Day;
+  week: Week;
   today: Day;
   scheduledOn: (day: Day) => readonly ScheduledWorkout[];
 }
 
 export function WorkoutOptions({
   plan,
-  weekOf,
+  week,
   today,
   scheduledOn,
 }: WorkoutOptionsProps) {
@@ -74,10 +74,7 @@ export function WorkoutOptions({
               </p>
               <DayPicker
                 label="Move to"
-                weeks={[
-                  weekContaining(weekOf),
-                  weekContaining(shiftWeeks(weekOf, 1)),
-                ]}
+                weeks={[week, weekContaining(shiftWeeks(week[0], 1))]}
                 day={positionOf(plan, payload.scheduled.id)?.day ?? payload.day}
                 today={today}
                 scheduledOn={scheduledOn}

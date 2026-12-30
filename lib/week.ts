@@ -2,6 +2,7 @@ import {
   addDays,
   daysBetween,
   formatDate,
+  isSameMonth,
   startOfWeek,
 } from "@ui-sdk/core/date";
 
@@ -42,8 +43,9 @@ export function weekTitle(day: Day, today: Day): string {
 }
 
 export function formatDayRange(first: Day, last: Day): string {
-  const isOneMonth = first.slice(0, 7) === last.slice(0, 7);
-  const start = isOneMonth ? dayOfMonth(first) : dayAndMonth(first);
+  const start = isSameMonth(first, last)
+    ? dayOfMonth(first)
+    : dayAndMonth(first);
   return `${start} – ${dayAndMonth(last)}`;
 }
 
