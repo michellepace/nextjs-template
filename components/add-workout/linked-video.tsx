@@ -1,8 +1,7 @@
 import { WorkoutSummary } from "@/components/workout-summary";
-import { type Library, saveToLibrary } from "@/lib/library-store";
+import { type Library, lookUpVideo, saveToLibrary } from "@/lib/library-store";
 import type { Plan } from "@/lib/plan";
 import { planVideo } from "@/lib/plan-store";
-import { lookUpVideo } from "@/lib/sample-data/video-details";
 import type { Day } from "@/lib/week";
 import type { WorkoutType } from "@/lib/workouts";
 import { LibraryRow } from "./library-row";
