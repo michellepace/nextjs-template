@@ -16,7 +16,7 @@ Calm, elegant and minimal, like Linear's dark mode, and in the spirit of Edward 
 
 ## ui-sdk
 
-Before building any UI, follow the `ui-sdk` skill. Don't write its components from memory.
+Before building or reviewing any UI, follow the `ui-sdk` skill. Don't write its components from memory.
 
 ## Code comments
 

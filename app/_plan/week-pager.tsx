@@ -1,0 +1,82 @@
+import { Button } from "@/components/ui/button";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  CarouselViewport,
+} from "@/components/ui/carousel";
+import type { ScheduledWorkout } from "@/lib/scheduled-workout";
+import {
+  type Day,
+  formatDayRange,
+  shiftWeeks,
+  weekContaining,
+  weekTitle,
+} from "@/lib/week";
+import { WeekChart } from "./week-chart";
+
+const WEEKS_EACH_WAY = 52;
+const PAGE_OF_THIS_WEEK = WEEKS_EACH_WAY + 1;
+const pages = Array.from(
+  { length: WEEKS_EACH_WAY * 2 + 1 },
+  (_, index) => index + 1,
+);
+
+interface WeekPagerProps {
+  today: Day;
+  weeksFromNow: number;
+  onWeeksFromNowChange: (weeksFromNow: number) => void;
+  scheduledOn: (day: Day) => readonly ScheduledWorkout[];
+}
+
+export function WeekPager({
+  today,
+  weeksFromNow,
+  onWeeksFromNowChange,
+  scheduledOn,
+}: WeekPagerProps) {
+  const currentPage = PAGE_OF_THIS_WEEK + weeksFromNow;
+  const weekOfPage = (page: number) =>
+    weekContaining(shiftWeeks(today, page - PAGE_OF_THIS_WEEK));
+  const [firstDay, , , , , , lastDay] = weekOfPage(currentPage);
+
+  return (
+    <Carousel
+      aria-label="Week"
+      page={currentPage}
+      onPageChange={(page) => onWeeksFromNowChange(page - PAGE_OF_THIS_WEEK)}
+      className="pb-5 xl:pb-2"
+    >
+      <header className="flex items-center pl-6 sm:pr-1 sm:pl-7 xl:px-0">
+        <h1 className="mr-auto flex flex-wrap items-baseline gap-x-2 text-lg font-semibold">
+          {weekTitle(firstDay, today)}{" "}
+          <span className="text-sm font-normal text-muted-foreground tabular-nums">
+            {formatDayRange(firstDay, lastDay)}
+          </span>
+        </h1>
+        {weeksFromNow !== 0 && (
+          <Button onClick={() => onWeeksFromNowChange(0)}>Today</Button>
+        )}
+        <CarouselPrevious aria-label="Previous week" />
+        <CarouselNext aria-label="Next week" />
+      </header>
+      <CarouselViewport>
+        <CarouselContent>
+          {pages.map((page) => (
+            <CarouselItem key={page}>
+              {Math.abs(page - currentPage) <= 1 && (
+                <WeekChart
+                  today={today}
+                  week={weekOfPage(page)}
+                  scheduledOn={scheduledOn}
+                />
+              )}
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+      </CarouselViewport>
+    </Carousel>
+  );
+}

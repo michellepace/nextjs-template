@@ -1,0 +1,141 @@
+import type { Workout } from "../workouts";
+
+export const sampleLibrary: readonly Workout[] = [
+  {
+    videoId: "isemk05sW_k",
+    title: "Pilates with Sliders | 30 Minute Full Body Pilates Slider Workout",
+    channel: "Re:Align Pilates",
+    durationSeconds: 2076,
+    type: "pilates",
+  },
+  {
+    videoId: "U-js_ifUW6E",
+    title: "4 Slider Workouts",
+    channel: "Redefining Strength",
+    durationSeconds: 306,
+    type: "full-body",
+  },
+  {
+    videoId: "GLy2rYHwUqY",
+    title: "Total Body Yoga | Deep Stretch | 45-Minute Yoga Practice",
+    channel: "Yoga With Adriene",
+    durationSeconds: 2713,
+    type: "stretching",
+  },
+  {
+    videoId: "FItKQ_7yy5k",
+    title:
+      "60 Min Yin Yoga Total Body Stretch l For the Spine, Hips, Thighs & Shoulders",
+    channel: "Travis Eliot",
+    durationSeconds: 3571,
+    type: "stretching",
+  },
+  {
+    videoId: "D8aBo15bqu4",
+    title: "45 Minute Full Body Flexibility Routine (Follow Along)",
+    channel: "Move With Mike (formerly EDR Fitness)",
+    durationSeconds: 2774,
+    type: "stretching",
+  },
+  {
+    videoId: "GPuu0DWbO0A",
+    title:
+      "40 Minute Stretch Routine, Floor Stretches Only! | Follow Along, All Levels, No Talking, No Music",
+    channel: "Move With Mike (formerly EDR Fitness)",
+    durationSeconds: 2297,
+    type: "stretching",
+  },
+  {
+    videoId: "7KSoWzbznhk",
+    title: "15 MIN FULL BODY STRETCH & COOL DOWN ROUTINE",
+    channel: "MadFit",
+    durationSeconds: 1057,
+    type: "stretching",
+  },
+  {
+    videoId: "zBTz636KeMA",
+    title: "30 MIN Full Body HIIT Workout (No Equipment)",
+    channel: "Heather Robertson",
+    durationSeconds: 1956,
+    type: "hiit",
+  },
+  {
+    videoId: "mHJq2Izisb8",
+    title:
+      "30 MIN Full Body HIIT (No equipment workout) 🔥 With low impact modifications!",
+    channel: "Heather Robertson",
+    durationSeconds: 2097,
+    type: "hiit",
+  },
+  {
+    videoId: "Gzp8IA2vW_Q",
+    title: "FULL BODY HIIT Workout From Home // 20 Minutes",
+    channel: "Heather Robertson",
+    durationSeconds: 1264,
+    type: "hiit",
+  },
+  {
+    videoId: "2NbL_byl370",
+    title: "30 MIN Full Body Strength // Dumbbells Only Push Workout 💪🏻",
+    channel: "Heather Robertson",
+    durationSeconds: 2004,
+    type: "full-body",
+  },
+  {
+    videoId: "jtkzn_Y3jJ8",
+    title:
+      "60 MIN Full Body Strength & Conditioning Workout  // The HR App turns one! 🥳",
+    channel: "Heather Robertson",
+    durationSeconds: 3757,
+    type: "full-body",
+  },
+  {
+    videoId: "n7F9xl4A6Vo",
+    title: "45 MIN Full Body Strength / CONSTRUCT 8 Week Training Program",
+    channel: "Heather Robertson",
+    durationSeconds: 2857,
+    type: "full-body",
+  },
+  {
+    videoId: "qnLAXQavkfo",
+    title: "40 MIN Glute Workout // New SHAPE Glutes & Core Program",
+    channel: "Heather Robertson",
+    durationSeconds: 2571,
+    type: "lower-body",
+  },
+  {
+    videoId: "VM67duRnhMI",
+    title: "NO REPEAT Leg Workout // With dumbbells",
+    channel: "Heather Robertson",
+    durationSeconds: 2051,
+    type: "lower-body",
+  },
+  {
+    videoId: "ULaHobGQkJE",
+    title: "NO SQUATS Leg Workout!",
+    channel: "Heather Robertson",
+    durationSeconds: 1404,
+    type: "lower-body",
+  },
+  {
+    videoId: "_t8fJffsZzk",
+    title: "Upper Body STRENGTH workout // With Dumbbells",
+    channel: "Heather Robertson",
+    durationSeconds: 1380,
+    type: "upper-body",
+  },
+  {
+    videoId: "BkOCzxS37aw",
+    title: "🌶 Day 12: Back & Arms Sculpt // Upper Body Strength",
+    channel: "Heather Robertson",
+    durationSeconds: 2587,
+    type: "upper-body",
+  },
+  {
+    videoId: "-XAJ25OufpE",
+    title: "30 Min. Full Body Pilates x Mobility Workout | No Repeats",
+    channel: "Marie Steffen - The Art of Health",
+    durationSeconds: 1898,
+    type: "pilates",
+  },
+];

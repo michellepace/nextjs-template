@@ -1,30 +1,54 @@
 import {
-  ToggleIcon as UnstyledToggleIcon,
   Toggle as UnstyledToggle,
+  ToggleGroup as UnstyledToggleGroup,
 } from "@ui-sdk/react/toggle";
 import type { ComponentProps } from "react";
 
-type ToggleProps = Omit<ComponentProps<typeof UnstyledToggle>, "className">;
-
-type ToggleIconProps = Omit<
-  ComponentProps<typeof UnstyledToggleIcon>,
+type ToggleGroupProps<Value extends string> = Omit<
+  ComponentProps<typeof UnstyledToggleGroup<Value>>,
   "className"
 >;
 
-export function Toggle(props: ToggleProps) {
+type ToggleProps = Omit<ComponentProps<typeof UnstyledToggle>, "className">;
+
+export function ChoiceRow<Value extends string>(
+  props: ToggleGroupProps<Value>,
+) {
   return (
-    <UnstyledToggle
+    <UnstyledToggleGroup<Value>
       {...props}
-      className="inline-flex h-control items-center gap-2 rounded-control px-3 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-ring data-disabled:opacity-50 data-pressed:text-foreground"
+      className="flex scrollbar-none justify-between overflow-x-auto"
     />
   );
 }
 
-export function ToggleIcon(props: ToggleIconProps) {
+export function Choice(props: ToggleProps) {
   return (
-    <UnstyledToggleIcon
+    <UnstyledToggle
       {...props}
-      className="size-4 fill-none stroke-current stroke-[1.5] in-data-pressed:fill-current"
+      className="h-9 shrink-0 rounded-full px-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-pressed:bg-primary data-pressed:font-medium data-pressed:text-primary-foreground"
+    />
+  );
+}
+
+export function ToggleRow(props: ToggleProps) {
+  return (
+    <UnstyledToggle
+      {...props}
+      className="group/row flex w-full items-center gap-3 rounded-control p-2 text-left transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-disabled:opacity-50"
+    />
+  );
+}
+
+export function WeekGrid<Value extends string>(props: ToggleGroupProps<Value>) {
+  return <UnstyledToggleGroup<Value> {...props} className="grid grid-cols-7" />;
+}
+
+export function WeekGridDay(props: ToggleProps) {
+  return (
+    <UnstyledToggle
+      {...props}
+      className="group/day flex h-control flex-col items-center gap-0.5 rounded-control pt-0.5 text-sm tabular-nums focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
     />
   );
 }

@@ -25,6 +25,7 @@
   --color-primary: oklch(91.19% 0.0102 238.52);
   --color-primary-foreground: oklch(19.73% 0.0087 240.37);
   --color-danger: oklch(68.67% 0.1424 23.56);
+  --color-success: oklch(65% 0.115 150);
 
   /* Workout types */
   --color-workout-lower-body: oklch(66.98% 0.0655 15.21);
@@ -35,9 +36,14 @@
   --color-workout-stretching: oklch(56% 0.055 150);
 
   --radius-*: initial;
+  --radius-bar: 0.125rem;
+  --radius-thumbnail: 0.5rem;
   --radius-control: 0.5rem;
+  --radius-card: 1rem;
 
   --spacing-control: 2.75rem;
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   --font-*: initial;
   --font-sans: var(--font-tiktok-sans);
@@ -48,8 +54,21 @@
   --sheet-backdrop: var(--color-scrim); /* read by ui-sdk */
 }
 
+@custom-variant tall (@media (min-height: 35rem));
+
 @media (pointer: fine) {
   :root {
     --spacing-control: 2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    /* Keep fades, drop movement */
+    transition-property:
+      opacity, color, background-color, border-color !important;
   }
 }

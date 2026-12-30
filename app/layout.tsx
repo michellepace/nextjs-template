@@ -1,5 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { TikTok_Sans } from "next/font/google";
+import { AppNavigation } from "@/components/app-navigation";
+import { Toaster } from "@/components/ui/toaster";
 import "./globals.css";
 
 const tiktokSans = TikTok_Sans({
@@ -10,15 +12,19 @@ const tiktokSans = TikTok_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Workout Tracker",
+  title: { default: "Workout Tracker", template: "%s | Workout Tracker" },
   description: "Schedule YouTube workouts",
 };
 
+export const viewport: Viewport = { viewportFit: "cover" };
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${tiktokSans.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-background font-sans text-base text-foreground">
+    <html lang="en-GB" className={`${tiktokSans.variable} antialiased`}>
+      <body className="flex min-h-dvh flex-col bg-background font-sans text-base text-foreground tall:h-dvh">
+        <AppNavigation />
         {children}
+        <Toaster />
       </body>
     </html>
   );
