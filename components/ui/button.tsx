@@ -1,11 +1,12 @@
 import { Button as UnstyledButton } from "@ui-sdk/react/button";
-import type { ComponentProps } from "react";
 import { type ButtonLook, buttonClassName } from "./button-look";
+import type { Unstyled } from "./unstyled";
 
-type ButtonProps = Omit<ComponentProps<typeof UnstyledButton>, "className"> &
-  ButtonLook;
-
-export function Button({ variant, shape, ...props }: ButtonProps) {
+export function Button({
+  variant,
+  shape,
+  ...props
+}: Unstyled<typeof UnstyledButton> & ButtonLook) {
   return (
     <UnstyledButton
       {...props}

@@ -4,17 +4,12 @@ import {
   PopoverTitle as UnstyledPopoverTitle,
   PopoverTrigger as UnstyledPopoverTrigger,
 } from "@ui-sdk/react/popover";
-import type { ComponentProps } from "react";
 import { type ButtonLook, buttonClassName } from "./button-look";
 import { SheetGrip } from "./sheet-grip";
 import { surfaceClassName } from "./surface";
+import type { Unstyled } from "./unstyled";
 
 export { createPopoverController, Popover } from "@ui-sdk/react/popover";
-
-type Unstyled<Part extends React.ElementType> = Omit<
-  ComponentProps<Part>,
-  "className"
->;
 
 export function PopoverTrigger({
   variant,

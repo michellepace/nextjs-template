@@ -2,14 +2,13 @@ import {
   Toggle as UnstyledToggle,
   ToggleGroup as UnstyledToggleGroup,
 } from "@ui-sdk/react/toggle";
-import type { ComponentProps } from "react";
+import type { Unstyled } from "./unstyled";
 
-type ToggleGroupProps<Value extends string> = Omit<
-  ComponentProps<typeof UnstyledToggleGroup<Value>>,
-  "className"
+type ToggleGroupProps<Value extends string> = Unstyled<
+  typeof UnstyledToggleGroup<Value>
 >;
 
-type ToggleProps = Omit<ComponentProps<typeof UnstyledToggle>, "className">;
+type ToggleProps = Unstyled<typeof UnstyledToggle>;
 
 export function ChoiceRow<Value extends string>(
   props: ToggleGroupProps<Value>,

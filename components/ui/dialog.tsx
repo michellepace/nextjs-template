@@ -5,17 +5,12 @@ import {
   DialogTitle as UnstyledDialogTitle,
   DialogTrigger as UnstyledDialogTrigger,
 } from "@ui-sdk/react/dialog";
-import type { ComponentProps } from "react";
 import { type ButtonLook, buttonClassName } from "./button-look";
 import { SheetGrip } from "./sheet-grip";
 import { surfaceClassName } from "./surface";
+import type { Unstyled } from "./unstyled";
 
 export { createDialogController, Dialog } from "@ui-sdk/react/dialog";
-
-type Unstyled<Part extends React.ElementType> = Omit<
-  ComponentProps<Part>,
-  "className"
->;
 
 export function DialogTrigger({
   variant,

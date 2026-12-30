@@ -32,6 +32,15 @@ export function LibraryList({
   );
   const notDoneYet = matching.filter((workout) => !isDoneBefore(workout));
   const doneBefore = matching.filter(isDoneBefore);
+  const libraryRow = (workout: Workout) => (
+    <LibraryRow
+      key={workout.videoId}
+      workout={workout}
+      day={day}
+      plan={plan}
+      today={today}
+    />
+  );
 
   return (
     <>
@@ -48,29 +57,13 @@ export function LibraryList({
             No matches. Paste a YouTube link to add a new workout.
           </p>
         )}
-        {notDoneYet.map((workout) => (
-          <LibraryRow
-            key={workout.videoId}
-            workout={workout}
-            day={day}
-            plan={plan}
-            today={today}
-          />
-        ))}
+        {notDoneYet.map(libraryRow)}
         {doneBefore.length > 0 && (
           <h3 className="px-2 pt-4 pb-1 text-sm text-muted-foreground">
             Done before
           </h3>
         )}
-        {doneBefore.map((workout) => (
-          <LibraryRow
-            key={workout.videoId}
-            workout={workout}
-            day={day}
-            plan={plan}
-            today={today}
-          />
-        ))}
+        {doneBefore.map(libraryRow)}
       </div>
     </>
   );
