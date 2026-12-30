@@ -8,7 +8,11 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { buttonClassName } from "./button-look";
 import type { Unstyled } from "./unstyled";
 
-export { Carousel, CarouselContent } from "@ui-sdk/react/carousel";
+export {
+  Carousel,
+  CarouselContent,
+  createCarouselController,
+} from "@ui-sdk/react/carousel";
 
 export function CarouselViewport(
   props: Unstyled<typeof UnstyledCarouselViewport>,

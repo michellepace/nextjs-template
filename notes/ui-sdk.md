@@ -31,6 +31,7 @@ Used: Button, Toggle, Popover, Dialog, Carousel, Input, Toast, the date and stor
 ### Bugs
 
 - **Carousel warns about its own event.** After every swipe, the development console says `reported swipe with a Event (scrollend), which the vocabulary doesn't list`. Swiping still works. Not reported yet.
+- **A controlled Carousel bounces after a swipe.** With `page` and `onPageChange`, as its Controlled example shows, a finger swipe lands, jumps back and slides in again. With `defaultPage` and a controller it stays put, so we use those. Not reported yet.
 
 ### How much code it leaves you with
 
@@ -38,8 +39,8 @@ ui-sdk ships behaviour without looks, so the styling is ours, and so is anything
 
 | Our code | Lines | What it is |
 | --- | --- | --- |
-| `components/ui` | 348 | Our styling on ui-sdk's parts |
-| `app/_plan`, the screen | 626 | The app itself, needed with any library |
+| `components/ui` | 352 | Our styling on ui-sdk's parts |
+| `app/_plan`, the screen | 646 | The app itself, needed with any library |
 | `app/_plan`, dragging and swiping | 332 | Built from ui-sdk's lower-level tools |
 
 - **Less styling code than shadcn/ui.** Its closest parts come to about 870 lines. Those include options we don't use, and a command writes them for you, where ours were written by hand.

@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {
+  useDeferredValue,
+  useLayoutEffect,
+  useState,
+  ViewTransition,
+} from "react";
 import { AddWorkoutDialog } from "@/components/add-workout/add-workout-dialog";
 import { type Library, useLibrary } from "@/lib/library-store";
 import { type Plan, rearrangePlan } from "@/lib/plan";
@@ -43,7 +48,8 @@ interface LoadedPlanScreenProps {
 function LoadedPlanScreen({ plan, library, today }: LoadedPlanScreenProps) {
   useAskIfDoneOnReturn(plan, library);
   const [weeksFromNow, setWeeksFromNow] = useState(0);
-  const week = weekContaining(shiftWeeks(today, weeksFromNow));
+  const listedWeeksFromNow = useDeferredValue(weeksFromNow);
+  const week = weekContaining(shiftWeeks(today, listedWeeksFromNow));
   const savedOn = (day: Day) => scheduledOn(day, plan, library);
   const scheduledById = new Map(
     week.flatMap(savedOn).map((scheduled) => [scheduled.id, scheduled]),
@@ -79,16 +85,23 @@ function LoadedPlanScreen({ plan, library, today }: LoadedPlanScreenProps) {
                 onWeeksFromNowChange={setWeeksFromNow}
                 scheduledOn={visibleOn}
               />
-              <DayList key={week[0]} today={today}>
-                {week.map((day) => (
-                  <DaySection
-                    key={day}
-                    day={day}
-                    today={today}
-                    scheduled={visibleOn(day)}
-                  />
-                ))}
-              </DayList>
+              <ViewTransition
+                key={week[0]}
+                name="day-list"
+                share="auto"
+                default="none"
+              >
+                <DayList today={today}>
+                  {week.map((day) => (
+                    <DaySection
+                      key={day}
+                      day={day}
+                      today={today}
+                      scheduled={visibleOn(day)}
+                    />
+                  ))}
+                </DayList>
+              </ViewTransition>
             </>
           );
         }}
@@ -110,12 +123,12 @@ interface DayListProps {
 }
 
 function DayList({ today, children }: DayListProps) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     openAtDay(today);
   }, [today]);
 
   return (
-    <div className="grid flex-1 content-start gap-1 pb-24 transition-opacity duration-300 xl:grid-cols-7 xl:content-stretch xl:gap-3 xl:pb-6 starting:opacity-0 tall:min-h-0 tall:overflow-y-auto">
+    <div className="grid flex-1 content-start gap-1 pb-24 xl:grid-cols-7 xl:content-stretch xl:gap-3 xl:pb-6 tall:min-h-0 tall:overflow-y-auto">
       {children}
     </div>
   );

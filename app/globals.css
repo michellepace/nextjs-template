@@ -56,6 +56,11 @@
 
 @custom-variant tall (@media (min-height: 35rem));
 
+/* Otherwise taps are lost while a transition runs */
+::view-transition {
+  pointer-events: none;
+}
+
 @media (pointer: fine) {
   :root {
     --spacing-control: 2.25rem;

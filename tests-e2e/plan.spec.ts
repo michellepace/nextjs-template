@@ -520,6 +520,57 @@ test.describe("using a finger", () => {
     await expect(workout(today, HIIT)).toBeHidden();
   });
 
+  test("a swiped week stays where it lands", async ({ page }) => {
+    const weeks = page.locator("[data-slot=carousel-viewport]");
+    const positions = await weeks.evaluateHandle((viewport) => {
+      const recorded: number[] = [];
+      viewport.addEventListener("scroll", () => {
+        recorded.push(viewport.scrollLeft);
+      });
+      return recorded;
+    });
+    const { x, y } = await centreOf(weeks);
+    await slideFinger(page, { from: { x: x + 120, y }, to: { x: x - 120, y } });
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "Next week",
+    );
+    await page.waitForTimeout(500);
+
+    const travelled = await positions.jsonValue();
+    expect(travelled.length).toBeGreaterThan(1);
+    expect(travelled).toEqual(travelled.toSorted((a, b) => a - b));
+  });
+
+  test("quick swipes never show an empty chart", async ({ page }) => {
+    const weeks = page.locator("[data-slot=carousel-viewport]");
+    const emptyPositions = await weeks.evaluateHandle((viewport) => {
+      const recorded: number[] = [];
+      viewport.addEventListener("scroll", () => {
+        const { left, right } = viewport.getBoundingClientRect();
+        const isChartShowing = [...viewport.querySelectorAll("ol")].some(
+          (chart) => {
+            const box = chart.getBoundingClientRect();
+            return box.left < right && box.right > left;
+          },
+        );
+        if (!isChartShowing) recorded.push(viewport.scrollLeft);
+      });
+      return recorded;
+    });
+    const { x, y } = await centreOf(weeks);
+    for (let swipe = 0; swipe < 3; swipe++) {
+      await slideFinger(page, {
+        from: { x: x + 120, y },
+        to: { x: x - 120, y },
+      });
+    }
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "In 3 weeks",
+    );
+
+    expect(await emptyPositions.jsonValue()).toEqual([]);
+  });
+
   test("swiping the chart turns to the next week", async ({ page }) => {
     const { x, y } = await centreOf(
       page.getByRole("button", { name: /^Thursday 31 December/ }),

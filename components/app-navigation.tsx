@@ -20,7 +20,7 @@ export function AppNavigation() {
   return (
     <nav
       aria-label="Main"
-      className="sticky bottom-0 z-10 order-last border-t border-divider bg-background pb-[env(safe-area-inset-bottom)] xl:static xl:order-first xl:border-t-0 xl:border-b"
+      className="sticky bottom-0 z-10 order-last border-t border-divider bg-background pb-[env(safe-area-inset-bottom)] not-tall:[view-transition-name:navigation] xl:static xl:order-first xl:border-t-0 xl:border-b"
     >
       <ul className="mx-auto flex max-w-2xl xl:max-w-7xl xl:gap-2 xl:px-6 xl:py-2">
         {destinations.map(({ href, label, Icon }) => (

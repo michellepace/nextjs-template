@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Carousel,
@@ -6,6 +7,7 @@ import {
   CarouselNext,
   CarouselPrevious,
   CarouselViewport,
+  createCarouselController,
 } from "@/components/ui/carousel";
 import type { ScheduledWorkout } from "@/lib/scheduled-workout";
 import {
@@ -18,6 +20,7 @@ import {
 import { WeekChart } from "./week-chart";
 
 const WEEKS_EACH_WAY = 52;
+const WEEKS_DRAWN_EACH_WAY = 4;
 const PAGE_OF_THIS_WEEK = WEEKS_EACH_WAY + 1;
 const pages = Array.from(
   { length: WEEKS_EACH_WAY * 2 + 1 },
@@ -37,6 +40,7 @@ export function WeekPager({
   onWeeksFromNowChange,
   scheduledOn,
 }: WeekPagerProps) {
+  const [carousel] = useState(createCarouselController);
   const currentPage = PAGE_OF_THIS_WEEK + weeksFromNow;
   const weekOfPage = (page: number) =>
     weekContaining(shiftWeeks(today, page - PAGE_OF_THIS_WEEK));
@@ -45,7 +49,8 @@ export function WeekPager({
   return (
     <Carousel
       aria-label="Week"
-      page={currentPage}
+      controller={carousel}
+      defaultPage={PAGE_OF_THIS_WEEK}
       onPageChange={(page) => onWeeksFromNowChange(page - PAGE_OF_THIS_WEEK)}
       className="pb-5 xl:pb-2"
     >
@@ -57,7 +62,9 @@ export function WeekPager({
           </span>
         </h1>
         {weeksFromNow !== 0 && (
-          <Button onClick={() => onWeeksFromNowChange(0)}>Today</Button>
+          <Button onClick={() => carousel.setPage(PAGE_OF_THIS_WEEK)}>
+            Today
+          </Button>
         )}
         <CarouselPrevious aria-label="Previous week" />
         <CarouselNext aria-label="Next week" />
@@ -66,7 +73,7 @@ export function WeekPager({
         <CarouselContent>
           {pages.map((page) => (
             <CarouselItem key={page}>
-              {Math.abs(page - currentPage) <= 1 && (
+              {Math.abs(page - currentPage) <= WEEKS_DRAWN_EACH_WAY && (
                 <WeekChart
                   today={today}
                   week={weekOfPage(page)}
