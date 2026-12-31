@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
 const WEDNESDAY = new Date("2026-12-30T09:00:00");
+const JUST_BEFORE_THURSDAY = new Date("2026-12-30T23:59:30");
 const NEXT_MONDAY = new Date("2027-01-04T09:00:00");
 const HIIT = "30 MIN Full Body HIIT Workout (No Equipment)";
 const UPPER_BODY = "Upper Body STRENGTH workout // With Dumbbells";
@@ -140,6 +141,16 @@ test("a page left open overnight on Sunday moves on to the new week", async ({
   );
 });
 
+test("a page watched past midnight moves on to the new day", async ({
+  page,
+}) => {
+  await page.clock.setSystemTime(JUST_BEFORE_THURSDAY);
+  await page.clock.runFor(2 * 60_000);
+  await expect(workoutsIn(day(page, "Today"))).toContainText([
+    "40 Minute Stretch Routine",
+  ]);
+});
+
 test("a workout can be marked done, and not done again", async ({ page }) => {
   const today = day(page, "Today");
   await chooseOption(today, HIIT, "Mark done");
@@ -272,7 +283,7 @@ test.describe("coming back from YouTube", () => {
   }) => {
     await openAndComeBack(page, workoutsIn(day(page, "Thursday")));
     await page.waitForFunction(() => document.getAnimations().length === 0);
-    await expect(page.getByText("Finished?")).toBeHidden();
+    await expect(page.getByText("Finished?", { exact: true })).toBeHidden();
   });
 });
 
