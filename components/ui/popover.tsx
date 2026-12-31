@@ -31,7 +31,7 @@ export function PopoverContent<Payload>({
   return (
     <UnstyledPopoverContent<Payload>
       {...props}
-      className={`${surfaceClassName} data-[presentation=popover]:w-80 data-[presentation=popover]:origin-(--transform-origin) data-[presentation=popover]:rounded-card data-[presentation=popover]:shadow-lg data-[presentation=popover]:transition-[opacity,scale] data-[presentation=popover]:duration-150 data-[presentation=popover]:data-ending-style:scale-95 data-[presentation=popover]:data-ending-style:opacity-0 data-[presentation=popover]:data-starting-style:scale-95 data-[presentation=popover]:data-starting-style:opacity-0`}
+      className={`${surfaceClassName} max-h-(--available-height) overflow-y-auto overscroll-contain data-[presentation=popover]:w-80 data-[presentation=popover]:origin-(--transform-origin) data-[presentation=popover]:rounded-card data-[presentation=popover]:shadow-lg data-[presentation=popover]:transition-[opacity,scale] data-[presentation=popover]:duration-150 data-[presentation=popover]:data-ending-style:scale-95 data-[presentation=popover]:data-ending-style:opacity-0 data-[presentation=popover]:data-starting-style:scale-95 data-[presentation=popover]:data-starting-style:opacity-0`}
     >
       {(state) => (
         <>

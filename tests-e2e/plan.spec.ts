@@ -453,6 +453,30 @@ test("going back to today keeps the keyboard's place", async ({ page }) => {
   await expect(heading).toBeFocused();
 });
 
+test.describe("on a phone held sideways", () => {
+  test.skip(({ isMobile }) => !isMobile, "Desktops are taller");
+  test.use({ viewport: { width: 863, height: 360 } });
+
+  test("every option can be scrolled to", async ({ page }) => {
+    await chooseOption(day(page, "Today"), HIIT, "Remove from plan");
+    await expect(workout(day(page, "Today"), HIIT)).toBeHidden();
+  });
+
+  test("a new video can be given a type", async ({ page }) => {
+    await page.getByRole("button", { name: "Add to Sunday" }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("textbox").fill("https://youtu.be/dQw4w9WgXcQ");
+    const type = dialog.getByRole("button", { name: "hiit", exact: true });
+    await type.scrollIntoViewIfNeeded();
+
+    const { y } = await centreOf(type);
+    const dialogBottom = await bottomOf(dialog);
+    expect(y).toBeLessThan(dialogBottom.y);
+    await type.click();
+    await expect(type).toHaveAttribute("aria-pressed", "true");
+  });
+});
+
 test.describe("dragging with a mouse", () => {
   test.skip(({ isMobile }) => isMobile, "Phones drag with a finger");
 

@@ -40,7 +40,7 @@ ui-sdk ships behaviour without looks, so the styling is ours, and so is anything
 | Our code | Lines | What it is |
 | --- | --- | --- |
 | `components/ui` | 352 | Our styling on ui-sdk's parts |
-| `app/_plan`, the screen | 646 | The app itself, needed with any library |
+| `app/_plan`, the screen | 694 | The app itself, needed with any library |
 | `app/_plan`, dragging and swiping | 332 | Built from ui-sdk's lower-level tools |
 
 - **Less styling code than shadcn/ui.** Its closest parts come to about 870 lines. Those include options we don't use, and a command writes them for you, where ours were written by hand.

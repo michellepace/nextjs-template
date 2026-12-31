@@ -32,7 +32,7 @@ export function LinkedVideo({
   }
 
   return (
-    <div className="px-3 pt-1">
+    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pt-1 pb-4">
       {saved ? (
         <LibraryRow workout={saved} day={day} plan={plan} today={today} />
       ) : (
