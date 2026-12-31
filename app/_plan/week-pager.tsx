@@ -55,7 +55,7 @@ export function WeekPager({
       onPageChange={(page) => onWeeksFromNowChange(page - PAGE_OF_THIS_WEEK)}
       className="pb-5 xl:pb-2"
     >
-      <header className="flex items-center pl-6 sm:pr-1 sm:pl-7 xl:px-0">
+      <header className="flex items-center pl-7 sm:pr-1 xl:px-0">
         <h1
           ref={heading}
           tabIndex={-1}

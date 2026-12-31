@@ -44,7 +44,7 @@ export function PlannedWorkoutRow({ scheduled, day }: PlannedWorkoutRowProps) {
       <div className="relative flex translate-x-(--swipe-offset) items-center bg-inherit py-1.5 transition-[translate,background-color] duration-200 ease-out group-data-swiping/workout:transition-none xl:block xl:p-1.5 xl:hover:bg-muted">
         <PlanBoardHandle
           aria-label={`Reorder ${workout.title}`}
-          className="grid w-6 shrink-0 cursor-grab place-items-center self-stretch rounded-control text-muted-foreground transition-opacity focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring xl:absolute xl:top-2.5 xl:left-2.5 xl:z-10 xl:size-control xl:bg-popover xl:pointer-fine:pointer-events-none xl:pointer-fine:not-focus-visible:opacity-0"
+          className="grid w-7 shrink-0 cursor-grab place-items-center self-stretch rounded-control text-muted-foreground transition-opacity focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:w-6 xl:absolute xl:top-2.5 xl:left-2.5 xl:z-10 xl:size-control xl:bg-popover xl:pointer-fine:pointer-events-none xl:pointer-fine:not-focus-visible:opacity-0"
         >
           <EqualIcon aria-hidden className="size-5 stroke-[1.5]" />
         </PlanBoardHandle>

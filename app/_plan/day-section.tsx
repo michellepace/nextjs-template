@@ -23,7 +23,7 @@ export function DaySection({ day, today, scheduled }: DaySectionProps) {
       aria-label={title}
       className={`flex flex-col bg-background py-1 sm:rounded-card sm:px-1 ${day === today ? "sm:bg-card" : ""}`}
     >
-      <div className="flex items-center gap-2 pl-6 xl:pl-1.5">
+      <div className="flex items-center gap-2 pl-7 sm:pl-6 xl:pl-1.5">
         <h2 className="text-base font-semibold xl:sr-only">{title}</h2>
         <p className="mr-auto text-sm text-muted-foreground tabular-nums">
           {scheduled.length > 0 && formatDuration(totalSeconds(scheduled))}
