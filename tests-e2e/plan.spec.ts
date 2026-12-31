@@ -259,9 +259,13 @@ test.describe("adding from YouTube", () => {
 });
 
 test.describe("coming back from YouTube", () => {
-  async function openAndComeBack(page: Page, link: Locator): Promise<string> {
-    const youTubeTab = page.waitForEvent("popup");
-    await link.click();
+  async function openAndComeBack(
+    page: Page,
+    link: Locator,
+    button: "left" | "middle" = "left",
+  ): Promise<string> {
+    const youTubeTab = page.context().waitForEvent("page");
+    await link.click({ button });
     const url = (await youTubeTab).url();
     await page.evaluate(() =>
       document.dispatchEvent(new Event("visibilitychange")),
@@ -284,6 +288,12 @@ test.describe("coming back from YouTube", () => {
     await openAndComeBack(page, workoutsIn(day(page, "Thursday")));
     await page.waitForFunction(() => document.getAnimations().length === 0);
     await expect(page.getByText("Finished?", { exact: true })).toBeHidden();
+  });
+
+  test("asks after a middle click too", async ({ page, isMobile }) => {
+    test.skip(isMobile, "Phones have no middle button");
+    await openAndComeBack(page, workout(day(page, "Today"), HIIT), "middle");
+    await expect(page.getByText("Finished?", { exact: true })).toBeVisible();
   });
 });
 
