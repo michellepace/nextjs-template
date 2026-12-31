@@ -1,12 +1,30 @@
+import { todayDate } from "@ui-sdk/core/date";
 import { toast } from "@ui-sdk/react/toast";
 import { findPlanned, type Plan, positionOf } from "@/lib/plan";
-import { moveToDay, restorePlanned, setDone, unplan } from "@/lib/plan-store";
+import {
+  moveToDay,
+  rearrange,
+  restorePlanned,
+  setDone,
+  unplan,
+} from "@/lib/plan-store";
 import type { ScheduledWorkout } from "@/lib/scheduled-workout";
 import { type Day, fullDayName } from "@/lib/week";
 
 export function markDone(id: string, done: boolean): void {
   setDone(id, done);
-  toast.dismiss(id);
+  toast.dismiss(finishedToastId(id));
+}
+
+export function rearrangeByDragging(
+  idsByDay: Readonly<Record<Day, readonly string[]>>,
+): void {
+  rearrange(idsByDay);
+  const today = todayDate();
+  Object.entries(idsByDay)
+    .filter(([day]) => day > today)
+    .flatMap(([, ids]) => ids)
+    .forEach((id) => toast.dismiss(finishedToastId(id)));
 }
 
 export function removeWithUndo(plan: Plan, scheduled: ScheduledWorkout): void {
@@ -25,7 +43,7 @@ export function moveWithUndo(
 
 export function askIfDone({ id, workout }: ScheduledWorkout): void {
   toast("Finished?", {
-    id,
+    id: finishedToastId(id),
     description: workout.title,
     duration: 10_000,
     action: { label: "Mark done", onAction: () => setDone(id, true) },
@@ -42,11 +60,22 @@ function changeWithUndo(
   const position = positionOf(plan, id);
   if (!planned || !position) return;
   change();
+  toast.dismiss(finishedToastId(id));
+  toast.dismiss(undoToastId(id));
   toast(message, {
+    id: undoToastId(id),
     description: workout.title,
     action: {
       label: "Undo",
       onAction: () => restorePlanned(planned, position),
     },
   });
+}
+
+function finishedToastId(id: string): string {
+  return `finished-${id}`;
+}
+
+function undoToastId(id: string): string {
+  return `undo-${id}`;
 }

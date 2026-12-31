@@ -9,7 +9,7 @@ import {
 import { AddWorkoutDialog } from "@/components/add-workout/add-workout-dialog";
 import { type Library, useLibrary } from "@/lib/library-store";
 import { type Plan, rearrangePlan } from "@/lib/plan";
-import { rearrange, usePlan } from "@/lib/plan-store";
+import { usePlan } from "@/lib/plan-store";
 import { scheduledOn } from "@/lib/scheduled-workout";
 import { useToday } from "@/lib/use-today";
 import { type Day, dayTitle, shiftWeeks, weekContaining } from "@/lib/week";
@@ -18,7 +18,11 @@ import { openAtDay } from "./day-in-view";
 import { useAskIfDoneOnReturn } from "./opened-workout";
 import { PlanBoard } from "./plan-board";
 import { WeekPager } from "./week-pager";
-import { markDone, removeWithUndo } from "./workout-actions";
+import {
+  markDone,
+  rearrangeByDragging,
+  removeWithUndo,
+} from "./workout-actions";
 import { WorkoutOptions } from "./workout-options";
 
 export function PlanScreen() {
@@ -62,7 +66,7 @@ function LoadedPlanScreen({ plan, library, today }: LoadedPlanScreenProps) {
     <main className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-3 xl:max-w-7xl xl:px-6">
       <PlanBoard
         idsByDay={savedIdsByDay}
-        onIdsByDayChange={rearrange}
+        onIdsByDayChange={rearrangeByDragging}
         onSwipeDone={(id) => markDone(id, true)}
         onSwipeRemove={(id) => {
           const scheduled = scheduledById.get(id);

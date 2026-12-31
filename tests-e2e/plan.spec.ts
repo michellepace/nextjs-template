@@ -58,6 +58,15 @@ async function chooseOption(
   await expect(options).toBeHidden();
 }
 
+async function dismissOnlyPrompt(page: Page, prompt: string): Promise<void> {
+  await expect(page.getByText(prompt, { exact: true })).toBeVisible();
+  await page.keyboard.press("F6");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("region", { name: "Notifications" })).toHaveCount(
+    0,
+  );
+}
+
 async function centreOf(locator: Locator): Promise<Point> {
   const box = await locator.boundingBox();
   if (!box) throw new Error("Element has no box");
@@ -68,6 +77,15 @@ async function bottomOf(locator: Locator): Promise<Point> {
   const { x, y } = await centreOf(locator);
   const box = await locator.boundingBox();
   return { x, y: y + (box?.height ?? 0) / 2 };
+}
+
+async function dragWithMouse(from: Locator, to: Locator): Promise<void> {
+  const { mouse } = from.page();
+  await from.hover();
+  await mouse.down();
+  const { x, y } = await centreOf(to);
+  await mouse.move(x, y, { steps: 10 });
+  await mouse.up();
 }
 
 interface Slide {
@@ -295,6 +313,30 @@ test.describe("coming back from YouTube", () => {
     await openAndComeBack(page, workout(day(page, "Today"), HIIT), "middle");
     await expect(page.getByText("Finished?", { exact: true })).toBeVisible();
   });
+
+  test("stops asking once the workout is removed", async ({ page }) => {
+    const today = day(page, "Today");
+    await openAndComeBack(page, workout(today, HIIT));
+    await expect(page.getByText("Finished?", { exact: true })).toBeVisible();
+
+    await chooseOption(today, HIIT, "Remove from plan");
+    await dismissOnlyPrompt(page, "Removed");
+  });
+
+  test("stops asking once the workout is dragged to a later day", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "Phones drag with a finger");
+    const today = day(page, "Today");
+    const thursday = day(page, "Thursday");
+    await openAndComeBack(page, workout(today, HIIT));
+    await expect(page.getByText("Finished?", { exact: true })).toBeVisible();
+
+    await dragWithMouse(workout(today, HIIT), workoutsIn(thursday));
+    await expect(workout(thursday, HIIT)).toBeVisible();
+    await expect(page.getByText("Finished?", { exact: true })).toHaveCount(0);
+  });
 });
 
 test("removing a workout can be undone", async ({ page }) => {
@@ -309,6 +351,18 @@ test("removing a workout can be undone", async ({ page }) => {
 
   await page.getByRole("button", { name: "Undo" }).click();
   await expect(workoutsIn(today)).toContainText([HIIT, UPPER_BODY, STRETCH]);
+});
+
+test("an earlier change to a removed workout can't be undone", async ({
+  page,
+}) => {
+  await chooseOption(day(page, "Today"), HIIT, "Thursday 31 December");
+  await expect(
+    page.getByText("Moved to Thursday 31 December", { exact: true }),
+  ).toBeVisible();
+
+  await chooseOption(day(page, "Thursday"), HIIT, "Remove from plan");
+  await dismissOnlyPrompt(page, "Removed");
 });
 
 test("a done workout moved to a later day is to do again, until undone", async ({
@@ -387,11 +441,7 @@ test.describe("dragging with a mouse", () => {
     let openedTabs = 0;
     page.on("popup", () => openedTabs++);
 
-    await workout(today, HIIT).hover();
-    await page.mouse.down();
-    const { x, y } = await centreOf(workoutsIn(thursday));
-    await page.mouse.move(x, y, { steps: 10 });
-    await page.mouse.up();
+    await dragWithMouse(workout(today, HIIT), workoutsIn(thursday));
 
     await expect(workoutsIn(today)).toHaveCount(2);
     await expect(workoutsIn(thursday)).toHaveCount(2);
