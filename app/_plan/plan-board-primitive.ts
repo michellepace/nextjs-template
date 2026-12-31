@@ -130,7 +130,24 @@ export const planBoard = definePrimitive({
           ? ""
           : undefined,
       }),
-      bind: (el, { api, key }) => api.transfer.bindList(el, chartList(key)),
+      bind: (el, { api, key, store }) => {
+        const list = chartList(key);
+        let leave: (() => void) | undefined;
+        const joinWhileListed = () => {
+          const isListed = list in store.get().idsByDay;
+          if (isListed) leave ??= api.transfer.bindList(el, list);
+          else {
+            leave?.();
+            leave = undefined;
+          }
+        };
+        joinWhileListed();
+        const stopWatching = store.subscribe(joinWhileListed);
+        return () => {
+          stopWatching();
+          leave?.();
+        };
+      },
     }),
     workout: slot<{ value: string }>({
       props: { value: "string" },

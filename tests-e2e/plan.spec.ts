@@ -513,6 +513,22 @@ test.describe("dragging with a mouse", () => {
     await expect(workout(thursday, HIIT)).toBeVisible();
     expect(openedTabs).toBe(0);
   });
+
+  test.describe("on a wide screen", () => {
+    test.use({ viewport: { width: 1800, height: 900 } });
+
+    test("letting go beside the chart drops on its nearest day", async ({
+      page,
+    }) => {
+      const chart = page.locator("[data-slot=carousel-viewport]");
+      const { y } = await centreOf(chart);
+      const box = await chart.boundingBox();
+      const besideSunday = { x: (box?.x ?? 0) + (box?.width ?? 0) + 60, y };
+      await dragWithMouse(workout(day(page, "Today"), HIIT), besideSunday);
+
+      await expect(workout(day(page, "Sunday"), HIIT)).toBeVisible();
+    });
+  });
 });
 
 test.describe("using a finger", () => {
