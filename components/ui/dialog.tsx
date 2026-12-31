@@ -34,7 +34,7 @@ export function DialogContent<Payload>({
       <DialogBackdrop className="bg-scrim transition-opacity duration-200 data-[presentation=dialog]:data-ending-style:opacity-0 data-[presentation=dialog]:data-starting-style:opacity-0" />
       <UnstyledDialogContent<Payload>
         {...props}
-        className={`${surfaceClassName} h-[85dvh] flex-col open:flex data-open:flex data-[presentation=dialog]:inset-0 data-[presentation=dialog]:m-auto data-[presentation=dialog]:h-[min(44rem,85dvh)] data-[presentation=dialog]:w-full data-[presentation=dialog]:max-w-lg data-[presentation=dialog]:rounded-card data-[presentation=dialog]:shadow-lg data-[presentation=dialog]:transition-[opacity,scale] data-[presentation=dialog]:duration-200 data-[presentation=dialog]:data-ending-style:scale-95 data-[presentation=dialog]:data-ending-style:opacity-0 data-[presentation=dialog]:data-starting-style:scale-95 data-[presentation=dialog]:data-starting-style:opacity-0`}
+        className={`${surfaceClassName} h-[85dvh] flex-col open:flex data-open:flex data-[presentation=dialog]:inset-0 data-[presentation=dialog]:m-auto data-[presentation=dialog]:h-[min(44rem,85dvh)] data-[presentation=dialog]:w-full data-[presentation=dialog]:max-w-lg data-[presentation=dialog]:rounded-card data-[presentation=dialog]:shadow-lg data-[presentation=dialog]:transition-[opacity,scale] data-[presentation=dialog]:duration-200 data-[presentation=dialog]:data-ending-style:scale-95 data-[presentation=dialog]:data-ending-style:opacity-0 data-[presentation=dialog]:data-starting-style:scale-95 data-[presentation=dialog]:data-starting-style:opacity-0 data-[presentation=sheet]:max-h-(--available-height)`}
       >
         {(state) => (
           <>

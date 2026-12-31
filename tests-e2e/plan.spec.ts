@@ -468,6 +468,26 @@ test("going back to today keeps the keyboard's place", async ({ page }) => {
   await expect(heading).toBeFocused();
 });
 
+test("the search stays in view above a phone's keyboard", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "Desktops have no on-screen keyboard");
+  await page.getByRole("button", { name: "Add to Sunday" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("textbox").click();
+  await page.evaluate((keyboardHeight) => {
+    const height = window.innerHeight - keyboardHeight;
+    Object.defineProperty(window.visualViewport, "height", { value: height });
+    window.visualViewport?.dispatchEvent(new Event("resize"));
+  }, 336);
+
+  await expect(dialog.getByRole("textbox")).toBeInViewport({ ratio: 1 });
+  await expect(dialog.getByRole("heading").first()).toBeInViewport({
+    ratio: 1,
+  });
+});
+
 test.describe("on a phone held sideways", () => {
   test.skip(({ isMobile }) => !isMobile, "Desktops are taller");
   test.use({ viewport: { width: 863, height: 360 } });
