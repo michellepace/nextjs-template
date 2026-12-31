@@ -9,17 +9,10 @@ export function useToday(): Day | null {
 }
 
 function subscribeToDayChange(onChange: () => void): () => void {
-  const stopWatchingReturns = subscribeToPageReturn(onChange);
+  document.addEventListener("visibilitychange", onChange);
   const regularCheck = setInterval(onChange, MILLISECONDS_BETWEEN_CHECKS);
   return () => {
     clearInterval(regularCheck);
-    stopWatchingReturns();
-  };
-}
-
-export function subscribeToPageReturn(onReturn: () => void): () => void {
-  document.addEventListener("visibilitychange", onReturn);
-  return () => {
-    document.removeEventListener("visibilitychange", onReturn);
+    document.removeEventListener("visibilitychange", onChange);
   };
 }

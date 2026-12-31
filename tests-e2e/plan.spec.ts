@@ -278,82 +278,10 @@ test.describe("adding from YouTube", () => {
   });
 });
 
-test.describe("coming back from YouTube", () => {
-  async function openAndComeBack(
-    page: Page,
-    link: Locator,
-    button: "left" | "middle" = "left",
-  ): Promise<string> {
-    const youTubeTab = page.context().waitForEvent("page");
-    await link.click({ button });
-    const url = (await youTubeTab).url();
-    await page.evaluate(() =>
-      document.dispatchEvent(new Event("visibilitychange")),
-    );
-    return url;
-  }
-
-  test("offers to mark today's workout done", async ({ page }) => {
-    const today = day(page, "Today");
-    const url = await openAndComeBack(page, workout(today, HIIT));
-    expect(url).toContain("watch?v=zBTz636KeMA");
-
-    await page.getByRole("button", { name: "Mark done", exact: true }).click();
-    await expect(doneWorkout(today, HIIT)).toBeVisible();
-  });
-
-  test("doesn't ask after a look at a later day's workout", async ({
-    page,
-  }) => {
-    await openAndComeBack(page, workoutsIn(day(page, "Thursday")));
-    await page.waitForFunction(() => document.getAnimations().length === 0);
-    await expect(page.getByText("Finished?", { exact: true })).toBeHidden();
-  });
-
-  test("asks after a middle click too", async ({ page, isMobile }) => {
-    test.skip(isMobile, "Phones have no middle button");
-    await openAndComeBack(page, workout(day(page, "Today"), HIIT), "middle");
-    await expect(page.getByText("Finished?", { exact: true })).toBeVisible();
-  });
-
-  test("stops asking once the workout is removed", async ({ page }) => {
-    const today = day(page, "Today");
-    await openAndComeBack(page, workout(today, HIIT));
-    await expect(page.getByText("Finished?", { exact: true })).toBeVisible();
-
-    await chooseOption(today, HIIT, "Remove from plan");
-    await expect(page.getByText("Finished?", { exact: true })).toHaveCount(0);
-  });
-
-  test("stops asking once the workout is unticked in the library", async ({
-    page,
-  }) => {
-    const today = day(page, "Today");
-    await openAndComeBack(page, workout(today, HIIT));
-    await expect(page.getByText("Finished?", { exact: true })).toBeVisible();
-
-    await page.getByRole("button", { name: "Add to Today" }).click();
-    await page.getByRole("dialog").getByRole("button", { name: HIIT }).click();
-    await expect(page.getByText("Finished?", { exact: true })).toHaveCount(0);
-  });
-
-  test("stops asking once the workout is dragged to a later day", async ({
-    page,
-    isMobile,
-  }) => {
-    test.skip(isMobile, "Phones drag with a finger");
-    const today = day(page, "Today");
-    const thursday = day(page, "Thursday");
-    await openAndComeBack(page, workout(today, HIIT));
-    await expect(page.getByText("Finished?", { exact: true })).toBeVisible();
-
-    await dragWithMouse(
-      workout(today, HIIT),
-      await centreOf(workoutsIn(thursday)),
-    );
-    await expect(workout(thursday, HIIT)).toBeVisible();
-    await expect(page.getByText("Finished?", { exact: true })).toHaveCount(0);
-  });
+test("a workout opens on YouTube", async ({ page }) => {
+  const youTubeTab = page.context().waitForEvent("page");
+  await workout(day(page, "Today"), HIIT).click();
+  expect((await youTubeTab).url()).toContain("watch?v=zBTz636KeMA");
 });
 
 test("removing a workout leaves the rest of its day", async ({ page }) => {

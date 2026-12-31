@@ -4,12 +4,9 @@ import { WorkoutSummary } from "@/components/workout-summary";
 import type { ScheduledWorkout } from "@/lib/scheduled-workout";
 import type { Day } from "@/lib/week";
 import { youTubeUrl } from "@/lib/you-tube";
-import { rememberOpenedWorkout } from "./opened-workout";
 import { PlanBoardHandle, PlanBoardWorkout } from "./plan-board";
 import { SwipePanel } from "./swipe-panel";
 import { workoutOptions, workoutOptionsTriggerId } from "./workout-options";
-
-const MIDDLE_BUTTON = 1;
 
 interface PlannedWorkoutRowProps {
   scheduled: ScheduledWorkout;
@@ -56,10 +53,6 @@ export function PlannedWorkoutRow({ scheduled, day }: PlannedWorkoutRowProps) {
           target="_blank"
           rel="noreferrer"
           draggable={false}
-          onClick={() => rememberOpenedWorkout(id)}
-          onAuxClick={({ button }) => {
-            if (button === MIDDLE_BUTTON) rememberOpenedWorkout(id);
-          }}
           className="flex min-w-0 flex-1 rounded-thumbnail transition-opacity focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring active:opacity-70"
         >
           <WorkoutSummary workout={workout} done={done} />

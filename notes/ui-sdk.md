@@ -4,7 +4,7 @@ What we learn about ui-sdk (`0.1.0-beta.26`) while building the workout app. The
 
 ## Plan screen
 
-Used: Button, Toggle, Popover, Dialog, Carousel, Input, Toast, the date and storage helpers, `createTransfer` for dragging, and `bindDrag` for swiping.
+Used: Button, Toggle, Popover, Dialog, Carousel, Input, the date helpers, `createTransfer` for dragging, and `bindDrag` for swiping.
 
 ### Worked well
 
@@ -15,7 +15,7 @@ Used: Button, Toggle, Popover, Dialog, Carousel, Input, Toast, the date and stor
 - **Phone and desktop from one component.** `presentation="auto"` turns the same popover or dialog into a bottom sheet on a phone, with swipe to close.
 - **Focus looks after itself.** Swapping what a dialog shows keeps keyboard focus inside it, with no code from us.
 - **Theming.** Parts arrive with no styles, so each is styled once from our theme. The one exception is the dragged copy, below.
-- **The "Finished?" prompt.** Toast has actions, swipe to dismiss and pausing built in.
+- **Pop-up messages.** Toast has actions, swipe to dismiss and pausing built in. We removed ours to keep the app simple.
 - **Date helpers.** Plain `YYYY-MM-DD` strings, so no date library and no time zone bugs.
 
 ### Didn't work so well
@@ -39,8 +39,8 @@ ui-sdk ships behaviour without looks, so the styling is ours, and so is anything
 
 | Our code | Lines | What it is |
 | --- | --- | --- |
-| `components/ui` | 352 | Our styling on ui-sdk's parts |
-| `app/_plan`, the screen | 640 | The app itself, needed with any library |
+| `components/ui` | 321 | Our styling on ui-sdk's parts |
+| `app/_plan`, the screen | 556 | The app itself, needed with any library |
 | `app/_plan`, dragging and swiping | 349 | Built from ui-sdk's lower-level tools |
 
 - **Less styling code than shadcn/ui.** Its closest parts come to about 870 lines. Those include options we don't use, and a command writes them for you, where ours were written by hand.

@@ -1,5 +1,4 @@
 const variantClassNames = {
-  primary: "bg-primary text-primary-foreground hover:opacity-90",
   plain: "text-foreground hover:bg-muted",
   quiet: "text-muted-foreground hover:bg-muted hover:text-foreground",
 };

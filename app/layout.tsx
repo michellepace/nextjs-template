@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { TikTok_Sans } from "next/font/google";
 import { AppNavigation } from "@/components/app-navigation";
-import { Toaster } from "@/components/ui/toaster";
 import "./globals.css";
 
 const tiktokSans = TikTok_Sans({
@@ -24,7 +23,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col bg-background font-sans text-base text-foreground tall:h-dvh">
         <AppNavigation />
         {children}
-        <Toaster />
       </body>
     </html>
   );

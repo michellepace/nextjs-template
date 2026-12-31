@@ -1,5 +1,4 @@
 import { CheckIcon, PlusIcon } from "lucide-react";
-import { stopAskingIfDone } from "@/components/finished-prompt";
 import { ToggleRow } from "@/components/ui/toggle";
 import { WorkoutSummary } from "@/components/workout-summary";
 import { nextDayPlanned, type Plan, workoutsOn } from "@/lib/plan";
@@ -28,10 +27,8 @@ export function LibraryRow({ workout, day, plan, today }: LibraryRowProps) {
       pressed={planned !== undefined}
       disabled={planned?.done}
       onPressedChange={() => {
-        if (planned) {
-          unplan(planned.id);
-          stopAskingIfDone(planned.id);
-        } else planVideo(workout.videoId, day);
+        if (planned) unplan(planned.id);
+        else planVideo(workout.videoId, day);
       }}
     >
       <WorkoutSummary
