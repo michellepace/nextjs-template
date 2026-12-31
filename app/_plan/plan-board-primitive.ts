@@ -57,6 +57,12 @@ function mergeChartLists(lists: TransferLists): TransferLists {
   return idsByDay;
 }
 
+function preventSwipeBack(el: HTMLElement): () => void {
+  const cancel = (event: TouchEvent) => event.preventDefault();
+  el.addEventListener("touchstart", cancel, { passive: false });
+  return () => el.removeEventListener("touchstart", cancel);
+}
+
 export const planBoard = definePrimitive({
   name: "plan-board",
   options: {
@@ -186,6 +192,7 @@ export const planBoard = definePrimitive({
       on: {
         keydown: (event, { api, key }) => api.transfer.keydown(event, key),
       },
+      bind: preventSwipeBack,
     }),
   }),
 });

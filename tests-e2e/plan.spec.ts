@@ -564,6 +564,23 @@ test.describe("using a finger", () => {
     await expect(workoutsIn(today)).toContainText([HIIT, UPPER_BODY, STRETCH]);
   });
 
+  test("only the bars hold off Safari's swipe back", async ({ page }) => {
+    const touchesCancelled = await page.evaluateHandle(() => {
+      const recorded: boolean[] = [];
+      window.addEventListener("touchstart", (event) => {
+        recorded.push(event.defaultPrevented);
+      });
+      return recorded;
+    });
+    const today = day(page, "Today");
+    for (const touched of [handleFor(today, HIIT), workout(today, HIIT)]) {
+      const { x, y } = await centreOf(touched);
+      await slideFinger(page, { from: { x, y }, to: { x: x + 40, y } });
+    }
+
+    expect(await touchesCancelled.jsonValue()).toEqual([true, false]);
+  });
+
   test("dragging anywhere but the bars scrolls the week", async ({ page }) => {
     const today = day(page, "Today");
     const from = await centreOf(workout(today, HIIT));
