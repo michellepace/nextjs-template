@@ -12,7 +12,7 @@ interface TextInputProps extends Omit<
 
 export function TextInput({ Icon, children, ...props }: TextInputProps) {
   return (
-    <InputGroup className="flex h-control min-w-0 flex-1 items-center gap-2 rounded-control bg-muted pl-3 focus-within:outline-2 focus-within:outline-ring">
+    <InputGroup className="flex h-control min-w-0 flex-1 items-center gap-2.5 rounded-control bg-muted pl-3.5 focus-within:outline-2 focus-within:outline-ring">
       <Icon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
       <Input
         {...props}

@@ -2,7 +2,7 @@ export function SheetGrip() {
   return (
     <div
       aria-hidden
-      className="mx-auto mt-3 hidden h-1 w-9 shrink-0 rounded-full bg-border group-data-[presentation=sheet]/surface:block"
+      className="mx-auto mt-2 hidden h-1 w-9 shrink-0 rounded-full bg-muted-foreground/50 group-data-[presentation=sheet]/surface:block"
     />
   );
 }

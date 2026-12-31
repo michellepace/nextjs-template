@@ -7,7 +7,7 @@ import {
 } from "@ui-sdk/react/dialog";
 import { type ButtonLook, buttonClassName } from "./button-look";
 import { SheetGrip } from "./sheet-grip";
-import { surfaceClassName } from "./surface";
+import { surfaceClassName, surfaceHeadingClassName } from "./surface";
 import type { Unstyled } from "./unstyled";
 
 export { createDialogController, Dialog } from "@ui-sdk/react/dialog";
@@ -48,7 +48,7 @@ export function DialogContent<Payload>({
 }
 
 export function DialogTitle(props: Unstyled<typeof UnstyledDialogTitle>) {
-  return <UnstyledDialogTitle {...props} className="text-base font-semibold" />;
+  return <UnstyledDialogTitle {...props} className={surfaceHeadingClassName} />;
 }
 
 export function DialogClose({

@@ -171,6 +171,28 @@ test("a page watched past midnight moves on to the new day", async ({
   ]);
 });
 
+test("the add dialog totals the day as workouts come and go", async ({
+  page,
+}) => {
+  await page.getByRole("button", { name: "Add to Sunday" }).click();
+  const dialog = page.getByRole("dialog", { name: "Add to Sunday" });
+  const total = dialog.getByRole("paragraph").first();
+  const yinYoga = dialog.getByRole("button", { name: YIN_YOGA });
+  await expect(total).toBeEmpty();
+
+  await yinYoga.click();
+  await expect(total).toHaveText("59:31");
+
+  await yinYoga.click();
+  await expect(total).toBeEmpty();
+});
+
+test("a workout can be moved to a day that has passed", async ({ page }) => {
+  await chooseOption(day(page, "Today"), HIIT, "Tuesday 29 December");
+  await expect(workout(day(page, "Tuesday"), HIIT)).toBeVisible();
+  await expect(workout(day(page, "Today"), HIIT)).toBeHidden();
+});
+
 test("a workout can be marked done, and not done again", async ({ page }) => {
   const today = day(page, "Today");
   await chooseOption(today, HIIT, "Mark done");
@@ -457,6 +479,31 @@ test.describe("using a finger", () => {
   });
   test.afterEach(() => {
     expect(openedTabs).toBe(0);
+  });
+
+  test("the dates in either sheet line up with the week chart", async ({
+    page,
+  }) => {
+    const today = day(page, "Today");
+    const chartDay = page.getByRole("button", {
+      name: /^Sunday 3 January, /,
+    });
+    const { x } = await centreOf(chartDay);
+    for (const opener of [
+      page.getByRole("button", { name: "Add to Today" }),
+      optionsFor(today, HIIT),
+    ]) {
+      await opener.click();
+      const sheet = page.getByRole("dialog");
+      const sheetDay = sheet.getByRole("button", {
+        name: "Sunday 3 January",
+        exact: true,
+      });
+      await expect(sheetDay).toBeInViewport({ ratio: 1 });
+      expect((await centreOf(sheetDay)).x).toBeCloseTo(x, 0);
+      await page.keyboard.press("Escape");
+      await expect(sheet).toBeHidden();
+    }
   });
 
   test("swiping down closes either sheet", async ({ page }) => {

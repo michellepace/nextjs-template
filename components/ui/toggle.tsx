@@ -34,7 +34,7 @@ export function ToggleRow(props: ToggleProps) {
   return (
     <UnstyledToggle
       {...props}
-      className="group/row flex w-full items-center gap-3 rounded-control p-2 text-left transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-disabled:opacity-50"
+      className="group/row flex w-full items-center gap-3 rounded-control px-2 py-1.75 text-left transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-disabled:opacity-50"
     />
   );
 }
@@ -47,7 +47,7 @@ export function WeekGridDay(props: ToggleProps) {
   return (
     <UnstyledToggle
       {...props}
-      className="group/day flex h-control flex-col items-center gap-0.5 rounded-control pt-0.5 text-sm tabular-nums focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      className="group/day flex h-12.5 flex-col items-center gap-1 rounded-control pt-1 text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
     />
   );
 }

@@ -3,10 +3,12 @@ import { DayPicker } from "@/components/day-picker";
 import {
   createPopoverController,
   Popover,
-  PopoverAction,
+  PopoverClose,
   PopoverContent,
-  PopoverTitle,
+  PopoverHeading,
+  PopoverHiddenTitle,
 } from "@/components/ui/popover";
+import { SurfaceHeader } from "@/components/ui/surface-header";
 import { dayOf, type Plan } from "@/lib/plan";
 import { moveToDay, setDone, unplan } from "@/lib/plan-store";
 import type { ScheduledWorkout } from "@/lib/scheduled-workout";
@@ -53,25 +55,13 @@ export function WorkoutOptions({
       >
         {({ payload }) =>
           payload && (
-            <div className="p-2">
-              <div className="px-3 pt-2 pb-3">
-                <PopoverTitle>{payload.scheduled.workout.title}</PopoverTitle>
-              </div>
-              <PopoverAction
-                onClick={() =>
-                  setDone(payload.scheduled.id, !payload.scheduled.done)
-                }
-              >
-                {payload.scheduled.done ? (
-                  <Undo2Icon aria-hidden />
-                ) : (
-                  <CheckIcon aria-hidden />
-                )}
-                {payload.scheduled.done ? "Mark not done" : "Mark done"}
-              </PopoverAction>
-              <p className="px-3 pt-3 pb-2 text-sm text-muted-foreground">
-                Move to
-              </p>
+            <>
+              <SurfaceHeader>
+                <PopoverHiddenTitle>
+                  {payload.scheduled.workout.title}
+                </PopoverHiddenTitle>
+                <PopoverHeading>Move to…</PopoverHeading>
+              </SurfaceHeader>
               <DayPicker
                 label="Move to"
                 weeks={[week, weekContaining(shiftWeeks(week[0], 1))]}
@@ -83,13 +73,29 @@ export function WorkoutOptions({
                   workoutOptions.close();
                 }}
               />
-              <div className="pt-3">
-                <PopoverAction onClick={() => unplan(payload.scheduled.id)}>
-                  <Trash2Icon aria-hidden className="text-danger" />
-                  Remove from plan
-                </PopoverAction>
+              <div className="flex justify-between border-t border-divider py-3">
+                <PopoverClose
+                  variant="plain"
+                  onClick={() =>
+                    setDone(payload.scheduled.id, !payload.scheduled.done)
+                  }
+                >
+                  {payload.scheduled.done ? (
+                    <Undo2Icon aria-hidden className="text-muted-foreground" />
+                  ) : (
+                    <CheckIcon aria-hidden className="text-muted-foreground" />
+                  )}
+                  {payload.scheduled.done ? "Mark not done" : "Mark done"}
+                </PopoverClose>
+                <PopoverClose
+                  aria-label="Remove from plan"
+                  onClick={() => unplan(payload.scheduled.id)}
+                >
+                  <Trash2Icon aria-hidden />
+                  Remove
+                </PopoverClose>
               </div>
-            </div>
+            </>
           )
         }
       </PopoverContent>

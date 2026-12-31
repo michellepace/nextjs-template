@@ -27,10 +27,10 @@ export function DayPicker({
   onPick,
 }: DayPickerProps) {
   return (
-    <div>
+    <div className="px-1 pb-1.5">
       <div
         aria-hidden
-        className="grid grid-cols-7 pb-1 text-center text-xs text-muted-foreground"
+        className="grid grid-cols-7 pb-0.5 text-center text-xs text-muted-foreground"
       >
         {weeks[0]?.map((weekday) => (
           <span key={weekday}>{weekdayInitial(weekday)}</span>
@@ -51,7 +51,9 @@ export function DayPicker({
             aria-label={fullDayName(option)}
             aria-current={option === today ? "date" : undefined}
           >
-            <span className="grid size-7 place-items-center rounded-full underline-offset-4 transition-colors group-hover/day:bg-muted group-aria-[current=date]/day:font-semibold group-not-data-pressed/day:group-aria-[current=date]/day:underline group-data-pressed/day:bg-primary group-data-pressed/day:text-primary-foreground">
+            <span
+              className={`grid size-7 place-items-center rounded-full underline-offset-5 transition-colors group-hover/day:bg-muted group-aria-[current=date]/day:font-bold group-not-data-pressed/day:group-aria-[current=date]/day:underline group-data-pressed/day:bg-primary group-data-pressed/day:text-primary-foreground ${option < today ? "text-muted-foreground" : ""}`}
+            >
               {dayOfMonth(option)}
             </span>
             <span aria-hidden className="flex h-1.5 gap-0.5">

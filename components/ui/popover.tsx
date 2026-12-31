@@ -6,7 +6,7 @@ import {
 } from "@ui-sdk/react/popover";
 import { type ButtonLook, buttonClassName } from "./button-look";
 import { SheetGrip } from "./sheet-grip";
-import { surfaceClassName } from "./surface";
+import { surfaceClassName, surfaceHeadingClassName } from "./surface";
 import type { Unstyled } from "./unstyled";
 
 export { createPopoverController, Popover } from "@ui-sdk/react/popover";
@@ -43,20 +43,25 @@ export function PopoverContent<Payload>({
   );
 }
 
-export function PopoverTitle(props: Unstyled<typeof UnstyledPopoverTitle>) {
-  return (
-    <UnstyledPopoverTitle
-      {...props}
-      className="line-clamp-2 text-base font-semibold pointer-fine:text-sm"
-    />
-  );
+export function PopoverHiddenTitle(
+  props: Unstyled<typeof UnstyledPopoverTitle>,
+) {
+  return <UnstyledPopoverTitle {...props} className="sr-only" />;
 }
 
-export function PopoverAction(props: Unstyled<typeof UnstyledPopoverClose>) {
+export function PopoverHeading({ children }: { children: React.ReactNode }) {
+  return <h3 className={surfaceHeadingClassName}>{children}</h3>;
+}
+
+export function PopoverClose({
+  variant,
+  shape,
+  ...props
+}: Unstyled<typeof UnstyledPopoverClose> & ButtonLook) {
   return (
     <UnstyledPopoverClose
       {...props}
-      className="flex h-control w-full items-center gap-3 rounded-control px-3 text-left text-base transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring pointer-fine:text-sm [&_svg]:size-5 [&_svg]:stroke-[1.5]"
+      className={buttonClassName({ variant, shape })}
     />
   );
 }

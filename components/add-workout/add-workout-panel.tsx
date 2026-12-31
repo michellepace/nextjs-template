@@ -3,10 +3,12 @@ import { useRef, useState } from "react";
 import { DayPicker } from "@/components/day-picker";
 import { Button } from "@/components/ui/button";
 import { DialogClose, DialogTitle } from "@/components/ui/dialog";
+import { SurfaceHeader } from "@/components/ui/surface-header";
 import { TextInput } from "@/components/ui/text-input";
+import { formatDuration } from "@/lib/format-duration";
 import type { Library } from "@/lib/library-store";
 import type { Plan } from "@/lib/plan";
-import { scheduledOn } from "@/lib/scheduled-workout";
+import { scheduledOn, totalSeconds } from "@/lib/scheduled-workout";
 import { type Day, weekContaining, weekdayName } from "@/lib/week";
 import { videoIdFromLink } from "@/lib/you-tube";
 import { LibraryList } from "./library-list";
@@ -29,6 +31,7 @@ export function AddWorkoutPanel({
   const [searchOrLink, setSearchOrLink] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const videoId = videoIdFromLink(searchOrLink);
+  const scheduled = scheduledOn(day, plan, library);
 
   async function paste() {
     try {
@@ -40,23 +43,26 @@ export function AddWorkoutPanel({
 
   return (
     <>
-      <div className="flex items-center justify-between py-1 pr-2 pl-5">
-        <DialogTitle>
-          Add to {day === today ? "today" : weekdayName(day)}
-        </DialogTitle>
+      <SurfaceHeader>
+        <div className="flex flex-wrap items-baseline gap-x-2">
+          <DialogTitle>
+            Add to {day === today ? "today" : weekdayName(day)}
+          </DialogTitle>
+          <p className="text-sm text-muted-foreground tabular-nums">
+            {scheduled.length > 0 && formatDuration(totalSeconds(scheduled))}
+          </p>
+        </div>
         <DialogClose variant="plain">Done</DialogClose>
-      </div>
-      <div className="px-3">
-        <DayPicker
-          label="Day"
-          weeks={[weekContaining(initialDay)]}
-          day={day}
-          today={today}
-          scheduledOn={(option) => scheduledOn(option, plan, library)}
-          onPick={setDay}
-        />
-      </div>
-      <div className="flex shrink-0 px-5 pt-3 pb-1">
+      </SurfaceHeader>
+      <DayPicker
+        label="Day"
+        weeks={[weekContaining(initialDay)]}
+        day={day}
+        today={today}
+        scheduledOn={(option) => scheduledOn(option, plan, library)}
+        onPick={setDay}
+      />
+      <div className="flex shrink-0 px-4 pb-1">
         <TextInput
           ref={input}
           Icon={SearchIcon}

@@ -44,14 +44,14 @@ export function LibraryList({
 
   return (
     <>
-      <div className="px-3 pb-1">
+      <div className="px-1.5">
         <WorkoutTypeChoice
           label="Show only"
           type={type}
           onTypeChange={setType}
         />
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-px pb-4">
         {matching.length === 0 && (
           <p role="status" className="px-2 pt-3 text-sm text-muted-foreground">
             No matches. Paste a YouTube link to add a new workout.
