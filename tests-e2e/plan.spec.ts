@@ -67,6 +67,17 @@ async function dismissOnlyPrompt(page: Page, prompt: string): Promise<void> {
   );
 }
 
+async function chartsToLandOn(page: Page, weeksFromNow: number): Promise<void> {
+  const pageOfThisWeek = 52;
+  await expect
+    .poll(() =>
+      page
+        .locator("[data-slot=carousel-viewport]")
+        .evaluate((viewport) => viewport.scrollLeft / viewport.clientWidth),
+    )
+    .toBe(pageOfThisWeek + weeksFromNow);
+}
+
 async function centreOf(locator: Locator): Promise<Point> {
   const box = await locator.boundingBox();
   if (!box) throw new Error("Element has no box");
@@ -425,9 +436,21 @@ test("one press goes back to today from any week", async ({
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "In 2 weeks",
   );
+  await chartsToLandOn(page, 2);
   await page.getByRole("button", { name: "Today", exact: true }).click();
   await expect(day(page, "Today")).toBeInViewport();
   if (isMobile) await expect(day(page, "Monday")).not.toBeInViewport();
+});
+
+test("going back to today keeps the keyboard's place", async ({ page }) => {
+  await page.getByRole("button", { name: "Next week" }).click();
+  await chartsToLandOn(page, 1);
+  await page.getByRole("button", { name: "Today", exact: true }).focus();
+  await page.keyboard.press("Enter");
+
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(heading).toContainText("This week");
+  await expect(heading).toBeFocused();
 });
 
 test.describe("dragging with a mouse", () => {

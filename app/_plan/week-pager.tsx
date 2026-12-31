@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Carousel,
@@ -41,6 +41,7 @@ export function WeekPager({
   scheduledOn,
 }: WeekPagerProps) {
   const [carousel] = useState(createCarouselController);
+  const heading = useRef<HTMLHeadingElement>(null);
   const currentPage = PAGE_OF_THIS_WEEK + weeksFromNow;
   const weekOfPage = (page: number) =>
     weekContaining(shiftWeeks(today, page - PAGE_OF_THIS_WEEK));
@@ -55,14 +56,23 @@ export function WeekPager({
       className="pb-5 xl:pb-2"
     >
       <header className="flex items-center pl-6 sm:pr-1 sm:pl-7 xl:px-0">
-        <h1 className="mr-auto flex flex-wrap items-baseline gap-x-2 text-lg font-semibold">
+        <h1
+          ref={heading}
+          tabIndex={-1}
+          className="mr-auto flex flex-wrap items-baseline gap-x-2 text-lg font-semibold outline-none"
+        >
           {weekTitle(firstDay, today)}{" "}
           <span className="text-sm font-normal text-muted-foreground tabular-nums">
             {formatDayRange(firstDay, lastDay)}
           </span>
         </h1>
         {weeksFromNow !== 0 && (
-          <Button onClick={() => carousel.setPage(PAGE_OF_THIS_WEEK)}>
+          <Button
+            onClick={() => {
+              carousel.setPage(PAGE_OF_THIS_WEEK);
+              heading.current?.focus();
+            }}
+          >
             Today
           </Button>
         )}
