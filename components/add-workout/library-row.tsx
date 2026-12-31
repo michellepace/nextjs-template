@@ -37,9 +37,13 @@ export function LibraryRow({ workout, day, plan, today }: LibraryRowProps) {
       />
       <span
         aria-hidden
-        className="grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground transition-[scale,background-color,color] duration-200 group-active/row:scale-85 group-data-pressed/row:bg-primary group-data-pressed/row:text-primary-foreground [&_svg]:size-5 [&_svg]:stroke-[1.5]"
+        className="grid size-6 shrink-0 place-items-center rounded-full text-muted-foreground transition-[scale,background-color,color] duration-200 group-active/row:scale-85 group-data-pressed/row:bg-primary group-data-pressed/row:text-primary-foreground [&_svg]:stroke-[1.5]"
       >
-        {planned ? <CheckIcon /> : <PlusIcon />}
+        {planned ? (
+          <CheckIcon className="size-4" />
+        ) : (
+          <PlusIcon className="size-5" />
+        )}
       </span>
     </ToggleRow>
   );

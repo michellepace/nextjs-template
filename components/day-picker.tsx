@@ -27,7 +27,7 @@ export function DayPicker({
   onPick,
 }: DayPickerProps) {
   return (
-    <div className="px-1 pb-1.5">
+    <div className="px-1.5 pb-1.5">
       <div
         aria-hidden
         className="grid grid-cols-7 pb-0.5 text-center text-xs text-muted-foreground"
@@ -52,7 +52,7 @@ export function DayPicker({
             aria-current={option === today ? "date" : undefined}
           >
             <span
-              className={`grid size-7 place-items-center rounded-full underline-offset-5 transition-colors group-hover/day:bg-muted group-aria-[current=date]/day:font-bold group-not-data-pressed/day:group-aria-[current=date]/day:underline group-data-pressed/day:bg-primary group-data-pressed/day:text-primary-foreground ${option < today ? "text-muted-foreground" : ""}`}
+              className={`grid size-6 place-items-center rounded-full tabular-nums underline-offset-4 transition-colors group-hover/day:bg-muted group-aria-[current=date]/day:font-semibold group-not-data-pressed/day:group-aria-[current=date]/day:underline group-data-pressed/day:bg-primary group-data-pressed/day:text-primary-foreground ${option < today ? "text-muted-foreground" : ""}`}
             >
               {dayOfMonth(option)}
             </span>

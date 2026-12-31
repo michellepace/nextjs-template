@@ -27,7 +27,7 @@ export function WeekChart({ today, week, scheduledOn }: WeekChartProps) {
   );
 
   return (
-    <ol className="grid grid-cols-7 px-3 sm:px-0 xl:gap-3">
+    <ol className="grid grid-cols-7 px-3.5 sm:px-0 xl:gap-3">
       {days.map(({ day, scheduled }) => (
         <PlanBoardChartDay
           key={day}
@@ -59,7 +59,7 @@ export function WeekChart({ today, week, scheduledOn }: WeekChartProps) {
               {weekdayInitial(day)}
             </span>
             <span
-              className={`grid size-7 place-items-center rounded-full text-sm tabular-nums ${day === today ? "bg-primary font-semibold text-primary-foreground" : "group-hover:bg-muted"}`}
+              className={`grid size-6 place-items-center rounded-full text-xs tabular-nums ${day === today ? "bg-primary font-semibold text-primary-foreground" : "group-hover:bg-muted"}`}
             >
               {dayOfMonth(day)}
             </span>

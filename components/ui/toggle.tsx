@@ -47,7 +47,7 @@ export function WeekGridDay(props: ToggleProps) {
   return (
     <UnstyledToggle
       {...props}
-      className="group/day flex h-12.5 flex-col items-center gap-1 rounded-control pt-1 text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      className="group/day flex h-11.5 flex-col items-center gap-1 rounded-control pt-1 text-xs font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
     />
   );
 }
