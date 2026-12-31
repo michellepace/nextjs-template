@@ -21,7 +21,7 @@ import { WeekPager } from "./week-pager";
 import {
   markDone,
   rearrangeByDragging,
-  removeWithUndo,
+  removeWorkout,
 } from "./workout-actions";
 import { WorkoutOptions } from "./workout-options";
 
@@ -68,10 +68,7 @@ function LoadedPlanScreen({ plan, library, today }: LoadedPlanScreenProps) {
         idsByDay={savedIdsByDay}
         onIdsByDayChange={rearrangeByDragging}
         onSwipeDone={(id) => markDone(id, true)}
-        onSwipeRemove={(id) => {
-          const scheduled = scheduledById.get(id);
-          if (scheduled) removeWithUndo(plan, scheduled);
-        }}
+        onSwipeRemove={removeWorkout}
         isDone={(id) => scheduledById.get(id)?.done ?? false}
         workoutLabel={(id) => scheduledById.get(id)?.workout.title ?? ""}
         dayLabel={(day) => dayTitle(day, today)}

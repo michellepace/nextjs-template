@@ -7,11 +7,11 @@ import {
   PopoverContent,
   PopoverTitle,
 } from "@/components/ui/popover";
-import { type Plan, positionOf } from "@/lib/plan";
+import { dayOf, type Plan } from "@/lib/plan";
 import type { ScheduledWorkout } from "@/lib/scheduled-workout";
 import { type Day, shiftWeeks, type Week, weekContaining } from "@/lib/week";
 import { addTriggerId } from "./day-in-view";
-import { markDone, moveWithUndo, removeWithUndo } from "./workout-actions";
+import { markDone, moveWorkout, removeWorkout } from "./workout-actions";
 
 interface WorkoutOnDay {
   scheduled: ScheduledWorkout;
@@ -75,17 +75,17 @@ export function WorkoutOptions({
               <DayPicker
                 label="Move to"
                 weeks={[week, weekContaining(shiftWeeks(week[0], 1))]}
-                day={positionOf(plan, payload.scheduled.id)?.day ?? payload.day}
+                day={dayOf(plan, payload.scheduled.id) ?? payload.day}
                 today={today}
                 scheduledOn={scheduledOn}
                 onPick={(day) => {
-                  moveWithUndo(plan, payload.scheduled, day);
+                  moveWorkout(payload.scheduled.id, day);
                   workoutOptions.close();
                 }}
               />
               <div className="pt-3">
                 <PopoverAction
-                  onClick={() => removeWithUndo(plan, payload.scheduled)}
+                  onClick={() => removeWorkout(payload.scheduled.id)}
                 >
                   <Trash2Icon aria-hidden className="text-danger" />
                   Remove from plan

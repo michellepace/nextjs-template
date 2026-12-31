@@ -2,11 +2,9 @@ import { fc, test as propertyTest } from "@fast-check/vitest";
 import { describe, expect, test } from "vitest";
 import {
   appendPlanned,
-  insertPlanned,
   movePlanned,
   nextDayPlanned,
   type Plan,
-  positionOf,
   rearrangePlan,
   removePlanned,
   setPlannedDone,
@@ -59,14 +57,11 @@ describe("changing the plan", () => {
     expect(appendPlanned(plan, extra, SUNDAY)[SUNDAY]).toEqual([extra]);
   });
 
-  test("putting a removed workout back restores the plan", () => {
-    const position = positionOf(plan, "hiit");
-    expect(position).toEqual({ day: MONDAY, index: 0 });
-    const without = removePlanned(plan, "hiit");
-    expect(without[MONDAY]).toEqual([legs]);
-    expect(insertPlanned(without, hiit, { day: MONDAY, index: 0 })).toEqual(
-      plan,
-    );
+  test("removes only the chosen workout", () => {
+    expect(removePlanned(plan, "hiit")).toEqual({
+      [MONDAY]: [legs],
+      [TUESDAY]: [stretch],
+    });
   });
 
   test("marks only the chosen workout done", () => {

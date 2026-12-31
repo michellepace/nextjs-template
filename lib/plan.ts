@@ -8,41 +8,14 @@ export interface PlannedWorkout {
 
 export type Plan = Readonly<Record<Day, readonly PlannedWorkout[]>>;
 
-export interface PlanPosition {
-  day: Day;
-  index: number;
-}
-
 export function workoutsOn(plan: Plan, day: Day): readonly PlannedWorkout[] {
   return plan[day] ?? [];
 }
 
-export function findPlanned(
-  plan: Plan,
-  id: string,
-): PlannedWorkout | undefined {
-  return Object.values(plan)
-    .flat()
-    .find((planned) => planned.id === id);
-}
-
-export function positionOf(plan: Plan, id: string): PlanPosition | undefined {
-  for (const [day, workouts] of Object.entries(plan)) {
-    const index = workouts.findIndex((planned) => planned.id === id);
-    if (index !== -1) return { day, index };
-  }
-  return undefined;
-}
-
-export function insertPlanned(
-  plan: Plan,
-  planned: PlannedWorkout,
-  { day, index }: PlanPosition,
-): Plan {
-  return {
-    ...plan,
-    [day]: workoutsOn(plan, day).toSpliced(index, 0, planned),
-  };
+export function dayOf(plan: Plan, id: string): Day | undefined {
+  return Object.keys(plan).find((day) =>
+    workoutsOn(plan, day).some((planned) => planned.id === id),
+  );
 }
 
 export function appendPlanned(
@@ -50,10 +23,7 @@ export function appendPlanned(
   planned: PlannedWorkout,
   day: Day,
 ): Plan {
-  return insertPlanned(plan, planned, {
-    day,
-    index: workoutsOn(plan, day).length,
-  });
+  return { ...plan, [day]: [...workoutsOn(plan, day), planned] };
 }
 
 export function removePlanned(plan: Plan, id: string): Plan {
@@ -133,9 +103,11 @@ function plannedForDay(
   day: Day,
   today: Day,
 ): PlannedWorkout | undefined {
-  const planned = findPlanned(plan, id);
+  const planned = Object.values(plan)
+    .flat()
+    .find((planned) => planned.id === id);
   if (!planned) return undefined;
-  const isMovedAhead = day > today && positionOf(plan, id)?.day !== day;
+  const isMovedAhead = day > today && dayOf(plan, id) !== day;
   return isMovedAhead ? { ...planned, done: false } : planned;
 }
 

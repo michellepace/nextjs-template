@@ -1,24 +1,11 @@
 import { todayDate } from "@ui-sdk/core/date";
-import { toast } from "@ui-sdk/react/toast";
-import {
-  dismissPrompts,
-  finishedPromptId,
-  undoPromptId,
-} from "@/components/workout-prompts";
-import { findPlanned, type Plan, positionOf } from "@/lib/plan";
-import {
-  moveToDay,
-  rearrange,
-  restorePlanned,
-  setDone,
-  unplan,
-} from "@/lib/plan-store";
-import type { ScheduledWorkout } from "@/lib/scheduled-workout";
-import { type Day, fullDayName } from "@/lib/week";
+import { stopAskingIfDone } from "@/components/finished-prompt";
+import { moveToDay, rearrange, setDone, unplan } from "@/lib/plan-store";
+import type { Day } from "@/lib/week";
 
 export function markDone(id: string, done: boolean): void {
   setDone(id, done);
-  toast.dismiss(finishedPromptId(id));
+  stopAskingIfDone(id);
 }
 
 export function rearrangeByDragging(
@@ -29,49 +16,15 @@ export function rearrangeByDragging(
   Object.entries(idsByDay)
     .filter(([day]) => day > today)
     .flatMap(([, ids]) => ids)
-    .forEach((id) => toast.dismiss(finishedPromptId(id)));
+    .forEach(stopAskingIfDone);
 }
 
-export function removeWithUndo(plan: Plan, scheduled: ScheduledWorkout): void {
-  changeWithUndo("Removed", plan, scheduled, () => unplan(scheduled.id));
+export function removeWorkout(id: string): void {
+  unplan(id);
+  stopAskingIfDone(id);
 }
 
-export function moveWithUndo(
-  plan: Plan,
-  scheduled: ScheduledWorkout,
-  day: Day,
-): void {
-  changeWithUndo(`Moved to ${fullDayName(day)}`, plan, scheduled, () =>
-    moveToDay(scheduled.id, day),
-  );
-}
-
-export function askIfDone({ id, workout }: ScheduledWorkout): void {
-  toast("Finished?", {
-    id: finishedPromptId(id),
-    description: workout.title,
-    duration: 10_000,
-    action: { label: "Mark done", onAction: () => setDone(id, true) },
-  });
-}
-
-function changeWithUndo(
-  message: string,
-  plan: Plan,
-  { id, workout }: ScheduledWorkout,
-  change: () => void,
-): void {
-  const planned = findPlanned(plan, id);
-  const position = positionOf(plan, id);
-  if (!planned || !position) return;
-  change();
-  dismissPrompts(id);
-  toast(message, {
-    id: undoPromptId(id),
-    description: workout.title,
-    action: {
-      label: "Undo",
-      onAction: () => restorePlanned(planned, position),
-    },
-  });
+export function moveWorkout(id: string, day: Day): void {
+  moveToDay(id, day);
+  stopAskingIfDone(id);
 }

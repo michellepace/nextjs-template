@@ -58,15 +58,6 @@ async function chooseOption(
   await expect(options).toBeHidden();
 }
 
-async function dismissOnlyPrompt(page: Page, prompt: string): Promise<void> {
-  await expect(page.getByText(prompt, { exact: true })).toBeVisible();
-  await page.keyboard.press("F6");
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("region", { name: "Notifications" })).toHaveCount(
-    0,
-  );
-}
-
 async function chartsToLandOn(page: Page, weeksFromNow: number): Promise<void> {
   const pageOfThisWeek = 52;
   await expect
@@ -331,7 +322,7 @@ test.describe("coming back from YouTube", () => {
     await expect(page.getByText("Finished?", { exact: true })).toBeVisible();
 
     await chooseOption(today, HIIT, "Remove from plan");
-    await dismissOnlyPrompt(page, "Removed");
+    await expect(page.getByText("Finished?", { exact: true })).toHaveCount(0);
   });
 
   test("stops asking once the workout is unticked in the library", async ({
@@ -365,47 +356,28 @@ test.describe("coming back from YouTube", () => {
   });
 });
 
-test("removing a workout can be undone", async ({ page }) => {
+test("removing a workout leaves the rest of its day", async ({ page }) => {
   const today = day(page, "Today");
   await optionsFor(today, UPPER_BODY).click();
   await page.getByRole("button", { name: "Remove from plan" }).click();
+  await expect(workoutsIn(today)).toHaveCount(2);
   await expect(workoutsIn(today)).toContainText([HIIT, STRETCH]);
 
   await expect(
     today.getByRole("button", { name: "Add to Today" }),
   ).toBeFocused();
-
-  await page.getByRole("button", { name: "Undo" }).click();
-  await expect(workoutsIn(today)).toContainText([HIIT, UPPER_BODY, STRETCH]);
 });
 
-test("an earlier change to a removed workout can't be undone", async ({
-  page,
-}) => {
-  await chooseOption(day(page, "Today"), HIIT, "Thursday 31 December");
-  await expect(
-    page.getByText("Moved to Thursday 31 December", { exact: true }),
-  ).toBeVisible();
-
-  await chooseOption(day(page, "Thursday"), HIIT, "Remove from plan");
-  await dismissOnlyPrompt(page, "Removed");
-});
-
-test("a done workout moved to a later day is to do again, until undone", async ({
-  page,
-}) => {
+test("a done workout moved to a later day is to do again", async ({ page }) => {
   const today = day(page, "Today");
   const thursday = day(page, "Thursday");
   await chooseOption(today, HIIT, "Mark done");
   await chooseOption(today, HIIT, "Thursday 31 December");
   await expect(workout(thursday, HIIT)).toBeVisible();
   await expect(doneWorkout(thursday, HIIT)).toBeHidden();
-
-  await page.getByRole("button", { name: "Undo" }).click();
-  await expect(doneWorkout(today, HIIT)).toBeVisible();
 });
 
-test("a workout can be moved to next week, and back", async ({ page }) => {
+test("a workout can be moved to next week", async ({ page }) => {
   const today = day(page, "Today");
   await optionsFor(today, HIIT).click();
   await page.getByRole("button", { name: "Wednesday 6 January" }).click();
@@ -416,10 +388,6 @@ test("a workout can be moved to next week, and back", async ({ page }) => {
     "Next week",
   );
   await expect(workoutsIn(day(page, "Wednesday"))).toContainText([HIIT]);
-
-  await page.getByRole("button", { name: "Undo" }).click();
-  await page.getByRole("button", { name: "Previous week" }).click();
-  await expect(workoutsIn(today)).toContainText([HIIT, UPPER_BODY, STRETCH]);
 });
 
 test("the keyboard can reorder a day", async ({ page }) => {
@@ -618,7 +586,7 @@ test.describe("using a finger", () => {
     await expect(doneWorkout(today, HIIT)).toBeVisible();
   });
 
-  test("swiping a workout left removes it from that day only, until undone", async ({
+  test("swiping a workout left removes it from that day only", async ({
     page,
   }) => {
     const today = day(page, "Today");
@@ -629,9 +597,6 @@ test.describe("using a finger", () => {
     await expect(workoutsIn(today)).toHaveCount(2);
     await expect(doneWorkout(day(page, "Monday"), STRETCH)).toBeVisible();
     await expect(workout(day(page, "Saturday"), STRETCH)).toBeVisible();
-
-    await page.getByRole("button", { name: "Undo" }).click();
-    await expect(workoutsIn(today)).toContainText([HIIT, UPPER_BODY, STRETCH]);
   });
 
   test("a workout swiped off its only day stays in the library", async ({
