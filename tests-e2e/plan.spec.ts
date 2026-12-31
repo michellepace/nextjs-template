@@ -459,6 +459,26 @@ test.describe("using a finger", () => {
     expect(openedTabs).toBe(0);
   });
 
+  test("swiping down closes either sheet", async ({ page }) => {
+    const openers = [
+      page.getByRole("button", { name: "Add to Sunday" }),
+      optionsFor(day(page, "Today"), HIIT),
+    ];
+
+    for (const opener of openers) {
+      await opener.click();
+      const sheet = page.getByRole("dialog");
+      await expect(sheet).toBeInViewport({ ratio: 0.99 });
+
+      const title = await centreOf(sheet.getByRole("heading").first());
+      await slideFinger(page, {
+        from: title,
+        to: { x: title.x, y: title.y + 500 },
+      });
+      await expect(sheet).toBeHidden();
+    }
+  });
+
   test("dragging a workout by its bars reorders a day", async ({ page }) => {
     const today = day(page, "Today");
     await slideFinger(page, {
