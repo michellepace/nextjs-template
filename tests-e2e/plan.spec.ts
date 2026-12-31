@@ -90,11 +90,11 @@ async function bottomOf(locator: Locator): Promise<Point> {
   return { x, y: y + (box?.height ?? 0) / 2 };
 }
 
-async function dragWithMouse(from: Locator, to: Locator): Promise<void> {
+async function dragWithMouse(from: Locator, to: Point): Promise<void> {
   const { mouse } = from.page();
   await from.hover();
   await mouse.down();
-  const { x, y } = await centreOf(to);
+  const { x, y } = to;
   await mouse.move(x, y, { steps: 10 });
   await mouse.up();
 }
@@ -334,6 +334,18 @@ test.describe("coming back from YouTube", () => {
     await dismissOnlyPrompt(page, "Removed");
   });
 
+  test("stops asking once the workout is unticked in the library", async ({
+    page,
+  }) => {
+    const today = day(page, "Today");
+    await openAndComeBack(page, workout(today, HIIT));
+    await expect(page.getByText("Finished?", { exact: true })).toBeVisible();
+
+    await page.getByRole("button", { name: "Add to Today" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: HIIT }).click();
+    await expect(page.getByText("Finished?", { exact: true })).toHaveCount(0);
+  });
+
   test("stops asking once the workout is dragged to a later day", async ({
     page,
     isMobile,
@@ -344,7 +356,10 @@ test.describe("coming back from YouTube", () => {
     await openAndComeBack(page, workout(today, HIIT));
     await expect(page.getByText("Finished?", { exact: true })).toBeVisible();
 
-    await dragWithMouse(workout(today, HIIT), workoutsIn(thursday));
+    await dragWithMouse(
+      workout(today, HIIT),
+      await centreOf(workoutsIn(thursday)),
+    );
     await expect(workout(thursday, HIIT)).toBeVisible();
     await expect(page.getByText("Finished?", { exact: true })).toHaveCount(0);
   });
@@ -488,7 +503,10 @@ test.describe("dragging with a mouse", () => {
     let openedTabs = 0;
     page.on("popup", () => openedTabs++);
 
-    await dragWithMouse(workout(today, HIIT), workoutsIn(thursday));
+    await dragWithMouse(
+      workout(today, HIIT),
+      await centreOf(workoutsIn(thursday)),
+    );
 
     await expect(workoutsIn(today)).toHaveCount(2);
     await expect(workoutsIn(thursday)).toHaveCount(2);

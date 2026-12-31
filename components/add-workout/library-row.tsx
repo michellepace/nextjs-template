@@ -1,5 +1,6 @@
 import { CheckIcon, PlusIcon } from "lucide-react";
 import { ToggleRow } from "@/components/ui/toggle";
+import { dismissPrompts } from "@/components/workout-prompts";
 import { WorkoutSummary } from "@/components/workout-summary";
 import { nextDayPlanned, type Plan, workoutsOn } from "@/lib/plan";
 import { planVideo, unplan } from "@/lib/plan-store";
@@ -27,8 +28,10 @@ export function LibraryRow({ workout, day, plan, today }: LibraryRowProps) {
       pressed={planned !== undefined}
       disabled={planned?.done}
       onPressedChange={() => {
-        if (planned) unplan(planned.id);
-        else planVideo(workout.videoId, day);
+        if (planned) {
+          unplan(planned.id);
+          dismissPrompts(planned.id);
+        } else planVideo(workout.videoId, day);
       }}
     >
       <WorkoutSummary
