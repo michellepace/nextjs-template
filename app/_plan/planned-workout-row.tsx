@@ -55,7 +55,7 @@ export function PlannedWorkoutRow({ scheduled, day }: PlannedWorkoutRowProps) {
           draggable={false}
           className="flex min-w-0 flex-1 rounded-thumbnail transition-opacity focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring active:opacity-70"
         >
-          <WorkoutSummary workout={workout} done={done} />
+          <WorkoutSummary workout={workout} done={done} compactOnPhones />
         </a>
         <span className="-mt-1.5 self-start transition-opacity xl:absolute xl:top-2.5 xl:right-2.5 xl:mt-0 xl:rounded-full xl:bg-popover xl:pointer-fine:not-group-hover/workout:not-focus-within:not-has-aria-expanded:opacity-0">
           <PopoverTrigger
