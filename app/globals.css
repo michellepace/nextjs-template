@@ -54,6 +54,12 @@
   --sheet-backdrop: var(--color-scrim); /* read by ui-sdk */
 }
 
+@layer base {
+  button {
+    @apply select-none;
+  }
+}
+
 @custom-variant tall (@media (min-height: 35rem));
 
 /* Otherwise taps are lost while a transition runs */
