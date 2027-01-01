@@ -313,10 +313,13 @@ test("removing a workout leaves the rest of its day", async ({ page }) => {
   ).toBeFocused();
 });
 
-test("a workout can be moved to next week", async ({ page }) => {
+test("a done workout can be moved to next week, to do again", async ({
+  page,
+}) => {
   const today = day(page, "Today");
-  await optionsFor(today, HIIT).click();
-  await page.getByRole("button", { name: "Wednesday 6 January" }).click();
+  const wednesday = day(page, "Wednesday");
+  await chooseOption(today, HIIT, "Mark done");
+  await chooseOption(today, HIIT, "Wednesday 6 January");
   await expect(workoutsIn(today)).toHaveCount(2);
   await expect(workoutsIn(today)).toContainText([UPPER_BODY, STRETCH]);
 
@@ -324,7 +327,8 @@ test("a workout can be moved to next week", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Next week",
   );
-  await expect(workoutsIn(day(page, "Wednesday"))).toContainText([HIIT]);
+  await expect(workoutsIn(wednesday)).toContainText([HIIT]);
+  await expect(doneWorkout(wednesday, HIIT)).toBeHidden();
 });
 
 test("the keyboard can reorder a day", async ({ page }) => {
@@ -356,8 +360,7 @@ test("one press goes back to today from any week, keeping the keyboard's place",
   const heading = page.getByRole("heading", { level: 1 });
   await expect(heading).toContainText("In 2 weeks");
   await chartsToLandOn(page, 2);
-  await page.getByRole("button", { name: "Today", exact: true }).focus();
-  await page.keyboard.press("Enter");
+  await page.getByRole("button", { name: "Today", exact: true }).click();
 
   await expect(heading).toContainText("This week");
   await expect(heading).toBeFocused();
