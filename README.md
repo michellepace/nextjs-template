@@ -12,7 +12,7 @@ It comes with formatting, linting, typechecking, tests (unit, property, e2e) and
 
 ## Set up a project from this template
 
-E2E tests run against each Vercel deployment, which sits behind Vercel's login. Give the tests a bypass secret once per project:
+E2E tests run against each Vercel deployment. This project's previews are public. If yours sit behind Vercel's login, give the tests a bypass secret once per project:
 
 1. Vercel → Project → **Settings** → **Deployment Protection** → **Protection Bypass for Automation** → **Add Secret**. Copy the value.
 2. Run `gh secret set VERCEL_AUTOMATION_BYPASS_SECRET` and paste it.
