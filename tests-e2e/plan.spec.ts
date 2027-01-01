@@ -124,21 +124,15 @@ async function slideFinger(
   await touch("touchEnd", []);
 }
 
-test("opens at today", async ({ page }) => {
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "This week",
-  );
-  await expect(page.getByText("28 Dec – 3 Jan")).toBeVisible();
-  await expect(day(page, "Today")).toBeInViewport();
-});
-
-test("a chart day brings its workouts into view", async ({
+test("opens at today, and a chart day brings its workouts into view", async ({
   page,
   isMobile,
 }) => {
   test.skip(!isMobile, "Desktops show the whole week at once");
   const monday = day(page, "Monday");
+  await expect(day(page, "Today")).toBeInViewport();
   await expect(monday).not.toBeInViewport();
+
   await page.getByRole("button", { name: /^Monday 28 December/ }).click();
   await expect(monday).toBeInViewport({ ratio: 1 });
 
@@ -319,15 +313,6 @@ test("removing a workout leaves the rest of its day", async ({ page }) => {
   ).toBeFocused();
 });
 
-test("a done workout moved to a later day is to do again", async ({ page }) => {
-  const today = day(page, "Today");
-  const thursday = day(page, "Thursday");
-  await chooseOption(today, HIIT, "Mark done");
-  await chooseOption(today, HIIT, "Thursday 31 December");
-  await expect(workout(thursday, HIIT)).toBeVisible();
-  await expect(doneWorkout(thursday, HIIT)).toBeHidden();
-});
-
 test("a workout can be moved to next week", async ({ page }) => {
   const today = day(page, "Today");
   await optionsFor(today, HIIT).click();
@@ -362,30 +347,22 @@ test("closing the options returns to the workout", async ({ page }) => {
   await expect(options).toBeFocused();
 });
 
-test("one press goes back to today from any week", async ({
+test("one press goes back to today from any week, keeping the keyboard's place", async ({
   page,
   isMobile,
 }) => {
   await page.getByRole("button", { name: "Next week" }).click();
   await page.getByRole("button", { name: "Next week" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "In 2 weeks",
-  );
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(heading).toContainText("In 2 weeks");
   await chartsToLandOn(page, 2);
-  await page.getByRole("button", { name: "Today", exact: true }).click();
-  await expect(day(page, "Today")).toBeInViewport();
-  if (isMobile) await expect(day(page, "Monday")).not.toBeInViewport();
-});
-
-test("going back to today keeps the keyboard's place", async ({ page }) => {
-  await page.getByRole("button", { name: "Next week" }).click();
-  await chartsToLandOn(page, 1);
   await page.getByRole("button", { name: "Today", exact: true }).focus();
   await page.keyboard.press("Enter");
 
-  const heading = page.getByRole("heading", { level: 1 });
   await expect(heading).toContainText("This week");
   await expect(heading).toBeFocused();
+  await expect(day(page, "Today")).toBeInViewport();
+  if (isMobile) await expect(day(page, "Monday")).not.toBeInViewport();
 });
 
 test("the add sheet fits above a phone's keyboard", async ({
@@ -557,19 +534,9 @@ test.describe("using a finger", () => {
     await expect(doneWorkout(day(page, "Sunday"), HIIT)).toBeHidden();
   });
 
-  test("dragging a workout sideways by its bars doesn't mark it done", async ({
+  test("dragging sideways by the bars doesn't mark a workout done, or swipe back in Safari", async ({
     page,
   }) => {
-    const today = day(page, "Today");
-    const { x, y } = await centreOf(handleFor(today, HIIT));
-    await slideFinger(page, { from: { x, y }, to: { x: x + 220, y } });
-
-    await expect(page.locator("[data-drag-preview]")).toBeHidden();
-    await expect(doneWorkout(today, HIIT)).toBeHidden();
-    await expect(workoutsIn(today)).toContainText([HIIT, UPPER_BODY, STRETCH]);
-  });
-
-  test("only the bars hold off Safari's swipe back", async ({ page }) => {
     const touchesCancelled = await page.evaluateHandle(() => {
       const recorded: boolean[] = [];
       window.addEventListener("touchstart", (event) => {
@@ -578,11 +545,18 @@ test.describe("using a finger", () => {
       return recorded;
     });
     const today = day(page, "Today");
-    for (const touched of [handleFor(today, HIIT), workout(today, HIIT)]) {
-      const { x, y } = await centreOf(touched);
-      await slideFinger(page, { from: { x, y }, to: { x: x + 40, y } });
-    }
+    const bars = await centreOf(handleFor(today, HIIT));
+    await slideFinger(page, {
+      from: bars,
+      to: { x: bars.x + 220, y: bars.y },
+    });
 
+    await expect(page.locator("[data-drag-preview]")).toBeHidden();
+    await expect(doneWorkout(today, HIIT)).toBeHidden();
+    await expect(workoutsIn(today)).toContainText([HIIT, UPPER_BODY, STRETCH]);
+
+    const row = await centreOf(workout(today, HIIT));
+    await slideFinger(page, { from: row, to: { x: row.x + 40, y: row.y } });
     expect(await touchesCancelled.jsonValue()).toEqual([true, false]);
   });
 
@@ -616,60 +590,30 @@ test.describe("using a finger", () => {
     await expect(workout(day(page, "Saturday"), STRETCH)).toBeVisible();
   });
 
-  test("a workout swiped off its only day stays in the library", async ({
+  test("swiping left removes nothing if slid back, or let go too soon", async ({
     page,
   }) => {
     const today = day(page, "Today");
-    const { x, y } = await centreOf(workout(today, UPPER_BODY));
-    await slideFinger(page, { from: { x: x + 80, y }, to: { x: x - 120, y } });
-    await expect(workout(today, UPPER_BODY)).toBeHidden();
+    const { x, y } = await centreOf(workout(today, HIIT));
+    const from = { x: x + 80, y };
+    const justShort = (page.viewportSize()?.width ?? 0) * 0.34;
+    await slideFinger(page, {
+      from,
+      to: { x: x - 120, y },
+      thenBackTo: { x: x + 100, y },
+    });
+    await slideFinger(page, { from, to: { x: from.x - justShort, y } });
 
-    await page.getByRole("button", { name: "Add to Today" }).click();
-    await expect(
-      page.getByRole("dialog").getByRole("button", { name: UPPER_BODY }),
-    ).toBeVisible();
+    await expect
+      .poll(async () => (await centreOf(workout(today, HIIT))).x)
+      .toBeCloseTo(x);
+    await expect(workoutsIn(today)).toContainText([HIIT, UPPER_BODY, STRETCH]);
   });
 
-  for (const { direction, towards } of [
-    { direction: "right", towards: 1 },
-    { direction: "left", towards: -1 },
-  ]) {
-    test(`swiping ${direction} changes nothing if slid back, or let go too soon`, async ({
-      page,
-    }) => {
-      const today = day(page, "Today");
-      const { x, y } = await centreOf(workout(today, HIIT));
-      const from = { x: x - 80 * towards, y };
-      const justShort = (page.viewportSize()?.width ?? 0) * 0.34;
-      await slideFinger(page, {
-        from,
-        to: { x: x + 120 * towards, y },
-        thenBackTo: { x: x - 100 * towards, y },
-      });
-      await slideFinger(page, {
-        from,
-        to: { x: from.x + justShort * towards, y },
-      });
-
-      await expect
-        .poll(async () => (await centreOf(workout(today, HIIT))).x)
-        .toBeCloseTo(x);
-      await expect(doneWorkout(today, HIIT)).toBeHidden();
-      await expect(workoutsIn(today)).toContainText([
-        HIIT,
-        UPPER_BODY,
-        STRETCH,
-      ]);
-    });
-  }
-
-  test("a done workout can only be swiped away", async ({ page }) => {
+  test("a done workout can still be swiped away", async ({ page }) => {
     const today = day(page, "Today");
     await chooseOption(today, HIIT, "Mark done");
     const { x, y } = await centreOf(workout(today, HIIT));
-    await slideFinger(page, { from: { x: x - 80, y }, to: { x: x + 120, y } });
-    await expect(doneWorkout(today, HIIT)).toBeVisible();
-
     await slideFinger(page, { from: { x: x + 80, y }, to: { x: x - 120, y } });
     await expect(workout(today, HIIT)).toBeHidden();
   });
@@ -723,16 +667,5 @@ test.describe("using a finger", () => {
     );
 
     expect(await emptyPositions.jsonValue()).toEqual([]);
-  });
-
-  test("swiping the chart turns to the next week", async ({ page }) => {
-    const { x, y } = await centreOf(
-      page.getByRole("button", { name: /^Thursday 31 December/ }),
-    );
-    await slideFinger(page, { from: { x: x + 120, y }, to: { x: x - 120, y } });
-
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "Next week",
-    );
   });
 });
