@@ -508,7 +508,7 @@ test.describe("using a finger", () => {
     }
   });
 
-  test("dragging a workout by its bars reorders a day", async ({ page }) => {
+  test("dragging a workout by its handle reorders a day", async ({ page }) => {
     const today = day(page, "Today");
     await slideFinger(page, {
       from: await centreOf(handleFor(today, HIIT)),
@@ -534,7 +534,7 @@ test.describe("using a finger", () => {
     await expect(doneWorkout(day(page, "Sunday"), HIIT)).toBeHidden();
   });
 
-  test("dragging sideways by the bars doesn't mark a workout done, or swipe back in Safari", async ({
+  test("dragging sideways by the handle doesn't mark a workout done, and blocks the browser's own swipe", async ({
     page,
   }) => {
     const touchesCancelled = await page.evaluateHandle(() => {
@@ -545,10 +545,10 @@ test.describe("using a finger", () => {
       return recorded;
     });
     const today = day(page, "Today");
-    const bars = await centreOf(handleFor(today, HIIT));
+    const handle = await centreOf(handleFor(today, HIIT));
     await slideFinger(page, {
-      from: bars,
-      to: { x: bars.x + 220, y: bars.y },
+      from: handle,
+      to: { x: handle.x + 220, y: handle.y },
     });
 
     await expect(page.locator("[data-drag-preview]")).toBeHidden();
@@ -560,7 +560,9 @@ test.describe("using a finger", () => {
     expect(await touchesCancelled.jsonValue()).toEqual([true, false]);
   });
 
-  test("dragging anywhere but the bars scrolls the week", async ({ page }) => {
+  test("dragging up on a workout scrolls the list, without reordering", async ({
+    page,
+  }) => {
     const today = day(page, "Today");
     const from = await centreOf(workout(today, HIIT));
     await slideFinger(page, { from, to: { x: from.x, y: from.y - 200 } });

@@ -29,10 +29,10 @@ describe("moving a done workout", () => {
   });
 
   test("to today or earlier keeps it done", () => {
-    expect(movePlanned(plan, "hiit", TUESDAY, TUESDAY)[TUESDAY]).toEqual([
-      stretch,
-      hiit,
-    ]);
+    const movedToToday = movePlanned(plan, "hiit", TUESDAY, TUESDAY);
+    const movedToEarlierDay = movePlanned(plan, "hiit", TUESDAY, SUNDAY);
+    expect(movedToToday[TUESDAY]).toEqual([stretch, hiit]);
+    expect(movedToEarlierDay[TUESDAY]).toEqual([stretch, hiit]);
   });
 
   test("within a day still to come keeps it done", () => {
@@ -52,7 +52,7 @@ test("finds the next day a video is still to be done", () => {
 });
 
 describe("changing the plan", () => {
-  test("adds to the end of a day that has nothing planned", () => {
+  test("adds to a day that has nothing planned", () => {
     const extra = { ...legs, id: "extra" };
     expect(appendPlanned(plan, extra, SUNDAY)[SUNDAY]).toEqual([extra]);
   });
