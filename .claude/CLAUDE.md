@@ -22,3 +22,9 @@ Take the look from here, not from ui-sdk's `web.css` or docs examples.
 
 - Before building or reviewing any UI, follow the `ui-sdk` skill. For each component you use or review, read its page in `node_modules/@ui-sdk/react/docs/components/`. Don't write components from memory.
 - Don't write comments in JS or TS. Use clear names and self-documenting code instead.
+
+## Tests
+
+- Test logic in Vitest. Use Playwright only for what needs a real browser: gestures, layout, focus and whole journeys.
+- Before adding a Playwright test, extend an existing one if it covers the same behaviour.
+- Break the feature and see the test fail before you trust it. Before removing a test, check that another one catches the same break.
