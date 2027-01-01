@@ -300,9 +300,10 @@ test.describe("adding from YouTube", () => {
   });
 });
 
-test("a workout opens on YouTube", async ({ page }) => {
+test("a workout opens on YouTube", async ({ page, isMobile }) => {
   const youTubeTab = page.context().waitForEvent("page");
-  await workout(day(page, "Today"), HIIT).click();
+  const hiit = workout(day(page, "Today"), HIIT);
+  await (isMobile ? hiit.tap() : hiit.click());
   expect((await youTubeTab).url()).toContain("watch?v=zBTz636KeMA");
 });
 
@@ -331,6 +332,7 @@ test("a workout can be moved to next week", async ({ page }) => {
   const today = day(page, "Today");
   await optionsFor(today, HIIT).click();
   await page.getByRole("button", { name: "Wednesday 6 January" }).click();
+  await expect(workoutsIn(today)).toHaveCount(2);
   await expect(workoutsIn(today)).toContainText([UPPER_BODY, STRETCH]);
 
   await page.getByRole("button", { name: "Next week" }).click();
@@ -386,7 +388,7 @@ test("going back to today keeps the keyboard's place", async ({ page }) => {
   await expect(heading).toBeFocused();
 });
 
-test("the search stays in view above a phone's keyboard", async ({
+test("the add sheet fits above a phone's keyboard", async ({
   page,
   isMobile,
 }) => {
@@ -394,13 +396,16 @@ test("the search stays in view above a phone's keyboard", async ({
   await page.getByRole("button", { name: "Add to Sunday" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("textbox").click();
-  await page.evaluate((keyboardHeight) => {
+  const topOfKeyboard = await page.evaluate((keyboardHeight) => {
     const height = window.innerHeight - keyboardHeight;
     Object.defineProperty(window.visualViewport, "height", { value: height });
     window.visualViewport?.dispatchEvent(new Event("resize"));
+    return height;
   }, 336);
 
-  await expect(dialog.getByRole("textbox")).toBeInViewport({ ratio: 1 });
+  await expect
+    .poll(async () => (await bottomOf(dialog)).y)
+    .toBeLessThanOrEqual(topOfKeyboard);
   await expect(dialog.getByRole("heading").first()).toBeInViewport({
     ratio: 1,
   });
@@ -408,11 +413,11 @@ test("the search stays in view above a phone's keyboard", async ({
 
 test.describe("on a phone held sideways", () => {
   test.skip(({ isMobile }) => !isMobile, "Desktops are taller");
-  test.use({ viewport: { width: 863, height: 360 } });
+  test.use({ viewport: { width: 863, height: 300 } });
 
   test("every option can be scrolled to", async ({ page }) => {
-    await chooseOption(day(page, "Today"), HIIT, "Remove from plan");
-    await expect(workout(day(page, "Today"), HIIT)).toBeHidden();
+    await chooseOption(day(page, "Today"), STRETCH, "Remove from plan");
+    await expect(workout(day(page, "Today"), STRETCH)).toBeHidden();
   });
 
   test("a new video can be given a type", async ({ page }) => {
